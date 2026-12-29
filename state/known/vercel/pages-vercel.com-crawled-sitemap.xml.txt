@@ -1401,6 +1401,7 @@ https://vercel.com/docs/board/guides
 https://vercel.com/docs/board/guides/agent-swarm
 https://vercel.com/docs/board/guides/agents-in-slack
 https://vercel.com/docs/board/guides/bring-your-own-postgres
+https://vercel.com/docs/board/guides/personal-agents
 https://vercel.com/docs/board/sdk
 https://vercel.com/docs/bot-management
 https://vercel.com/docs/botid

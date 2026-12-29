@@ -3879,5 +3879,15 @@
   "announcedOn": "2026-09-18",
   "leadDays": 0,
   "quote": "our require the caller to be the inviter or have the MANAGE_GUILD permission. september-17-2026"
+ },
+ {
+  "company": "vercel",
+  "kind": "page",
+  "key": "https://vercel.com/docs/board/guides/personal-agents",
+  "firstSeen": "2026-12-29",
+  "items": [
+   "https://vercel.com/docs/board/guides/personal-agents"
+  ],
+  "state": "unannounced"
  }
 ]
