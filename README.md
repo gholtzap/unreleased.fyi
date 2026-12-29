@@ -16,6 +16,8 @@ bun run backfill --company stripe --since 2026-03-01 # replay a spec's Git histo
 bun test
 ```
 
+The schedule runs on this Mac: `scripts/install.sh` sets it up, and `~/Library/Logs/unannounced.log` shows what it did.
+
 Add a company in `companies.json`. The first read records what already exists and reports nothing.
 
 ## What the results mean
@@ -29,6 +31,6 @@ Add a company in `companies.json`. The first read records what already exists an
 
 - It reads public files only. It never calls the endpoints it finds and never sends credentials.
 - If any part of a company's sitemap, spec or changelog cannot be read, nothing is recorded for that company until the next run.
-- The run fails after four unreadable checks in a row, which is about a day.
+- After four unreadable checks in a row, about a day, it opens an issue saying so.
 
 State lives in `state/`, so Git history shows when each item appeared. The rules for how a finding changes are at the top of `src/findings.ts`.
