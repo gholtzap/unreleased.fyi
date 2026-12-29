@@ -1,0 +1,39 @@
+name: Check for unannounced features
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+concurrency: check
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - id: check
+        run: |
+          digest="digests/$(date -u +%Y-%m-%dT%H%M).md"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          bun run check --digest "$digest"
+      # A failing site must not discard what the other sites returned.
+      - name: Save what was seen
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state digests 2>/dev/null || git add state
+          git diff --cached --quiet || { git commit -qm "Record check"; git push; }
+      # The digest is already saved, so a failure here loses nothing.
+      - name: Open an issue
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIGEST: ${{ steps.check.outputs.digest }}
+        run: |
+          [ ! -f "$DIGEST" ] || gh issue create --title "Unannounced features, $(date -u +%Y-%m-%d)" --body-file "$DIGEST"

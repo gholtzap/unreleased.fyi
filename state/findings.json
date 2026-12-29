@@ -1,0 +1,3883 @@
+[
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/workflow_runs",
+  "firstSeen": "2026-04-16",
+  "items": [
+   "GET /v2/core/workflow_runs",
+   "GET /v2/core/workflow_runs/{}"
+  ],
+  "summary": "List Workflow Runs",
+  "notPublic": true,
+  "state": "withdrawn",
+  "withdrawnOn": "2026-04-24"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/workflows",
+  "firstSeen": "2026-04-16",
+  "items": [
+   "GET /v2/core/workflows",
+   "GET /v2/core/workflows/{}",
+   "POST /v2/core/workflows/{}/invoke"
+  ],
+  "summary": "List Workflows",
+  "notPublic": true,
+  "state": "withdrawn",
+  "withdrawnOn": "2026-04-24",
+  "docs": "https://docs.stripe.com/workflows/custom-actions"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/payments/off_session_payments/{}/pause",
+  "firstSeen": "2026-04-16",
+  "items": [
+   "POST /v2/payments/off_session_payments/{}/pause"
+  ],
+  "summary": "Pause an Off Session Payment",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-05-27",
+  "leadDays": 41,
+  "quote": "e.md) Billing Breaking api Adds the subscription pause endpoint"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/payments/off_session_payments/{}/resume",
+  "firstSeen": "2026-04-16",
+  "items": [
+   "POST /v2/payments/off_session_payments/{}/resume"
+  ],
+  "summary": "Resume an Off Session Payment",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/subscriptions/resume"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/payment_attempt_records/{}/report_authorized",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "POST /v1/payment_attempt_records/{}/report_authorized"
+  ],
+  "summary": "Report authorized",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/shared_payment/issued_tokens",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "GET /v1/shared_payment/issued_tokens/{}",
+   "POST /v1/shared_payment/issued_tokens",
+   "POST /v1/shared_payment/issued_tokens/{}/revoke"
+  ],
+  "summary": "Create a SharedPaymentIssuedToken",
+  "state": "announced",
+  "announcedOn": "2026-04-22",
+  "leadDays": 0,
+  "quote": "/docs.stripe.com/changelog/dahlia/2026-04-22/shared-payment-issued-token.md) Payments Non-breaking api Adds the Orchestra"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/approval_requests",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "GET /v2/core/approval_requests",
+   "GET /v2/core/approval_requests/{}",
+   "POST /v2/core/approval_requests/{}/cancel",
+   "POST /v2/core/approval_requests/{}/execute",
+   "POST /v2/core/approval_requests/{}/submit"
+  ],
+  "summary": "List Approval Requests",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-08-26",
+  "leadDays": 124,
+  "quote": "ps://docs.stripe.com/changelog/dahlia/2026-08-26/introduces-approval-requests-in-public-preview.md) All products Non-breaking api"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/claimable_sandboxes/{}/renew_onboarding_link",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "POST /v2/core/claimable_sandboxes/{}/renew_onboarding_link"
+  ],
+  "summary": "Renew a Claimable Sandbox Onboarding Link",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/v2/core/claimable-sandboxes/renew-onboarding-link"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/extend",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "GET /v2/extend/extensions",
+   "GET /v2/extend/extensions/{}",
+   "GET /v2/extend/extensions/{}/versions",
+   "GET /v2/extend/extensions/{}/versions/{}",
+   "GET /v2/extend/object_definitions",
+   "GET /v2/extend/object_definitions/{}",
+   "GET /v2/extend/object_definitions/{}/versions",
+   "GET /v2/extend/object_definitions/{}/versions/{}",
+   "GET /v2/extend/workflow_runs",
+   "GET /v2/extend/workflow_runs/{}",
+   "GET /v2/extend/workflows",
+   "GET /v2/extend/workflows/{}",
+   "POST /v2/extend/extensions/{}/versions/{}/invoke",
+   "POST /v2/extend/workflows/{}/invoke"
+  ],
+  "summary": "List Workflow Runs",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/iam/activity_logs",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "GET /v2/iam/activity_logs"
+  ],
+  "summary": "List Activity Logs",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-04-22",
+  "leadDays": 0,
+  "quote": "Non-breaking api Adds programmatic access to account activity logs"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/tax/address_resolution",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "POST /v2/tax/address_resolution"
+  ],
+  "summary": "Resolve address an Address Resolution",
+  "notPublic": true,
+  "state": "withdrawn",
+  "withdrawnOn": "2026-09-04",
+  "docs": "https://docs.stripe.com/tax/address-resolution"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/commerce/product_catalog/imports",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "GET /v2/commerce/product_catalog/imports",
+   "GET /v2/commerce/product_catalog/imports/{}",
+   "POST /v2/commerce/product_catalog/imports"
+  ],
+  "summary": "List Product Catalog Imports",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-04-22",
+  "leadDays": 0,
+  "quote": "sdt.md) Crypto Non-breaking api Adds the Product Catalog Import API v2"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/network/business_profiles",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "GET /v2/network/business_profiles/me",
+   "GET /v2/network/business_profiles/{}"
+  ],
+  "summary": "Retrieve my Business Profile",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/orchestrated_commerce/agreements",
+  "firstSeen": "2026-04-24",
+  "items": [
+   "GET /v2/orchestrated_commerce/agreements",
+   "GET /v2/orchestrated_commerce/agreements/{}",
+   "POST /v2/orchestrated_commerce/agreements",
+   "POST /v2/orchestrated_commerce/agreements/{}/confirm",
+   "POST /v2/orchestrated_commerce/agreements/{}/terminate"
+  ],
+  "summary": "List Agreements",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-04-22",
+  "leadDays": 0,
+  "quote": "ued-token.md) Payments Non-breaking api Adds the Orchestrated Commerce Agreements API to manage relationships for agentic commerce integratio"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/payment_location_capabilities",
+  "firstSeen": "2026-05-26",
+  "items": [
+   "GET /v1/payment_location_capabilities",
+   "GET /v1/payment_location_capabilities/{}",
+   "POST /v1/payment_location_capabilities/{}"
+  ],
+  "summary": "List all Payment Location Capabilities",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/payment_locations",
+  "firstSeen": "2026-05-26",
+  "items": [
+   "DELETE /v1/payment_locations/{}",
+   "GET /v1/payment_locations",
+   "GET /v1/payment_locations/{}",
+   "POST /v1/payment_locations",
+   "POST /v1/payment_locations/{}"
+  ],
+  "summary": "List all PaymentLocations",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/test_helpers/issuing/disputes",
+  "firstSeen": "2026-05-26",
+  "items": [
+   "POST /v1/test_helpers/issuing/disputes/{}/close",
+   "POST /v1/test_helpers/issuing/disputes/{}/provisional_credit",
+   "POST /v1/test_helpers/issuing/disputes/{}/simulate_network_lifecycle_dispute_response",
+   "POST /v1/test_helpers/issuing/disputes/{}/simulate_network_lifecycle_pre_arbitration_response",
+   "POST /v1/test_helpers/issuing/disputes/{}/simulate_network_lifecycle_pre_arbitration_submission"
+  ],
+  "summary": "Close an Issuing dispute (test mode)",
+  "state": "announced",
+  "announcedOn": "2026-09-30",
+  "leadDays": 127,
+  "quote": ".com/changelog/endive/2026-09-30/provisional-credit-issuing-disputes-balance-transaction-types.md) Issuing Non-breaking api Adds India-specific mandate detai"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/fee_batches",
+  "firstSeen": "2026-05-26",
+  "items": [
+   "GET /v2/core/fee_batches",
+   "GET /v2/core/fee_batches/{}"
+  ],
+  "summary": "List Fee Batches",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/fee_entries",
+  "firstSeen": "2026-05-26",
+  "items": [
+   "GET /v2/core/fee_entries",
+   "GET /v2/core/fee_entries/{}"
+  ],
+  "summary": "List Fee Entries",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/iam/activity_logs/{}",
+  "firstSeen": "2026-05-26",
+  "items": [
+   "GET /v2/iam/activity_logs/{}"
+  ],
+  "summary": "Retrieve an Activity Log",
+  "state": "announced",
+  "announcedOn": "2026-04-22",
+  "leadDays": 0,
+  "quote": "Non-breaking api Adds programmatic access to account activity logs"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/debit_disputes",
+  "firstSeen": "2026-05-26",
+  "items": [
+   "GET /v2/money_management/debit_disputes",
+   "GET /v2/money_management/debit_disputes/{}",
+   "POST /v2/money_management/debit_disputes"
+  ],
+  "summary": "List Debit Disputes",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/financial_accounts/{}/statements",
+  "firstSeen": "2026-05-26",
+  "items": [
+   "GET /v2/money_management/financial_accounts/{}/statements",
+   "GET /v2/money_management/financial_accounts/{}/statements/{}"
+  ],
+  "summary": "List Financial Account Statements",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/treasury/statements"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/data/analytics/metric_query",
+  "firstSeen": "2026-05-26",
+  "items": [
+   "POST /v2/data/analytics/metric_query"
+  ],
+  "summary": "Create a Metric Query Result",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/delegated_checkout/orders",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v1/delegated_checkout/orders/{}"
+  ],
+  "summary": "Retrieve a Delegated Checkout order",
+  "state": "unannounced",
+  "docs": "https://stripe.com/climate/orders"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/delegated_checkout/requested_sessions/{}/orders",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v1/delegated_checkout/requested_sessions/{}/orders"
+  ],
+  "summary": "List orders for a Delegated Checkout Requested Session",
+  "state": "unannounced",
+  "docs": "https://stripe.com/climate/orders"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/gift_card_operations",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v1/gift_card_operations/{}"
+  ],
+  "summary": "Retrieve a Gift Card Operation",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/gift_cards",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v1/gift_cards/{}",
+   "POST /v1/gift_cards",
+   "POST /v1/gift_cards/{}/activate",
+   "POST /v1/gift_cards/{}/cashout",
+   "POST /v1/gift_cards/{}/check_balance",
+   "POST /v1/gift_cards/{}/reload",
+   "POST /v1/gift_cards/{}/void_operation"
+  ],
+  "summary": "Create a Gift Card",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/payments/gift-cards/decline-codes"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/issuing/credit_underwriting_records/{}/report_offer_acceptance",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "POST /v1/issuing/credit_underwriting_records/{}/report_offer_acceptance"
+  ],
+  "summary": "Report offer acceptance",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/payment_attempt_records/{}/report_early_fraud_warning",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "POST /v1/payment_attempt_records/{}/report_early_fraud_warning"
+  ],
+  "summary": "Report early fraud warning",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/payment_intents/{}/update_crypto_refund_address",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "POST /v1/payment_intents/{}/update_crypto_refund_address"
+  ],
+  "summary": "Update crypto refund address",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-12-01"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/payment_records/search",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v1/payment_records/search"
+  ],
+  "summary": "Search PaymentRecords",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/radar/customer_evaluations/{}",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v1/radar/customer_evaluations/{}"
+  ],
+  "summary": "Retrieve a customer evaluation",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/tax_funds",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v1/tax_funds",
+   "GET /v1/tax_funds/{}"
+  ],
+  "summary": "List tax funds",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/billing/contracts",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "DELETE /v2/billing/contracts/{}",
+   "GET /v2/billing/contracts",
+   "GET /v2/billing/contracts/{}",
+   "GET /v2/billing/contracts/{}/pricing_lines/{}/quantity_changes",
+   "GET /v2/billing/contracts/{}/terms",
+   "GET /v2/billing/contracts/{}/terms/{}",
+   "GET /v2/billing/contracts/{}/terms/{}/quantity_changes",
+   "POST /v2/billing/contracts",
+   "POST /v2/billing/contracts/{}",
+   "POST /v2/billing/contracts/{}/activate",
+   "POST /v2/billing/contracts/{}/cancel"
+  ],
+  "summary": "List Contracts",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-12-16",
+  "leadDays": 174,
+  "quote": "change? Category --- --- --- --- Adds the Contracts API for negotiated billing agreements"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/payout_intents",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v2/money_management/payout_intents",
+   "GET /v2/money_management/payout_intents/{}",
+   "POST /v2/money_management/payout_intents",
+   "POST /v2/money_management/payout_intents/{}",
+   "POST /v2/money_management/payout_intents/{}/cancel",
+   "POST /v2/money_management/payout_intents/{}/confirm",
+   "POST /v2/money_management/payout_intents/{}/fx_quote"
+  ],
+  "summary": "List Payout Intents",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-10-28",
+  "leadDays": 125,
+  "quote": "ducts Non-breaking api Adds the Outbound Payments, Payout Intents, and Recipient Verifications APIs for programmatic outbound"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/health/alerts",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v2/core/health/alerts",
+   "GET /v2/core/health/alerts/{}",
+   "GET /v2/core/health/alerts/{}/history"
+  ],
+  "summary": "List Alerts",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/billing/subscriptions/usage-based/alerts"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/test_helpers/financial_addresses/{}/debit",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "POST /v2/money_management/test_helpers/financial_addresses/{}/debit"
+  ],
+  "summary": "Debit a Financial Address",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-06-24",
+  "leadDays": 0,
+  "quote": "ry Breaking api Adds a failure reason for received debits when the debit capability is inactive"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/signals/account_signals",
+  "firstSeen": "2026-06-25",
+  "items": [
+   "GET /v2/signals/account_signals",
+   "GET /v2/signals/account_signals/{}"
+  ],
+  "summary": "List Account Signals",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-08-26",
+  "leadDays": 62,
+  "quote": "authentication.md) Connect Non-breaking api Adds Account Signals, Account Evaluations, and Account Activity APIs in public p"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/accounts/{}/unreject",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "POST /v1/accounts/{}/unreject"
+  ],
+  "summary": "Unreject an account",
+  "state": "announced",
+  "announcedOn": "2026-07-29",
+  "leadDays": 0,
+  "quote": "counts Connect Non-breaking a"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/billing/alerts/{}/notifications",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "GET /v1/billing/alerts/{}/notifications"
+  ],
+  "summary": "List billing alert notifications",
+  "state": "announced",
+  "announcedOn": "2026-07-29",
+  "leadDays": 0,
+  "quote": "nnections Non-breaking api Adds deactivation event notifications for Financial Connections accounts and authorizations"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/crypto",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "GET /v1/crypto/customers/{}",
+   "GET /v1/crypto/customers/{}/crypto_consumer_wallets",
+   "GET /v1/crypto/customers/{}/payment_tokens",
+   "GET /v1/crypto/deposit_addresses",
+   "GET /v1/crypto/deposit_addresses/{}",
+   "GET /v1/crypto/onramp_sessions",
+   "GET /v1/crypto/onramp_sessions/{}",
+   "GET /v1/crypto/onramp_transaction_limits",
+   "POST /v1/crypto/deposit_addresses",
+   "POST /v1/crypto/onramp_sessions",
+   "POST /v1/crypto/onramp_sessions/{}/checkout",
+   "POST /v1/crypto/onramp_sessions/{}/quote"
+  ],
+  "summary": "Retrieve a Crypto Customer",
+  "state": "announced",
+  "announcedOn": "2026-06-24",
+  "leadDays": 0,
+  "quote": "Adds support for the Sui network and USDsui token for crypto payments"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/payment_records",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "GET /v1/payment_records"
+  ],
+  "summary": "List Payment Records",
+  "state": "announced",
+  "announcedOn": "2026-07-29",
+  "leadDays": 0,
+  "quote": "Payments Non-breaking api Adds the ability to list Payment Records"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/payment_records/{}/report_dispute",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "POST /v1/payment_records/{}/report_dispute"
+  ],
+  "summary": "Report a dispute",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "GET /v1/product_catalog/trial_offers",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "GET /v1/product_catalog/trial_offers"
+  ],
+  "summary": "List trial offers",
+  "state": "announced",
+  "announcedOn": "2026-07-29",
+  "leadDays": 0,
+  "quote": "md) Issuing Non-breaking api Adds the ability to list and retrieve trial offers"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/product_catalog/trial_offers/{}",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "GET /v1/product_catalog/trial_offers/{}"
+  ],
+  "summary": "Retrieve a trial offer",
+  "state": "announced",
+  "announcedOn": "2026-07-29",
+  "leadDays": 0,
+  "quote": "n-breaking api Adds the ability to list and retrieve trial offers"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/terminal/readers/{}/activate_gift_card",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "POST /v1/terminal/readers/{}/activate_gift_card"
+  ],
+  "summary": "Activate a Gift Card on a Reader",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/terminal/readers/activate_gift_card"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/terminal/readers/{}/cashout_gift_card",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "POST /v1/terminal/readers/{}/cashout_gift_card"
+  ],
+  "summary": "Cashout a Gift Card on a Reader",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/terminal/readers/cashout_gift_card"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/terminal/readers/{}/check_gift_card_balance",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "POST /v1/terminal/readers/{}/check_gift_card_balance"
+  ],
+  "summary": "Check a Gift Card Balance on a Reader",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/terminal/readers/check_gift_card_balance"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/terminal/readers/{}/reload_gift_card",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "POST /v1/terminal/readers/{}/reload_gift_card"
+  ],
+  "summary": "Reload a Gift Card on a Reader",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/terminal/readers/reload_gift_card"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/received_debit_mandates",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "GET /v2/money_management/received_debit_mandates",
+   "GET /v2/money_management/received_debit_mandates/{}",
+   "POST /v2/money_management/received_debit_mandates/{}/cancel"
+  ],
+  "summary": "List Received Debit Mandates",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/signals/account_activity",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "DELETE /v2/signals/account_activity/{}",
+   "GET /v2/signals/account_activity/{}",
+   "POST /v2/signals/account_activity"
+  ],
+  "summary": "Create an Account Activity",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-08-26",
+  "leadDays": 28,
+  "quote": "g api Adds Account Signals, Account Evaluations, and Account Activity APIs in public preview"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/signals/account_evaluations",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "GET /v2/signals/account_evaluations/{}",
+   "POST /v2/signals/account_evaluations"
+  ],
+  "summary": "Create an Account Evaluation",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-08-26",
+  "leadDays": 28,
+  "quote": ") Connect Non-breaking api Adds Account Signals, Account Evaluations, and Account Activity APIs in public preview"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/risk/inquiries",
+  "firstSeen": "2026-07-29",
+  "items": [
+   "GET /v2/risk/inquiries",
+   "GET /v2/risk/inquiries/{}",
+   "POST /v2/risk/inquiries/{}"
+  ],
+  "summary": "List Inquiries",
+  "notPublic": true,
+  "state": "withdrawn",
+  "withdrawnOn": "2026-10-29"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/billing/feedback_options",
+  "firstSeen": "2026-09-04",
+  "items": [
+   "GET /v1/billing/feedback_options",
+   "GET /v1/billing/feedback_options/{}",
+   "POST /v1/billing/feedback_options",
+   "POST /v1/billing/feedback_options/{}",
+   "POST /v1/billing/feedback_options/{}/deactivate"
+  ],
+  "summary": "Feedback Options List API Method",
+  "state": "announced",
+  "announcedOn": "2026-09-30",
+  "leadDays": 26,
+  "quote": "bscription.md) Billing Non-breaking api Adds the Feedback Options API"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/payment_plans",
+  "firstSeen": "2026-09-04",
+  "items": [
+   "GET /v1/payment_plans",
+   "GET /v1/payment_plans/{}",
+   "POST /v1/payment_plans",
+   "POST /v1/payment_plans/{}"
+  ],
+  "summary": "List payment plans",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/invoicing/payment-plans"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "POST /v2/core/approval_requests/{}",
+  "firstSeen": "2026-09-04",
+  "items": [
+   "POST /v2/core/approval_requests/{}"
+  ],
+  "summary": "Update an Approval Request",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/payout_methods/{}/disable",
+  "firstSeen": "2026-09-04",
+  "items": [
+   "POST /v2/money_management/payout_methods/{}/disable"
+  ],
+  "summary": "Disable a Payout Method",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-08-26",
+  "leadDays": 0,
+  "quote": "ethods Payouts Breaking api Includes deleted prices"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "POST /v2/money_management/transactions/{}",
+  "firstSeen": "2026-09-04",
+  "items": [
+   "POST /v2/money_management/transactions/{}"
+  ],
+  "summary": "Update a Transaction",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-09-30",
+  "leadDays": 26,
+  "quote": "o-payment-evaluations.md) Radar Non-breaking api Adds Balance Transaction types for provisional credits for Issuing disputes"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/signals/payment_retry_evaluations",
+  "firstSeen": "2026-09-04",
+  "items": [
+   "GET /v2/signals/payment_retry_evaluations/{}",
+   "POST /v2/signals/payment_retry_evaluations",
+   "POST /v2/signals/payment_retry_evaluations/{}",
+   "POST /v2/signals/payment_retry_evaluations/{}/cancel"
+  ],
+  "summary": "Create a Payment Retry Evaluation",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/signals/payment_retry_signals",
+  "firstSeen": "2026-09-04",
+  "items": [
+   "GET /v2/signals/payment_retry_signals/{}"
+  ],
+  "summary": "Retrieve a Payment Retry Signal",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/tax/integration_configurations",
+  "firstSeen": "2026-09-04",
+  "items": [
+   "GET /v2/tax/integration_configurations",
+   "POST /v2/tax/integration_configurations"
+  ],
+  "summary": "Retrieve a Tax integration configuration",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/tax/operations/resolve_address",
+  "firstSeen": "2026-09-04",
+  "items": [
+   "POST /v2/tax/operations/resolve_address"
+  ],
+  "summary": "Resolve address an Operations Resolve Address Result",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/apps/installs",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v1/apps/installs",
+   "GET /v1/apps/installs/{}",
+   "POST /v1/apps/installs",
+   "POST /v1/apps/installs/{}",
+   "POST /v1/apps/installs/{}/uninstall"
+  ],
+  "summary": "List all app installs",
+  "state": "announced",
+  "announcedOn": "2026-09-30",
+  "leadDays": 5,
+  "quote": "nt-failure.md) Billing Non-breaking api Adds the Install API for Stripe Apps"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/customers/{}/tax_exemptions",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "DELETE /v1/customers/{}/tax_exemptions/{}",
+   "GET /v1/customers/{}/tax_exemptions",
+   "GET /v1/customers/{}/tax_exemptions/{}",
+   "POST /v1/customers/{}/tax_exemptions"
+  ],
+  "summary": "List tax exemptions",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/financial_connections/consents",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v1/financial_connections/consents/{}",
+   "POST /v1/financial_connections/consents"
+  ],
+  "summary": "Create a Consent",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "POST /v1/product_catalog/trial_offers/{}",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "POST /v1/product_catalog/trial_offers/{}"
+  ],
+  "summary": "Update a trial offer",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/payments/checkout/trial-offers"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/radar/billing_evaluations",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "POST /v1/radar/billing_evaluations"
+  ],
+  "summary": "Create a Billing Evaluation",
+  "state": "announced",
+  "announcedOn": "2026-09-30",
+  "leadDays": 5,
+  "quote": "for-fx-quotes.md) Payments Non-breaking api Adds Billing Evaluations for assessing non-payment abuse risk"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/reserve/plans",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v1/reserve/plans"
+  ],
+  "summary": "List ReservePlans",
+  "state": "announced",
+  "announcedOn": "2026-09-30",
+  "leadDays": 5,
+  "quote": "api Adds destination property and new enum values to Reserve Plans, Holds and Releases"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/vault/network_tokens",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v2/core/vault/network_tokens/{}",
+   "POST /v2/core/vault/network_tokens",
+   "POST /v2/core/vault/network_tokens/create_from_credential",
+   "POST /v2/core/vault/network_tokens/{}/generate_cryptogram"
+  ],
+  "summary": "Create or Return a Network Token Using Raw Card Data",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-12-16",
+  "leadDays": 82,
+  "quote": "view.md) Payments Non-breaking api Adds external network token support for card payments"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/earned_credits",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v2/money_management/earned_credits",
+   "GET /v2/money_management/earned_credits/{}"
+  ],
+  "summary": "List Earned Credits",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/financial_accounts/{}/wallet_export",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v2/money_management/financial_accounts/{}/wallet_export",
+   "POST /v2/money_management/financial_accounts/{}/wallet_export/export_credentials"
+  ],
+  "summary": "Retrieve a Financial Account Wallet Export",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/test_helpers/earned_credits",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "POST /v2/money_management/test_helpers/earned_credits"
+  ],
+  "summary": "Create a test EarnedCredit",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/test_helpers/financial_addresses/{}/credit",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "POST /v2/money_management/test_helpers/financial_addresses/{}/credit"
+  ],
+  "summary": "Credit a Financial Address",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-09-30",
+  "leadDays": 5,
+  "quote": "ory --- --- --- --- Updates the shapes of v2 Financial Address and v2 Received Credit objects"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/test_helpers/financial_addresses/{}/generate_microdeposits",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "POST /v2/money_management/test_helpers/financial_addresses/{}/generate_microdeposits"
+  ],
+  "summary": "Generate Microdeposits for a Financial Address",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/provisioning",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v2/provisioning/catalog/providers",
+   "GET /v2/provisioning/catalog/services",
+   "GET /v2/provisioning/eligibility",
+   "GET /v2/provisioning/payment_profile",
+   "GET /v2/provisioning/provider_connection_requests/{}",
+   "GET /v2/provisioning/provider_connections",
+   "GET /v2/provisioning/resources/{}",
+   "POST /v2/provisioning/payment_method_requests",
+   "POST /v2/provisioning/payment_profile/update_limit",
+   "POST /v2/provisioning/projects",
+   "POST /v2/provisioning/provider_connection_requests",
+   "POST /v2/provisioning/provider_connection_requests/{}/submit_information",
+   "POST /v2/provisioning/provider_connections/{}/unlink",
+   "POST /v2/provisioning/resources",
+   "POST /v2/provisioning/resources/link",
+   "POST /v2/provisioning/resources/{}",
+   "POST /v2/provisioning/resources/{}/remove",
+   "POST /v2/provisioning/resources/{}/reveal_access_configuration",
+   "POST /v2/provisioning/resources/{}/rotate_credentials",
+   "POST /v2/provisioning/resources/{}/submit_information",
+   "POST /v2/provisioning/resources/{}/unlink"
+  ],
+  "summary": "List Providers",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/provisioning/mcp"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/signals/account_activities",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "DELETE /v2/signals/account_activities/{}",
+   "GET /v2/signals/account_activities/{}",
+   "POST /v2/signals/account_activities"
+  ],
+  "summary": "Create an Account Activity",
+  "state": "announced",
+  "announcedOn": "2026-08-26",
+  "leadDays": 0,
+  "quote": "g api Adds Account Signals, Account Evaluations, and Account Activity APIs in public preview"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/three_d_secure/authentications",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v1/three_d_secure/authentications",
+   "GET /v1/three_d_secure/authentications/{}",
+   "POST /v1/three_d_secure/authentications",
+   "POST /v1/three_d_secure/authentications/{}/cancel",
+   "POST /v1/three_d_secure/authentications/{}/submit"
+  ],
+  "summary": "List all 3D Secure Authentications",
+  "state": "unannounced",
+  "docs": "https://stripe.com/payments/authentication"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/data/query_runs",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /v2/data/query_runs/{}",
+   "POST /v2/data/query_runs"
+  ],
+  "summary": "Create a Query Run",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/data/report_runs",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /v2/data/report_runs/{}",
+   "POST /v2/data/report_runs"
+  ],
+  "summary": "Create a Report Run",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/data/reports",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /v2/data/reports",
+   "GET /v2/data/reports/{}"
+  ],
+  "summary": "List Reports",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/data/api/reports"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/data/schemas",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /v2/data/schemas",
+   "GET /v2/data/schemas/{}"
+  ],
+  "summary": "List Schemas",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/data/api/schemas"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/transactions/{}/refresh_regulatory_receipt",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "POST /v2/money_management/transactions/{}/refresh_regulatory_receipt"
+  ],
+  "summary": "Refresh regulatory receipt a Transaction",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/account_sessions",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "POST /v2/core/account_sessions"
+  ],
+  "summary": "Create an Account Session Resource",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-11-18",
+  "leadDays": 20,
+  "quote": "Terminal, Treasury Non-breaking api Documents the Account Session configuration for additional embedded components"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/accounts/{}/reject",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "POST /v2/core/accounts/{}/reject"
+  ],
+  "summary": "Reject an account",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/account/reject"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/accounts/{}/unreject",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "POST /v2/core/accounts/{}/unreject"
+  ],
+  "summary": "Unreject an account",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/account/unreject"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/vault/gb_bank_accounts/{}/unarchive",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "POST /v2/core/vault/gb_bank_accounts/{}/unarchive"
+  ],
+  "summary": "Unarchive a GB Bank Account",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/invoice-rendering-template/unarchive"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/vault/us_bank_accounts/{}/unarchive",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "POST /v2/core/vault/us_bank_accounts/{}/unarchive"
+  ],
+  "summary": "Unarchive a US Bank Account",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/invoice-rendering-template/unarchive"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/funding_intents",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "GET /v2/money_management/funding_intents",
+   "GET /v2/money_management/funding_intents/{}",
+   "POST /v2/money_management/funding_intents",
+   "POST /v2/money_management/funding_intents/{}",
+   "POST /v2/money_management/funding_intents/{}/cancel",
+   "POST /v2/money_management/funding_intents/{}/confirm"
+  ],
+  "summary": "List FundingIntents",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/funding_sessions",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "POST /v2/money_management/funding_sessions"
+  ],
+  "summary": "Create a Funding Session",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/inbound_fundings",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "GET /v2/money_management/inbound_fundings",
+   "GET /v2/money_management/inbound_fundings/{}"
+  ],
+  "summary": "List InboundFundings",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/inbound_transfer_mandates",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "GET /v2/money_management/inbound_transfer_mandates",
+   "GET /v2/money_management/inbound_transfer_mandates/{}",
+   "POST /v2/money_management/inbound_transfer_mandates",
+   "POST /v2/money_management/inbound_transfer_mandates/{}/cancel"
+  ],
+  "summary": "List Inbound Transfer Mandates",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/payout_intents/{}/refresh_fx_quote",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "POST /v2/money_management/payout_intents/{}/refresh_fx_quote"
+  ],
+  "summary": "Refresh a PayoutIntent’s FX quote",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/payout_intents/{}/refresh_recipient_verification",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "POST /v2/money_management/payout_intents/{}/refresh_recipient_verification"
+  ],
+  "summary": "Refresh a Payout Intent's recipient verification",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/reward_program_enrollments",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "GET /v2/money_management/reward_program_enrollments",
+   "GET /v2/money_management/reward_program_enrollments/{}",
+   "POST /v2/money_management/reward_program_enrollments",
+   "POST /v2/money_management/reward_program_enrollments/{}/activate",
+   "POST /v2/money_management/reward_program_enrollments/{}/deactivate"
+  ],
+  "summary": "List Reward Program Enrollments",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/reward_programs",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "GET /v2/money_management/reward_programs",
+   "GET /v2/money_management/reward_programs/{}",
+   "GET /v2/money_management/reward_programs/{}/rules",
+   "GET /v2/money_management/reward_programs/{}/rules/{}",
+   "POST /v2/money_management/reward_programs",
+   "POST /v2/money_management/reward_programs/{}",
+   "POST /v2/money_management/reward_programs/{}/activate",
+   "POST /v2/money_management/reward_programs/{}/deactivate",
+   "POST /v2/money_management/reward_programs/{}/rules",
+   "POST /v2/money_management/reward_programs/{}/rules/{}",
+   "POST /v2/money_management/reward_programs/{}/rules/{}/activate",
+   "POST /v2/money_management/reward_programs/{}/rules/{}/deactivate"
+  ],
+  "summary": "List Reward Programs",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/risk/forms",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "GET /v2/risk/forms/{}",
+   "POST /v2/risk/forms/{}"
+  ],
+  "summary": "Retrieve a Form",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/checkout/form/quickstart"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/risk/forms",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "GET /v1/risk/forms/{}",
+   "POST /v1/risk/forms/{}"
+  ],
+  "summary": "Retrieve a Form",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/checkout/form/quickstart"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/data/operations/search",
+  "firstSeen": "2026-10-29",
+  "items": [
+   "POST /v2/data/operations/search"
+  ],
+  "summary": "Search discovery a Search Result List",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/tax/certificates",
+  "firstSeen": "2026-11-10",
+  "items": [
+   "DELETE /v1/tax/certificates/{}",
+   "GET /v1/tax/certificates",
+   "GET /v1/tax/certificates/{}",
+   "POST /v1/tax/certificates"
+  ],
+  "summary": "List tax certificates",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/tax/certificates"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/tax/forms/{}/corrections",
+  "firstSeen": "2026-11-10",
+  "items": [
+   "POST /v1/tax/forms/{}/corrections"
+  ],
+  "summary": "Create a tax form correction",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/spending_mandates",
+  "firstSeen": "2026-11-10",
+  "items": [
+   "GET /v2/money_management/spending_mandates",
+   "GET /v2/money_management/spending_mandates/{}",
+   "POST /v2/money_management/spending_mandates/{}/cancel"
+  ],
+  "summary": "List Spending Mandates",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-12-16",
+  "leadDays": 36,
+  "quote": "y Non-breaking api Adds ACH debit controls through Spending Mandates and Financial Account flow settings"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "POST /v1/invoice_rendering_templates",
+  "firstSeen": "2026-11-18",
+  "items": [
+   "POST /v1/invoice_rendering_templates",
+   "POST /v1/invoice_rendering_templates/{}"
+  ],
+  "summary": "Create an invoice rendering template",
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/invoicing/invoice-rendering-template"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/billing/groups",
+  "firstSeen": "2026-11-18",
+  "items": [
+   "GET /v2/billing/groups",
+   "GET /v2/billing/groups/{}",
+   "GET /v2/billing/groups/{}/spend_modifier_rules",
+   "GET /v2/billing/groups/{}/spend_modifier_rules/{}",
+   "POST /v2/billing/groups",
+   "POST /v2/billing/groups/{}",
+   "POST /v2/billing/groups/{}/cancel",
+   "POST /v2/billing/groups/{}/invoices"
+  ],
+  "summary": "List Billing Groups",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "POST /v2/money_management/spending_mandates",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "POST /v2/money_management/spending_mandates",
+   "POST /v2/money_management/spending_mandates/{}"
+  ],
+  "summary": "Create a Spending Mandate",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/risk/evaluation_outcomes",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "GET /v2/risk/evaluation_outcomes",
+   "GET /v2/risk/evaluation_outcomes/{}"
+  ],
+  "summary": "List Evaluation Outcomes",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/dispute_adjustments",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "GET /v2/money_management/dispute_adjustments",
+   "GET /v2/money_management/dispute_adjustments/{}"
+  ],
+  "summary": "List Dispute Adjustments",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/disputes",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "GET /v2/money_management/disputes",
+   "GET /v2/money_management/disputes/{}",
+   "POST /v2/money_management/disputes"
+  ],
+  "summary": "List Disputes",
+  "notPublic": true,
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/disputes/api"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/test_helpers/money_management/inbound_transfers",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "POST /v2/test_helpers/money_management/inbound_transfers/{}/fail",
+   "POST /v2/test_helpers/money_management/inbound_transfers/{}/return",
+   "POST /v2/test_helpers/money_management/inbound_transfers/{}/succeed"
+  ],
+  "summary": "Fail an InboundTransfer",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-10-28",
+  "leadDays": 0,
+  "quote": "ategory --- --- --- --- Adds support for the Inbound Transfers v2 API"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/pricing_experiments",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "GET /v1/pricing_experiments/{}",
+   "POST /v1/pricing_experiments/{}/resolve"
+  ],
+  "summary": "Retrieve a pricing experiment",
+  "state": "unannounced",
+  "docs": "https://stripe.com/resources/more/pricing-experiments"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/accounts/{}/merges",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "GET /v2/core/accounts/{}/merges/{}",
+   "POST /v2/core/accounts/{}/merges"
+  ],
+  "summary": "Create an Account Merge",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/accounts/{}/update_tax_information_requirements",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "POST /v2/core/accounts/{}/update_tax_information_requirements"
+  ],
+  "summary": "Update tax information requirements",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/core/vault/outbound_routes",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "DELETE /v2/core/vault/outbound_routes/{}",
+   "GET /v2/core/vault/outbound_routes",
+   "GET /v2/core/vault/outbound_routes/{}",
+   "POST /v2/core/vault/outbound_routes",
+   "POST /v2/core/vault/outbound_routes/{}"
+  ],
+  "summary": "List Outbound Routes",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/terminal/deploy_plans",
+  "firstSeen": "2026-12-14",
+  "items": [
+   "GET /v1/terminal/deploy_plans",
+   "GET /v1/terminal/deploy_plans/{}",
+   "POST /v1/terminal/deploy_plans",
+   "POST /v1/terminal/deploy_plans/{}/activate",
+   "POST /v1/terminal/deploy_plans/{}/advance",
+   "POST /v1/terminal/deploy_plans/{}/pause"
+  ],
+  "summary": "List all DeployPlans",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/terminal/device_asset_versions",
+  "firstSeen": "2026-12-14",
+  "items": [
+   "GET /v1/terminal/device_asset_versions",
+   "GET /v1/terminal/device_asset_versions/{}",
+   "POST /v1/terminal/device_asset_versions",
+   "POST /v1/terminal/device_asset_versions/{}",
+   "POST /v1/terminal/device_asset_versions/{}/archive",
+   "POST /v1/terminal/device_asset_versions/{}/unarchive"
+  ],
+  "summary": "List all DeviceAssetVersions",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/terminal/device_assets",
+  "firstSeen": "2026-12-14",
+  "items": [
+   "GET /v1/terminal/device_assets",
+   "GET /v1/terminal/device_assets/{}",
+   "POST /v1/terminal/device_assets",
+   "POST /v1/terminal/device_assets/{}/archive",
+   "POST /v1/terminal/device_assets/{}/unarchive"
+  ],
+  "summary": "List all DeviceAssets",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v1/terminal/device_deploy_groups",
+  "firstSeen": "2026-12-14",
+  "items": [
+   "DELETE /v1/terminal/device_deploy_groups/{}",
+   "GET /v1/terminal/device_deploy_groups",
+   "GET /v1/terminal/device_deploy_groups/{}",
+   "POST /v1/terminal/device_deploy_groups",
+   "POST /v1/terminal/device_deploy_groups/{}"
+  ],
+  "summary": "List all DeviceDeployGroups",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+  "firstSeen": "2026-12-14",
+  "items": [
+   "POST /v2/money_management/outbound_setup_intents/create_from_financial_connections"
+  ],
+  "summary": "Create an Outbound Setup Intent from a Financial Connections Account",
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "/v2/money_management/outbound_setup_intents/create_from_token",
+  "firstSeen": "2026-12-14",
+  "items": [
+   "POST /v2/money_management/outbound_setup_intents/create_from_token"
+  ],
+  "summary": "Create outbound setup intent from token an Outbound Setup Intent",
+  "notPublic": true,
+  "state": "unannounced"
+ },
+ {
+  "company": "stripe",
+  "kind": "endpoint",
+  "key": "POST /v2/payments/off_session_payments/{}",
+  "firstSeen": "2026-12-14",
+  "items": [
+   "POST /v2/payments/off_session_payments/{}"
+  ],
+  "summary": "Update an Off Session Payment",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-12-16",
+  "leadDays": 2,
+  "quote": "on-payment-records.md) Payments Non-breaking api Adds the Off Session Payments v2 API"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/spend_limit",
+  "firstSeen": "2026-07-23",
+  "items": [
+   "DELETE /organization/spend_limit",
+   "GET /organization/spend_limit",
+   "POST /organization/spend_limit"
+  ],
+  "summary": "Get the organization's hard spend limit.",
+  "state": "announced",
+  "announcedOn": "2026-07-22",
+  "leadDays": 0,
+  "quote": "Jul 22 Feature Added hard spend limits for organizations and projects on the OpenAI API platform."
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/projects/{}/spend_limit",
+  "firstSeen": "2026-07-23",
+  "items": [
+   "DELETE /organization/projects/{}/spend_limit",
+   "GET /organization/projects/{}/spend_limit",
+   "POST /organization/projects/{}/spend_limit"
+  ],
+  "summary": "Get a project's hard spend limit.",
+  "state": "announced",
+  "announcedOn": "2026-07-22",
+  "leadDays": 0,
+  "quote": "Jul 22 Feature Added hard spend limits for organizations and projects on the OpenAI API platform."
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/content_provenance_checks",
+  "firstSeen": "2026-07-31",
+  "items": [
+   "POST /content_provenance_checks"
+  ],
+  "summary": "Check whether an image or audio file contains known OpenAI provenance signals. [Learn more about content provenance](/api/docs/guides/content-provenance). If `n",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/content_provenance_checks"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/safety/alerts",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /safety/alerts/{}"
+  ],
+  "summary": "Get a safety alert belonging to the authenticated API project.",
+  "state": "announced",
+  "announcedOn": "2026-09-03",
+  "leadDays": 0,
+  "quote": "ork in supported Responses API requests. Checks can trigger safety alerts or stop a conversation for review. Start with Using GPT-6"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/agents",
+  "firstSeen": "2026-09-10",
+  "items": [
+   "DELETE /agents/environments/templates/{}",
+   "DELETE /agents/sessions/{}",
+   "DELETE /agents/sessions/{}/artifacts/{}",
+   "DELETE /agents/{}",
+   "GET /agents",
+   "GET /agents/environments/templates",
+   "GET /agents/environments/templates/{}",
+   "GET /agents/environments/{}",
+   "GET /agents/environments/{}/files",
+   "GET /agents/sessions",
+   "GET /agents/sessions/{}",
+   "GET /agents/sessions/{}/artifacts",
+   "GET /agents/sessions/{}/artifacts/{}",
+   "GET /agents/sessions/{}/artifacts/{}/content",
+   "GET /agents/sessions/{}/events",
+   "GET /agents/sessions/{}/items",
+   "GET /agents/sessions/{}/subagents",
+   "GET /agents/sessions/{}/subagents/{}",
+   "GET /agents/sessions/{}/subagents/{}/items",
+   "GET /agents/sessions/{}/subagents/{}/turns",
+   "GET /agents/sessions/{}/subagents/{}/turns/{}",
+   "GET /agents/sessions/{}/subagents/{}/turns/{}/items",
+   "GET /agents/sessions/{}/turns",
+   "GET /agents/sessions/{}/turns/{}",
+   "GET /agents/{}",
+   "POST /agents",
+   "POST /agents/environments/templates",
+   "POST /agents/environments/templates/{}",
+   "POST /agents/environments/{}/files",
+   "POST /agents/sessions",
+   "POST /agents/sessions/{}",
+   "POST /agents/sessions/{}/events",
+   "POST /agents/{}"
+  ],
+  "summary": "Retrieves an execution environment's connection status and safe installed metadata. See [environment lifecycle](https://developers.openai.com/api/docs/guides/ag",
+  "state": "announced",
+  "announcedOn": "2026-07-28",
+  "leadDays": 0,
+  "quote": "A new field report shows how scientists use AI coding agents to modernize scientific computing, accelerating software de"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/vaults",
+  "firstSeen": "2026-09-10",
+  "items": [
+   "DELETE /vaults/{}",
+   "DELETE /vaults/{}/credentials/{}",
+   "GET /vaults",
+   "GET /vaults/{}",
+   "GET /vaults/{}/credentials",
+   "GET /vaults/{}/credentials/{}",
+   "POST /vaults",
+   "POST /vaults/{}/credentials",
+   "POST /vaults/{}/credentials/{}"
+  ],
+  "summary": "Lists vaults using ID-based pagination. See [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/docs/guides/agents-api/tools/vaults"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/live/sessions",
+  "firstSeen": "2026-09-10",
+  "items": [
+   "GET /live/sessions/{}/content",
+   "POST /live/sessions",
+   "POST /live/sessions/{}/accept",
+   "POST /live/sessions/{}/fork",
+   "POST /live/sessions/{}/hangup",
+   "POST /live/sessions/{}/refer",
+   "POST /live/sessions/{}/reject"
+  ],
+  "summary": "Create a Live WebRTC session. Start with the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting).",
+  "state": "announced",
+  "announcedOn": "2026-09-10",
+  "leadDays": 0,
+  "quote": "ld agents with a managed Codex harness while OpenAI handles session orchestration, context compaction, and recovery. Use durab"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/webhook_endpoints",
+  "firstSeen": "2026-09-16",
+  "items": [
+   "DELETE /webhook_endpoints/{}",
+   "GET /webhook_endpoints",
+   "GET /webhook_endpoints/{}",
+   "POST /webhook_endpoints",
+   "POST /webhook_endpoints/{}",
+   "POST /webhook_endpoints/{}/rotate_secret",
+   "POST /webhook_endpoints/{}/test"
+  ],
+  "summary": "List Webhook Endpoints",
+  "state": "announced",
+  "announcedOn": "2026-12-15",
+  "leadDays": 90,
+  "quote": "Dec 15 Feature · API: v1/organization/webhook_endpoints · API: v1/organization/webhook_event_types Use an Admin AP"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/webhook_event_types",
+  "firstSeen": "2026-09-16",
+  "items": [
+   "GET /webhook_event_types"
+  ],
+  "summary": "List Webhook Event Types",
+  "state": "announced",
+  "announcedOn": "2026-12-15",
+  "leadDays": 90,
+  "quote": "I: v1/organization/webhook_endpoints · API: v1/organization/webhook_event_types Use an Admin API key to list the webhook event types avai"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/external_storage",
+  "firstSeen": "2026-09-18",
+  "items": [
+   "DELETE /organization/external_storage/{}",
+   "GET /organization/external_storage",
+   "GET /organization/external_storage/{}",
+   "POST /organization/external_storage",
+   "POST /organization/external_storage/{}/validate"
+  ],
+  "summary": "List external storage configurations",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/external_storage"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/safety/cases",
+  "firstSeen": "2026-09-19",
+  "items": [
+   "GET /safety/cases/{}"
+  ],
+  "summary": "Get safety case",
+  "state": "announced",
+  "announcedOn": "2026-09-28",
+  "leadDays": 9,
+  "quote": "0:00 GMT https://openai.com/index/towards-safety-cases-for-frontier-ai-training https://openai.com/index/towards-safety-cases-for-frontier-ai-training"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/evals/{}/runs/{}/cancel",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "POST /evals/{}/runs/{}/cancel"
+  ],
+  "summary": "Cancel eval run",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/beta/subresources/threads/subresources/runs/methods/cancel"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/agents/sessions/{}/traces",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /agents/sessions/{}/traces"
+  ],
+  "summary": "List agent session traces",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/traces"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/agents/sessions/{}/turns/{}/items",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "GET /agents/sessions/{}/turns/{}/items"
+  ],
+  "summary": "List agent session turn items",
+  "state": "announced",
+  "announcedOn": "2026-10-02",
+  "leadDays": 0,
+  "quote": "Oct 2 Feature · API: v1/agents/sessions Added item history for individual root-agent turns"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/decisions",
+  "firstSeen": "2026-10-06",
+  "items": [
+   "POST /decisions"
+  ],
+  "summary": "Create a decision",
+  "state": "announced",
+  "announcedOn": "2026-08-28",
+  "leadDays": 0,
+  "quote": "Our decision on Cursor following its acquisition by SpaceX"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "POST /vaults/{}",
+  "firstSeen": "2026-10-06",
+  "items": [
+   "POST /vaults/{}"
+  ],
+  "summary": "Update a vault",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/docs/guides/agents-api/tools/vaults"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/agents/environments",
+  "firstSeen": "2026-10-08",
+  "items": [
+   "GET /agents/environments",
+   "POST /agents/environments"
+  ],
+  "summary": "List agent environments",
+  "state": "announced",
+  "announcedOn": "2026-10-09",
+  "leadDays": 1,
+  "quote": "x before attaching it to an Agents API session. Prewarming improves latency by creating and co"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/usage/decisions",
+  "firstSeen": "2026-10-09",
+  "items": [
+   "GET /organization/usage/decisions"
+  ],
+  "summary": "Decisions",
+  "state": "announced",
+  "announcedOn": "2026-10-06",
+  "leadDays": 0,
+  "quote": "ture · Model: gpt-6-luna · API: v1/decisions Released the Decisions API"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "POST /organization/projects/{}/api_keys/{}",
+  "firstSeen": "2026-10-13",
+  "items": [
+   "POST /organization/projects/{}/api_keys/{}"
+  ],
+  "summary": "Update project API key",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/api_keys"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/audio/voices/{}",
+  "firstSeen": "2026-10-21",
+  "items": [
+   "DELETE /audio/voices/{}"
+  ],
+  "summary": "Delete voice",
+  "state": "announced",
+  "announcedOn": "2026-10-16",
+  "leadDays": 0,
+  "quote": "Oct 16 Feature · Model: gpt-live-1 · API: v1/audio/voices · API: v1/live/sessions Released prompt-to-voice"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/agents/automations",
+  "firstSeen": "2026-10-23",
+  "items": [
+   "DELETE /agents/automations/{}",
+   "GET /agents/automations",
+   "GET /agents/automations/{}",
+   "GET /agents/automations/{}/invocations",
+   "GET /agents/automations/{}/invocations/{}",
+   "POST /agents/automations",
+   "POST /agents/automations/{}",
+   "POST /agents/automations/{}/invocations",
+   "POST /agents/automations/{}/pause",
+   "POST /agents/automations/{}/resume"
+  ],
+  "summary": "Create an automation",
+  "state": "announced",
+  "announcedOn": "2026-10-23",
+  "leadDays": 0,
+  "quote": "Oct 23 Feature · API: v1/agents/automations Added scheduled automations"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/external_keys",
+  "firstSeen": "2026-10-28",
+  "items": [
+   "DELETE /organization/external_keys/{}",
+   "GET /organization/external_keys",
+   "GET /organization/external_keys/{}",
+   "POST /organization/external_keys",
+   "POST /organization/external_keys/{}/validate"
+  ],
+  "summary": "Add an external key config for an organization",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/external_keys"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/workload_identity_providers",
+  "firstSeen": "2026-11-03",
+  "items": [
+   "DELETE /organization/workload_identity_providers/{}",
+   "DELETE /organization/workload_identity_providers/{}/federation_rules/{}",
+   "GET /organization/workload_identity_providers",
+   "GET /organization/workload_identity_providers/{}",
+   "GET /organization/workload_identity_providers/{}/federation_rules",
+   "GET /organization/workload_identity_providers/{}/federation_rules/{}",
+   "POST /organization/workload_identity_providers",
+   "POST /organization/workload_identity_providers/{}",
+   "POST /organization/workload_identity_providers/{}/federation_rules",
+   "POST /organization/workload_identity_providers/{}/federation_rules/{}"
+  ],
+  "summary": "List Platform workload identity providers",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/workload_identity_providers"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/projects/{}/service_tier_settings",
+  "firstSeen": "2026-11-03",
+  "items": [
+   "GET /organization/projects/{}/service_tier_settings",
+   "POST /organization/projects/{}/service_tier_settings"
+  ],
+  "summary": "Retrieve project service tier settings",
+  "state": "announced",
+  "announcedOn": "2026-12-04",
+  "leadDays": 31,
+  "quote": "ec 4 Feature · API: v1/organization · API: v1/organization/service_tier_settings · API: v1/organization/api_key_settings Use an Admin API k"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/health",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "DELETE /organization/health/alert_rules/{}",
+   "GET /organization/health/alert_rules",
+   "GET /organization/health/alert_rules/{}",
+   "GET /organization/health/alerts/{}",
+   "POST /organization/health/alert_rules",
+   "POST /organization/health/alert_rules/{}"
+  ],
+  "summary": "Retrieve a health alert",
+  "state": "announced",
+  "announcedOn": "2026-12-03",
+  "leadDays": 2,
+  "quote": "Dec 3 Feature Released Health alerts"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/projects/{}/health",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "DELETE /organization/projects/{}/health/alert_rules/{}",
+   "GET /organization/projects/{}/health/alert_rules",
+   "GET /organization/projects/{}/health/alert_rules/{}",
+   "GET /organization/projects/{}/health/alerts/{}",
+   "POST /organization/projects/{}/health/alert_rules",
+   "POST /organization/projects/{}/health/alert_rules/{}"
+  ],
+  "summary": "Retrieve a project health alert",
+  "state": "announced",
+  "announcedOn": "2026-12-03",
+  "leadDays": 2,
+  "quote": "Dec 3 Feature Released Health alerts"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /organization",
+   "POST /organization"
+  ],
+  "summary": "Get organization",
+  "state": "announced",
+  "announcedOn": "2026-10-21",
+  "leadDays": 0,
+  "quote": "which service tiers projects can use in Platform settings. Organization settings can restrict service tiers for all projects. See"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/service_tier_settings",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /organization/service_tier_settings",
+   "POST /organization/service_tier_settings"
+  ],
+  "summary": "Retrieve organization service tier settings",
+  "state": "announced",
+  "announcedOn": "2026-12-04",
+  "leadDays": 0,
+  "quote": "Dec 4 Feature · API: v1/organization · API: v1/organization/service_tier_settings · API: v1/organization/api_key_settings Use an Admin API k"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/api_key_settings",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /organization/api_key_settings",
+   "POST /organization/api_key_settings"
+  ],
+  "summary": "Retrieve organization API key settings",
+  "state": "announced",
+  "announcedOn": "2026-12-04",
+  "leadDays": 0,
+  "quote": "tion · API: v1/organization/service_tier_settings · API: v1/organization/api_key_settings Use an Admin API key to read"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/agents/history_stores",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "DELETE /agents/history_stores/{}",
+   "GET /agents/history_stores",
+   "GET /agents/history_stores/{}",
+   "GET /agents/history_stores/{}/sessions",
+   "POST /agents/history_stores",
+   "POST /agents/history_stores/{}"
+  ],
+  "summary": "Create a history store",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/agents/memory_stores",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "DELETE /agents/memory_stores/{}/notes/{}",
+   "GET /agents/memory_stores",
+   "GET /agents/memory_stores/{}",
+   "GET /agents/memory_stores/{}/notes",
+   "GET /agents/memory_stores/{}/notes/{}",
+   "POST /agents/memory_stores",
+   "POST /agents/memory_stores/{}",
+   "POST /agents/memory_stores/{}/notes",
+   "POST /agents/memory_stores/{}/notes/{}"
+  ],
+  "summary": "Create a memory store",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/memory_stores"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/text_watermarking",
+  "firstSeen": "2026-12-11",
+  "items": [
+   "GET /organization/text_watermarking",
+   "POST /organization/text_watermarking"
+  ],
+  "summary": "Get organization text watermarking settings",
+  "state": "announced",
+  "announcedOn": "2026-12-11",
+  "leadDays": 0,
+  "quote": "Dec 11 Feature · API: v1/organization/text_watermarking · API: v1/organization/projects/{project_id}/text_watermark"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/projects/{}/text_watermarking",
+  "firstSeen": "2026-12-11",
+  "items": [
+   "GET /organization/projects/{}/text_watermarking",
+   "POST /organization/projects/{}/text_watermarking"
+  ],
+  "summary": "Get project text watermarking settings",
+  "state": "announced",
+  "announcedOn": "2026-12-11",
+  "leadDays": 0,
+  "quote": "I: v1/organization/text_watermarking · API: v1/organization/projects/{project_id}/text_watermarking If your organization has access to text watermarking, you"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/api_key_expiry_policy",
+  "firstSeen": "2026-12-15",
+  "items": [
+   "GET /organization/api_key_expiry_policy"
+  ],
+  "summary": "Retrieve organization API key expiry policy",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/api_key_expiry_policy"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/projects/{}/api_key_expiry_policy",
+  "firstSeen": "2026-12-15",
+  "items": [
+   "GET /organization/projects/{}/api_key_expiry_policy"
+  ],
+  "summary": "Retrieve project API key expiry policy",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/api_key_expiry_policy"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/webhook_endpoints",
+  "firstSeen": "2026-12-15",
+  "items": [
+   "DELETE /organization/webhook_endpoints/{}",
+   "GET /organization/webhook_endpoints",
+   "GET /organization/webhook_endpoints/{}",
+   "POST /organization/webhook_endpoints",
+   "POST /organization/webhook_endpoints/{}",
+   "POST /organization/webhook_endpoints/{}/rotate_secret",
+   "POST /organization/webhook_endpoints/{}/test"
+  ],
+  "summary": "List Organization Webhook Endpoints",
+  "state": "announced",
+  "announcedOn": "2026-12-15",
+  "leadDays": 0,
+  "quote": "Dec 15 Feature · API: v1/organization/webhook_endpoints · API: v1/organization/webhook_event_types Use an Admin AP"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/organization/webhook_event_types",
+  "firstSeen": "2026-12-15",
+  "items": [
+   "GET /organization/webhook_event_types"
+  ],
+  "summary": "List Organization Webhook Event Types",
+  "state": "announced",
+  "announcedOn": "2026-12-15",
+  "leadDays": 0,
+  "quote": "Feature · API: v1/organization/webhook_endpoints · API: v1/organization/webhook_event_types Use an Admin API key to list the webhook event types avai"
+ },
+ {
+  "company": "openai",
+  "kind": "endpoint",
+  "key": "/agents/sessions/{}/outcomes/{}/evaluations",
+  "firstSeen": "2026-12-16",
+  "items": [
+   "GET /agents/sessions/{}/outcomes/{}/evaluations",
+   "GET /agents/sessions/{}/outcomes/{}/evaluations/{}"
+  ],
+  "summary": "List evaluations",
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/cookbook/examples/evaluation/promptfoo_migration/readme"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations",
+  "firstSeen": "2026-08-26",
+  "items": [
+   "DELETE /v1/organizations/external_keys/{}",
+   "DELETE /v1/organizations/federation_rules/{}/workspaces/{}",
+   "DELETE /v1/organizations/invites/{}",
+   "DELETE /v1/organizations/service_accounts/{}/workspaces/{}",
+   "DELETE /v1/organizations/users/{}",
+   "DELETE /v1/organizations/workspaces/{}/members/{}",
+   "DELETE /v1/organizations/workspaces/{}/service_accounts/{}",
+   "GET /v1/organizations/api_keys",
+   "GET /v1/organizations/api_keys/{}",
+   "GET /v1/organizations/external_keys",
+   "GET /v1/organizations/external_keys/{}",
+   "GET /v1/organizations/federation_issuers",
+   "GET /v1/organizations/federation_issuers/{}",
+   "GET /v1/organizations/federation_rules",
+   "GET /v1/organizations/federation_rules/{}",
+   "GET /v1/organizations/federation_rules/{}/workspaces",
+   "GET /v1/organizations/invites",
+   "GET /v1/organizations/invites/{}",
+   "GET /v1/organizations/me",
+   "GET /v1/organizations/rate_limits",
+   "GET /v1/organizations/service_accounts",
+   "GET /v1/organizations/service_accounts/{}",
+   "GET /v1/organizations/service_accounts/{}/workspaces",
+   "GET /v1/organizations/users",
+   "GET /v1/organizations/users/{}",
+   "GET /v1/organizations/workspaces",
+   "GET /v1/organizations/workspaces/{}",
+   "GET /v1/organizations/workspaces/{}/members",
+   "GET /v1/organizations/workspaces/{}/members/{}",
+   "GET /v1/organizations/workspaces/{}/rate_limits",
+   "GET /v1/organizations/workspaces/{}/service_accounts",
+   "GET /v1/organizations/workspaces/{}/service_accounts/{}",
+   "POST /v1/organizations/api_keys/{}",
+   "POST /v1/organizations/external_keys",
+   "POST /v1/organizations/external_keys/{}",
+   "POST /v1/organizations/external_keys/{}/validate",
+   "POST /v1/organizations/federation_issuers",
+   "POST /v1/organizations/federation_issuers/{}",
+   "POST /v1/organizations/federation_issuers/{}/archive",
+   "POST /v1/organizations/federation_rules",
+   "POST /v1/organizations/federation_rules/{}",
+   "POST /v1/organizations/federation_rules/{}/archive",
+   "POST /v1/organizations/federation_rules/{}/workspaces",
+   "POST /v1/organizations/invites",
+   "POST /v1/organizations/service_accounts",
+   "POST /v1/organizations/service_accounts/{}",
+   "POST /v1/organizations/service_accounts/{}/archive",
+   "POST /v1/organizations/service_accounts/{}/workspaces",
+   "POST /v1/organizations/users/{}",
+   "POST /v1/organizations/workspaces",
+   "POST /v1/organizations/workspaces/{}",
+   "POST /v1/organizations/workspaces/{}/archive",
+   "POST /v1/organizations/workspaces/{}/members",
+   "POST /v1/organizations/workspaces/{}/members/{}",
+   "POST /v1/organizations/workspaces/{}/service_accounts",
+   "POST /v1/organizations/workspaces/{}/service_accounts/{}"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-07-14",
+  "leadDays": 0,
+  "quote": "manage the people in your Claude Enterprise (claude.ai) organization with the Admin API (see the Admin API reference"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/compliance_settings",
+  "firstSeen": "2026-09-01",
+  "items": [
+   "GET /v1/organizations/compliance_settings",
+   "POST /v1/organizations/compliance_settings"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-09-30",
+  "leadDays": 29,
+  "quote": "identity federation, customer-managed encryption keys, and compliance settings are out of beta: call them under client.organization and"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/plugins",
+  "firstSeen": "2026-09-28",
+  "items": [
+   "DELETE /v1/organizations/plugins/{}",
+   "DELETE /v1/organizations/plugins/{}/installation_settings/{}",
+   "GET /v1/organizations/plugins",
+   "GET /v1/organizations/plugins/{}",
+   "GET /v1/organizations/plugins/{}/installation_settings",
+   "GET /v1/organizations/plugins/{}/shares",
+   "GET /v1/organizations/plugins/{}/versions",
+   "GET /v1/organizations/plugins/{}/versions/{}",
+   "GET /v1/organizations/plugins/{}/versions/{}/content",
+   "POST /v1/organizations/plugins",
+   "POST /v1/organizations/plugins/{}",
+   "POST /v1/organizations/plugins/{}/installation_settings/{}",
+   "POST /v1/organizations/plugins/{}/versions"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-14",
+  "leadDays": 77,
+  "quote": "December 14, 2026 The Plugins API"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/plugin_marketplaces",
+  "firstSeen": "2026-09-28",
+  "items": [
+   "GET /v1/organizations/plugin_marketplaces",
+   "GET /v1/organizations/plugin_marketplaces/{}",
+   "POST /v1/organizations/plugin_marketplaces/validate_archive",
+   "POST /v1/organizations/plugin_marketplaces/validate_repository",
+   "POST /v1/organizations/plugin_marketplaces/{}"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/api/organization/plugin_marketplaces"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/analytics",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /v1/organizations/analytics/apps/chat/projects",
+   "GET /v1/organizations/analytics/artifacts",
+   "GET /v1/organizations/analytics/connectors",
+   "GET /v1/organizations/analytics/cost_report",
+   "GET /v1/organizations/analytics/plugins",
+   "GET /v1/organizations/analytics/skills",
+   "GET /v1/organizations/analytics/summaries",
+   "GET /v1/organizations/analytics/usage_report",
+   "GET /v1/organizations/analytics/user_cost_report",
+   "GET /v1/organizations/analytics/user_usage_report",
+   "GET /v1/organizations/analytics/users"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-08-26",
+  "leadDays": 0,
+  "quote": "cost reports and the Claude Enterprise user-management and analytics endpoints remain curl-only. The CLI and SDKs read an Admin API key fr"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/spend_limits",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "DELETE /v1/organizations/spend_limits/{}",
+   "GET /v1/organizations/spend_limits",
+   "GET /v1/organizations/spend_limits/effective",
+   "GET /v1/organizations/spend_limits/{}",
+   "POST /v1/organizations/spend_limits"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-09-01",
+  "leadDays": 0,
+  "quote": "form.claude.com/docs/en/manage-claude/user-management) and spend limits"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/spend_limit_increase_requests",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /v1/organizations/spend_limit_increase_requests",
+   "GET /v1/organizations/spend_limit_increase_requests/{}",
+   "POST /v1/organizations/spend_limit_increase_requests/{}/approve",
+   "POST /v1/organizations/spend_limit_increase_requests/{}/deny"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/rbac_groups",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "DELETE /v1/organizations/rbac_groups/{}",
+   "DELETE /v1/organizations/rbac_groups/{}/members/{}",
+   "GET /v1/organizations/rbac_groups",
+   "GET /v1/organizations/rbac_groups/{}",
+   "GET /v1/organizations/rbac_groups/{}/members",
+   "POST /v1/organizations/rbac_groups",
+   "POST /v1/organizations/rbac_groups/{}",
+   "POST /v1/organizations/rbac_groups/{}/members"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/api/organization/rbac_groups"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/rbac_roles",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /v1/organizations/rbac_roles",
+   "GET /v1/organizations/rbac_roles/{}",
+   "GET /v1/organizations/rbac_roles/{}/permissions"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/api/organization/rbac_roles"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/telemetry_destinations",
+  "firstSeen": "2026-10-14",
+  "items": [
+   "DELETE /v1/organizations/telemetry_destinations/{}",
+   "DELETE /v1/organizations/telemetry_destinations/{}/workspaces/{}",
+   "GET /v1/organizations/telemetry_destinations",
+   "GET /v1/organizations/telemetry_destinations/{}",
+   "GET /v1/organizations/telemetry_destinations/{}/workspaces",
+   "POST /v1/organizations/telemetry_destinations",
+   "POST /v1/organizations/telemetry_destinations/{}",
+   "POST /v1/organizations/telemetry_destinations/{}/test",
+   "POST /v1/organizations/telemetry_destinations/{}/workspaces/{}"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-09",
+  "leadDays": 56,
+  "quote": "nsole, including Admin API keys, can now only view and test telemetry destinations. To add, change, disable, or delete one, use the Console, s"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "DELETE /v1/user_profiles/{}",
+  "firstSeen": "2026-10-19",
+  "items": [
+   "DELETE /v1/user_profiles/{}"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/manage-claude/user-profiles"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/user_profiles/{}/action_urls",
+  "firstSeen": "2026-10-19",
+  "items": [
+   "POST /v1/user_profiles/{}/action_urls"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/api/user_profiles/action_urls"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/workspaces/{}/rate_limits/{}",
+  "firstSeen": "2026-10-19",
+  "items": [
+   "POST /v1/organizations/workspaces/{}/rate_limits/{}"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-09-30",
+  "leadDays": 0,
+  "quote": "organization info, members, invites, workspaces, API keys, rate limits, service accounts, workload identity federation, customer-m"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/webhooks",
+  "firstSeen": "2026-10-20",
+  "items": [
+   "DELETE /v1/organizations/webhooks/{}",
+   "GET /v1/organizations/webhooks",
+   "GET /v1/organizations/webhooks/{}",
+   "POST /v1/organizations/webhooks",
+   "POST /v1/organizations/webhooks/{}",
+   "POST /v1/organizations/webhooks/{}/regenerate_signing_secret"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-10-20",
+  "leadDays": 0,
+  "quote": "beta with the webhooks-2026-10-07 beta header. Its /v1/organizations/webhooks endpoints"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/analytics/usage",
+  "firstSeen": "2026-10-23",
+  "items": [
+   "GET /v1/organizations/analytics/usage"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-10-29",
+  "leadDays": 6,
+  "quote": "the analytics-usage-cost-2026-08-24 beta header. Its /v1/organizations/analytics/usage and /v1/organizations/analytics/cost endpoints report to"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/analytics/cost",
+  "firstSeen": "2026-10-23",
+  "items": [
+   "GET /v1/organizations/analytics/cost"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-10-22",
+  "leadDays": 0,
+  "quote": "closed context and tools can improve quality while reducing cost and latency. Here’s when and how to migrate. Claude Platfor"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/claude_tag",
+  "firstSeen": "2026-10-23",
+  "items": [
+   "DELETE /v1/organizations/claude_tag/bundles/{}/targets/{}",
+   "DELETE /v1/organizations/claude_tag/slack_channels/{}",
+   "GET /v1/organizations/claude_tag/bundles",
+   "GET /v1/organizations/claude_tag/bundles/{}",
+   "GET /v1/organizations/claude_tag/bundles/{}/targets",
+   "GET /v1/organizations/claude_tag/bundles/{}/targets/{}",
+   "GET /v1/organizations/claude_tag/slack_channels",
+   "GET /v1/organizations/claude_tag/slack_channels/{}",
+   "GET /v1/organizations/claude_tag/slack_workspaces",
+   "GET /v1/organizations/claude_tag/slack_workspaces/{}",
+   "POST /v1/organizations/claude_tag/bundles/{}/targets",
+   "POST /v1/organizations/claude_tag/slack_channels",
+   "POST /v1/organizations/claude_tag/slack_channels/{}",
+   "POST /v1/organizations/claude_tag/slack_workspaces/{}"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-10-23",
+  "leadDays": 0,
+  "quote": "experimental-claude-tag-2026-10-21 beta header. Its /v1/organizations/claude_tag/ endpoints read and change Claude Tag"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/users/{}/sign_out",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "POST /v1/organizations/users/{}/sign_out"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-11-13",
+  "leadDays": 8,
+  "quote": "parent organization has verified. These activities include sign-outs, account deletions, and sign-ins by email link or social lo"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "POST /v1/organizations/claude_tag/bundles/{}",
+  "firstSeen": "2026-11-14",
+  "items": [
+   "POST /v1/organizations/claude_tag/bundles/{}"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/claude_code/managed_settings",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "DELETE /v1/organizations/claude_code/managed_settings/rbac_groups/{}",
+   "GET /v1/organizations/claude_code/managed_settings/configuration",
+   "GET /v1/organizations/claude_code/managed_settings/rbac_group_default",
+   "GET /v1/organizations/claude_code/managed_settings/rbac_groups",
+   "GET /v1/organizations/claude_code/managed_settings/rbac_groups/{}",
+   "POST /v1/organizations/claude_code/managed_settings/configuration",
+   "POST /v1/organizations/claude_code/managed_settings/rbac_group_default",
+   "POST /v1/organizations/claude_code/managed_settings/rbac_groups/{}"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/external_storage",
+  "firstSeen": "2026-11-20",
+  "items": [
+   "DELETE /v1/organizations/external_storage/{}",
+   "GET /v1/organizations/external_storage",
+   "GET /v1/organizations/external_storage/{}",
+   "POST /v1/organizations/external_storage",
+   "POST /v1/organizations/external_storage/{}",
+   "POST /v1/organizations/external_storage/{}/activate"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-11-23",
+  "leadDays": 3,
+  "quote": "customer-owned-storage-events), which are in beta. We send external_storage.failed when a bucket that you use as customer-owned stora"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/user_profiles/{}/providers/google/data_controls",
+  "firstSeen": "2026-11-24",
+  "items": [
+   "GET /v1/user_profiles/{}/providers/google/data_controls",
+   "POST /v1/user_profiles/{}/providers/google/data_controls"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-11-24",
+  "leadDays": 0,
+  "quote": "November 24, 2026 We’ve added the data controls API, in beta. It sets the Cloud Storage buckets and Cloud K"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/compliance/review",
+  "firstSeen": "2026-11-24",
+  "items": [
+   "GET /v1/compliance/review/cases",
+   "GET /v1/compliance/review/cases/{}",
+   "GET /v1/compliance/review/items/{}",
+   "GET /v1/compliance/review/notices",
+   "POST /v1/compliance/review/cases/{}/respond"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/api/beta/compliance/review"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/providers/google/projects/{}/data_controls",
+  "firstSeen": "2026-11-24",
+  "items": [
+   "GET /v1/organizations/providers/google/projects/{}/data_controls",
+   "POST /v1/organizations/providers/google/projects/{}/data_controls"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-11-24",
+  "leadDays": 0,
+  "quote": "November 24, 2026 We’ve added the data controls API, in beta. It sets the Cloud Storage buckets and Cloud K"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/analytics/projects",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "GET /v1/organizations/analytics/projects"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-11-23",
+  "leadDays": 0,
+  "quote": "er days. On November 24, 2026, a fix for an undercount of project activity in the Claude Enterprise Analytics API"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/user_profiles/eligibility_lists",
+  "firstSeen": "2026-12-07",
+  "items": [
+   "GET /v1/user_profiles/eligibility_lists",
+   "GET /v1/user_profiles/eligibility_lists/{}",
+   "GET /v1/user_profiles/eligibility_lists/{}/content"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/connectors",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "GET /v1/organizations/connectors",
+   "GET /v1/organizations/connectors/{}",
+   "GET /v1/organizations/connectors/{}/rbac_roles"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-09",
+  "leadDays": 1,
+  "quote": "s connectors and connector requests through the Admin API’s Connectors API. The Connectors API is in beta for Claude Enterprise organi"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/connector_requests",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "GET /v1/organizations/connector_requests",
+   "GET /v1/organizations/connector_requests/{}",
+   "GET /v1/organizations/connector_requests/{}/requesters",
+   "POST /v1/organizations/connector_requests/{}/approve",
+   "POST /v1/organizations/connector_requests/{}/deny"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-09",
+  "leadDays": 1,
+  "quote": "data scope can now read your organization’s connectors and connector requests through the Admin API’s Connectors API. The Connectors API"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/connector_request_blocks",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "DELETE /v1/organizations/connector_request_blocks/{}",
+   "GET /v1/organizations/connector_request_blocks",
+   "GET /v1/organizations/connector_request_blocks/{}",
+   "POST /v1/organizations/connector_request_blocks/{}"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/api/beta/organization/connector_request_blocks"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/claude_tag/bundles/{}/plugins",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "GET /v1/organizations/claude_tag/bundles/{}/plugins",
+   "POST /v1/organizations/claude_tag/bundles/{}/plugins"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-03",
+  "leadDays": 0,
+  "quote": "i) can now read and replace the GitHub repositories and the plugins in an Access bundle. The endpoints are in beta for Claude Enterprise organizati"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/claude_tag/bundles/{}/repositories",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "GET /v1/organizations/claude_tag/bundles/{}/repositories",
+   "POST /v1/organizations/claude_tag/bundles/{}/repositories"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-03",
+  "leadDays": 0,
+  "quote": "-claude/claude-tag-api) can now read and replace the GitHub repositories and the plugins in an Access bundle. The endpoints are in beta for Claude Enterprise organizati"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/ip_allowlist",
+  "firstSeen": "2026-12-09",
+  "items": [
+   "GET /v1/organizations/ip_allowlist",
+   "POST /v1/organizations/ip_allowlist"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-11-05",
+  "leadDays": 0,
+  "quote": "pliance-security-posture/overview). You can now set up an IP allowlist for your organization in the Claude Console, in beta. Reque"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/apps",
+  "firstSeen": "2026-12-09",
+  "items": [
+   "GET /v1/organizations/apps/project_tag_keys",
+   "GET /v1/organizations/apps/project_tag_keys/{}",
+   "GET /v1/organizations/apps/project_tag_keys/{}/values",
+   "GET /v1/organizations/apps/projects/{}/tags",
+   "POST /v1/organizations/apps/project_tag_keys/{}/values",
+   "POST /v1/organizations/apps/projects/{}/tags"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/api/organization/analytics/apps"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "DELETE /v1/organizations/api_keys/{}",
+  "firstSeen": "2026-12-11",
+  "items": [
+   "DELETE /v1/organizations/api_keys/{}"
+  ],
+  "state": "withdrawn",
+  "withdrawnOn": "2026-12-18",
+  "docs": "https://platform.claude.com/docs/en/api/organization/api_keys"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/academy/enrollments",
+  "firstSeen": "2026-12-18",
+  "items": [
+   "GET /v1/organizations/academy/enrollments"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-21",
+  "leadDays": 3,
+  "quote": "rganizations with HIPAA readiness enabled. See Read Claude Academy enrollments with the Admin API"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "POST /v1/organizations/claude_tag/bundles",
+  "firstSeen": "2026-12-21",
+  "items": [
+   "POST /v1/organizations/claude_tag/bundles"
+  ],
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/claude_tag/bundles/{}/credentials",
+  "firstSeen": "2026-12-21",
+  "items": [
+   "DELETE /v1/organizations/claude_tag/bundles/{}/credentials/{}",
+   "GET /v1/organizations/claude_tag/bundles/{}/credentials",
+   "GET /v1/organizations/claude_tag/bundles/{}/credentials/{}",
+   "POST /v1/organizations/claude_tag/bundles/{}/credentials",
+   "POST /v1/organizations/claude_tag/bundles/{}/credentials/{}"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-22",
+  "leadDays": 1,
+  "quote": "://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials) and Manage a Claude Tag Bundle’s domains"
+ },
+ {
+  "company": "anthropic",
+  "kind": "endpoint",
+  "key": "/v1/organizations/claude_tag/bundles/{}/domains",
+  "firstSeen": "2026-12-21",
+  "items": [
+   "DELETE /v1/organizations/claude_tag/bundles/{}/domains/{}",
+   "GET /v1/organizations/claude_tag/bundles/{}/domains",
+   "GET /v1/organizations/claude_tag/bundles/{}/domains/{}",
+   "POST /v1/organizations/claude_tag/bundles/{}/domains",
+   "POST /v1/organizations/claude_tag/bundles/{}/domains/{}"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-22",
+  "leadDays": 1,
+  "quote": "n/manage-claude/claude-tag-api) can now manage a Claude Tag Bundle’s service credentials and allowed or blocked domains. The endpoints are in beta for Claude Enterprise organizati"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/contacts/imports",
+  "firstSeen": "2026-06-03",
+  "items": [
+   "GET /contacts/imports",
+   "GET /contacts/imports/{}",
+   "POST /contacts/imports"
+  ],
+  "summary": "Create a contact import",
+  "state": "announced",
+  "announcedOn": "2026-06-24",
+  "leadDays": 21,
+  "quote": "Jun 24, 2026 /changelog/csv-contacts-import Import Contacts from CSV Import millions of contacts from a CSV in a single"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/domains/claim",
+  "firstSeen": "2026-06-18",
+  "items": [
+   "POST /domains/claim"
+  ],
+  "summary": "Claim a domain",
+  "state": "announced",
+  "announcedOn": "2026-06-04",
+  "leadDays": 0,
+  "quote": "Jun 4, 2026 /changelog/domain-claim Domain Claim Verify ownership of a domain in use by anot"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/domains/{}/claim",
+  "firstSeen": "2026-06-18",
+  "items": [
+   "GET /domains/{}/claim",
+   "POST /domains/{}/claim/verify"
+  ],
+  "summary": "Retrieve a domain claim",
+  "state": "announced",
+  "announcedOn": "2026-06-04",
+  "leadDays": 0,
+  "quote": "Jun 4, 2026 /changelog/domain-claim Domain Claim Verify ownership of a domain in use by anot"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/oauth/grants",
+  "firstSeen": "2026-07-03",
+  "items": [
+   "DELETE /oauth/grants/{}",
+   "GET /oauth/grants"
+  ],
+  "summary": "Retrieve a list of OAuth grants",
+  "state": "unannounced"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/suppressions",
+  "firstSeen": "2026-07-16",
+  "items": [
+   "DELETE /suppressions/{}",
+   "GET /suppressions",
+   "GET /suppressions/{}",
+   "POST /suppressions",
+   "POST /suppressions/batch/add",
+   "POST /suppressions/batch/remove"
+  ],
+  "summary": "Create a suppression",
+  "state": "announced",
+  "announcedOn": "2026-07-28",
+  "leadDays": 12,
+  "quote": "Jul 28, 2026 /changelog/suppression-list-support Email Suppressions Manage your team's suppr"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/broadcasts/{}/metrics",
+  "firstSeen": "2026-07-17",
+  "items": [
+   "GET /broadcasts/{}/metrics"
+  ],
+  "summary": "Retrieve aggregate metrics for a broadcast",
+  "state": "announced",
+  "announcedOn": "2026-08-27",
+  "leadDays": 41,
+  "quote": "Aug 27, 2026 /changelog/email-metrics-api Email Metrics API Get deliverability and engagement metrics through the new E"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/broadcasts/{}/cancel",
+  "firstSeen": "2026-08-10",
+  "items": [
+   "POST /broadcasts/{}/cancel"
+  ],
+  "summary": "Cancel a broadcast",
+  "state": "announced",
+  "announcedOn": "2026-08-18",
+  "leadDays": 8,
+  "quote": "Aug 18, 2026 /changelog/cancel-broadcast-api Cancel Broadcast API Cancel scheduled or queued Broa"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/automations/{}/duplicate",
+  "firstSeen": "2026-08-13",
+  "items": [
+   "POST /automations/{}/duplicate"
+  ],
+  "summary": "Duplicate an automation",
+  "state": "announced",
+  "announcedOn": "2026-08-26",
+  "leadDays": 13,
+  "quote": "Aug 26, 2026 /changelog/duplicate-automation-api Duplicate Automation API Duplicate an existing autom"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/emails/{}/share",
+  "firstSeen": "2026-08-20",
+  "items": [
+   "POST /emails/{}/share"
+  ],
+  "summary": "Create a shareable link for a sent or received email.",
+  "state": "announced",
+  "announcedOn": "2026-08-28",
+  "leadDays": 8,
+  "quote": "Aug 28, 2026 /changelog/share-email-api Share Email API Create a shareable link to view a se"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "PATCH /api-keys/{}",
+  "firstSeen": "2026-08-20",
+  "items": [
+   "PATCH /api-keys/{}"
+  ],
+  "summary": "Update an existing API key",
+  "state": "unannounced",
+  "docs": "https://resend.com/docs/api-reference/api-keys/create-api-key"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/emails/metrics",
+  "firstSeen": "2026-08-21",
+  "items": [
+   "GET /emails/metrics"
+  ],
+  "summary": "Retrieve account-level email metrics",
+  "state": "announced",
+  "announcedOn": "2026-08-27",
+  "leadDays": 6,
+  "quote": "-api Email Metrics API Get deliverability and engagement metrics through the new Email Metrics API. /humans/diel-duarte D Diel Duarte"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/broadcasts/{}/recipients",
+  "firstSeen": "2026-08-21",
+  "items": [
+   "GET /broadcasts/{}/recipients"
+  ],
+  "summary": "Retrieve broadcast recipients",
+  "state": "unannounced"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/broadcasts/{}/clicked-links",
+  "firstSeen": "2026-08-21",
+  "items": [
+   "GET /broadcasts/{}/clicked-links"
+  ],
+  "summary": "Retrieve a broadcast's clicked links",
+  "state": "announced",
+  "announcedOn": "2026-09-15",
+  "leadDays": 25,
+  "quote": "Sep 15, 2026 /changelog/list-clicked-links-api List Clicked Links API Retrieve the links clicked in"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/webhooks/{}/events",
+  "firstSeen": "2026-08-25",
+  "items": [
+   "GET /webhooks/{}/events",
+   "GET /webhooks/{}/events/{}",
+   "GET /webhooks/{}/events/{}/attempts",
+   "POST /webhooks/{}/events/{}/replay"
+  ],
+  "summary": "Retrieve a list of webhook events",
+  "state": "unannounced"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "PATCH /segments/{}",
+  "firstSeen": "2026-08-26",
+  "items": [
+   "PATCH /segments/{}"
+  ],
+  "summary": "Update an existing segment",
+  "state": "announced",
+  "announcedOn": "2026-09-14",
+  "leadDays": 19,
+  "quote": "Sep 14, 2026 /changelog/update-segment-api Update Segment API Rename a segment from the API, CL"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/webhooks/{}/signing-secret/rotate",
+  "firstSeen": "2026-09-09",
+  "items": [
+   "POST /webhooks/{}/signing-secret/rotate"
+  ],
+  "summary": "Rotate a webhook signing secret",
+  "state": "unannounced"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/broadcasts/{}/duplicate",
+  "firstSeen": "2026-09-11",
+  "items": [
+   "POST /broadcasts/{}/duplicate"
+  ],
+  "summary": "Duplicate a broadcast",
+  "state": "announced",
+  "announcedOn": "2026-09-21",
+  "leadDays": 10,
+  "quote": "Sep 21, 2026 /changelog/duplicate-broadcast-api Duplicate Broadcast API Duplicate an existing broadc"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/segments/{}/contacts",
+  "firstSeen": "2026-09-24",
+  "items": [
+   "GET /segments/{}/contacts"
+  ],
+  "summary": "Retrieve a list of contacts in a segment",
+  "state": "unannounced",
+  "docs": "https://resend.com/docs/api-reference/contacts/add-contact-to-segment"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/usage",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /usage"
+  ],
+  "summary": "Retrieve account usage",
+  "state": "announced",
+  "announcedOn": "2026-10-01",
+  "leadDays": 6,
+  "quote": "Oct 1, 2026 /changelog/account-usage-api Account Usage API Retrieve your account usage and plan limits directly from t"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/inboxes",
+  "firstSeen": "2026-10-13",
+  "items": [
+   "DELETE /inboxes/{}",
+   "DELETE /inboxes/{}/drafts/{}",
+   "DELETE /inboxes/{}/labels/{}",
+   "DELETE /inboxes/{}/threads/{}",
+   "DELETE /inboxes/{}/threads/{}/labels/{}",
+   "GET /inboxes",
+   "GET /inboxes/{}",
+   "GET /inboxes/{}/agent",
+   "GET /inboxes/{}/drafts",
+   "GET /inboxes/{}/drafts/{}",
+   "GET /inboxes/{}/labels",
+   "GET /inboxes/{}/threads",
+   "GET /inboxes/{}/threads/search",
+   "GET /inboxes/{}/threads/{}",
+   "GET /inboxes/{}/threads/{}/emails",
+   "GET /inboxes/{}/threads/{}/emails/{}",
+   "PATCH /inboxes/{}",
+   "PATCH /inboxes/{}/agent",
+   "PATCH /inboxes/{}/drafts/{}",
+   "PATCH /inboxes/{}/labels/{}",
+   "PATCH /inboxes/{}/threads/{}",
+   "POST /inboxes",
+   "POST /inboxes/{}/drafts",
+   "POST /inboxes/{}/drafts/{}/send",
+   "POST /inboxes/{}/labels",
+   "POST /inboxes/{}/threads/{}/emails/{}/forward",
+   "POST /inboxes/{}/threads/{}/emails/{}/reply",
+   "POST /inboxes/{}/threads/{}/labels",
+   "PUT /inboxes/{}/threads/{}/labels"
+  ],
+  "summary": "Create an inbox",
+  "state": "unannounced",
+  "docs": "https://resend.com/docs/api-reference/inboxes/add-thread-labels"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/domains/{}/forge",
+  "firstSeen": "2026-11-18",
+  "items": [
+   "POST /domains/{}/forge"
+  ],
+  "summary": "Enable Forge for a domain",
+  "state": "announced",
+  "announcedOn": "2026-12-03",
+  "leadDays": 15,
+  "quote": "Let your agent activate Forge Your agent can now move a domain to Resend Forge through the MCP server, the CLI, or the API. /humans/lucas-"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/automations/{}/runs/{}/cancel",
+  "firstSeen": "2026-11-18",
+  "items": [
+   "POST /automations/{}/runs/{}/cancel"
+  ],
+  "summary": "Cancel an automation run",
+  "state": "unannounced"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/domains/{}/connect-link",
+  "firstSeen": "2026-12-11",
+  "items": [
+   "GET /domains/{}/connect-link"
+  ],
+  "summary": "Retrieve a Domain Connect link",
+  "state": "announced",
+  "announcedOn": "2026-12-29",
+  "leadDays": 18,
+  "quote": "omain-connect-api Domain Connect in the API Get a Domain Connect link for a domain from the API, MCP server, and CLI. /humans/die"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/automations/{}/runs/{}/retry",
+  "firstSeen": "2026-12-17",
+  "items": [
+   "POST /automations/{}/runs/{}/retry"
+  ],
+  "summary": "Retry an automation run",
+  "state": "unannounced"
+ },
+ {
+  "company": "resend",
+  "kind": "endpoint",
+  "key": "/security-checks",
+  "firstSeen": "2026-12-22",
+  "items": [
+   "GET /security-checks",
+   "GET /security-checks/{}",
+   "GET /security-checks/{}/findings",
+   "POST /security-checks/recheck"
+  ],
+  "summary": "Retrieve a list of security checks",
+  "state": "announced",
+  "announcedOn": "2026-12-22",
+  "leadDays": 0,
+  "quote": "Dec 22, 2026 /changelog/security-checks Automated Security Checks Resend now checks your team fo"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/protect/compute",
+  "firstSeen": "2026-02-17",
+  "items": [
+   "POST /protect/compute"
+  ],
+  "summary": "Compute Protect Trust Index Score",
+  "state": "unannounced"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/item/handle_fraud_report",
+  "firstSeen": "2026-04-02",
+  "items": [
+   "POST /item/handle_fraud_report"
+  ],
+  "summary": "Report fraud for an Item",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-06-10"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/item/products/terminate",
+  "firstSeen": "2026-04-02",
+  "items": [
+   "POST /item/products/terminate"
+  ],
+  "summary": "Terminate products for an Item",
+  "state": "announced",
+  "announcedOn": "2026-07-02",
+  "leadDays": 91,
+  "quote": "n_code enum used by /docs/api/items/itemproductsterminate /item/products/terminate and /docs/api/users/userproductsterminate /user/products/t"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/processor/investments/auth/get",
+  "firstSeen": "2026-04-02",
+  "items": [
+   "POST /processor/investments/auth/get"
+  ],
+  "summary": "Get investment account authentication data",
+  "state": "unannounced"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/cra/credit_profile/report/get",
+  "firstSeen": "2026-04-27",
+  "items": [
+   "POST /cra/credit_profile/report/get"
+  ],
+  "summary": "Retrieve the credit profile report for a user",
+  "state": "announced",
+  "announcedOn": "2026-05-14",
+  "leadDays": 17,
+  "quote": "multiple report types. Added user_id field to /docs/none/ /cra/credit_profile/report/get response. The user_id field is already present in the r"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/sandbox/item/application/seed",
+  "firstSeen": "2026-04-27",
+  "items": [
+   "POST /sandbox/item/application/seed"
+  ],
+  "summary": "Seed a connected application for a Permissions Manager sandbox item",
+  "state": "unannounced"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/fdx/consents",
+  "firstSeen": "2026-06-10",
+  "items": [
+   "GET /fdx/consents",
+   "GET /fdx/consents/{}",
+   "GET /fdx/consents/{}/revocation",
+   "PUT /fdx/consents/{}/revocation"
+  ],
+  "summary": "Get FDX Consent Grant",
+  "state": "unannounced",
+  "docs": "https://plaid.com/docs/api/consent"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/cra/report/get",
+  "firstSeen": "2026-07-22",
+  "items": [
+   "POST /cra/report/get"
+  ],
+  "summary": "Retrieve a CRA Report for provided user",
+  "state": "announced",
+  "announcedOn": "2026-06-18",
+  "leadDays": 0,
+  "quote": "k/token/create or /docs/api/products/check-legacy/cracheck_reportcreate /cra/check_report/create . Clients will no longer be able to gen"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/sandbox/fdx/consent/seed",
+  "firstSeen": "2026-07-22",
+  "items": [
+   "POST /sandbox/fdx/consent/seed"
+  ],
+  "summary": "Seed an FDX consent grant for a sandbox data partner",
+  "state": "unannounced"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/transfer/return/recover",
+  "firstSeen": "2026-07-22",
+  "items": [
+   "POST /transfer/return/recover"
+  ],
+  "summary": "Report a return recovery",
+  "state": "unannounced"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/sandbox/user/fire_webhook",
+  "firstSeen": "2026-08-17",
+  "items": [
+   "POST /sandbox/user/fire_webhook"
+  ],
+  "summary": "Fire a test user webhook",
+  "state": "announced",
+  "announcedOn": "2026-08-12",
+  "leadDays": 0,
+  "quote": "py field. Added /docs/api/sandbox/sandboxuserfire_webhook /sandbox/user/fire_webhook for firing test webhooks associated with a user (primarily"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/identity/match/list",
+  "firstSeen": "2026-08-17",
+  "items": [
+   "POST /identity/match/list"
+  ],
+  "summary": "List Link Identity Match attempts",
+  "state": "announced",
+  "announcedOn": "2026-07-24",
+  "leadDays": 0,
+  "quote": "token in onSuccess and an object-based exit() signature) to match the Link Web SDK, and adding stable Layer and Identity Match events with a complete Layer React example. See the h"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/protect/cash_advance",
+  "firstSeen": "2026-08-17",
+  "items": [
+   "POST /protect/cash_advance/decision/create",
+   "POST /protect/cash_advance/repayment/create"
+  ],
+  "summary": "Record a cash advance decision",
+  "state": "announced",
+  "announcedOn": "2026-07-09",
+  "leadDays": 0,
+  "quote": "rting self-serve via the Dashboard. For Transactions: Added cash advance , late fee , membership fee , returned item fee as possible"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/cra/servicing/subscription",
+  "firstSeen": "2026-08-17",
+  "items": [
+   "POST /cra/servicing/subscription/create",
+   "POST /cra/servicing/subscription/delete",
+   "POST /cra/servicing/subscription/get",
+   "POST /cra/servicing/subscription/list",
+   "POST /cra/servicing/subscription/update"
+  ],
+  "summary": "Create a CRA servicing subscription",
+  "state": "announced",
+  "announcedOn": "2026-09-03",
+  "leadDays": 17,
+  "quote": "ocs/api/products/check/craservicingsubscriptioncreate /cra/servicing/subscription/create to subscribe a user to recurring consumer report gen"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/beta/webhook_events/list",
+  "firstSeen": "2026-08-17",
+  "items": [
+   "POST /beta/webhook_events/list"
+  ],
+  "summary": "List webhook events",
+  "state": "announced",
+  "announcedOn": "2026-10-08",
+  "leadDays": 52,
+  "quote": "/docs/api/webhooks/webhook-events/betawebhook_eventslist /beta/webhook_events/list , a beta endpoint to help customers manage missed webh"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/sandbox/cra/servicing/simulate",
+  "firstSeen": "2026-08-17",
+  "items": [
+   "POST /sandbox/cra/servicing/simulate"
+  ],
+  "summary": "Simulate a CRA Servicing report",
+  "state": "unannounced"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/beta/issues/v1",
+  "firstSeen": "2026-08-17",
+  "items": [
+   "POST /beta/issues/v1/get",
+   "POST /beta/issues/v1/list",
+   "POST /beta/issues/v1/match",
+   "POST /beta/issues/v1/subscribe",
+   "POST /beta/issues/v1/unsubscribe"
+  ],
+  "summary": "Get an issue",
+  "state": "unannounced"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/cra/report/create",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "POST /cra/report/create"
+  ],
+  "summary": "Create a CRA Report for provided user",
+  "state": "announced",
+  "announcedOn": "2026-09-03",
+  "leadDays": 0,
+  "quote": "o Servicing. Added the /docs/api/products/check-legacy/cra_report_updated CRA_REPORT_UPDATED webhook, fired when a subscribed report is r"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/protect/cash_advance/feedback/upload",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "POST /protect/cash_advance/feedback/upload"
+  ],
+  "summary": "Upload a file of cash advance feedback",
+  "state": "unannounced"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/beta/cash_advance/income_insights/v1/get",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "POST /beta/cash_advance/income_insights/v1/get"
+  ],
+  "summary": "Get Cash Advance income insights",
+  "state": "announced",
+  "announcedOn": "2026-12-01",
+  "leadDays": 47,
+  "quote": "nt/get for Payroll Income, and the Plaid Check Base Report, Income Insights, Income Complete, Home Lending Insights, Home Lending VOA,"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/user/transfer/limits/get",
+  "firstSeen": "2026-10-30",
+  "items": [
+   "POST /user/transfer/limits/get"
+  ],
+  "summary": "Retrieve a user's transfer limits",
+  "notPublic": true,
+  "state": "announced",
+  "announcedOn": "2026-12-01",
+  "leadDays": 32,
+  "quote": "ayments, added /docs/api/users/usertransferlimitsget /user/transfer/limits/get , which returns a user's guarantee limits, and an optio"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/wallet/payee/verification",
+  "firstSeen": "2026-12-18",
+  "items": [
+   "POST /wallet/payee/verification/create",
+   "POST /wallet/payee/verification/get"
+  ],
+  "summary": "Create a payee verification",
+  "state": "announced",
+  "announcedOn": "2026-12-15",
+  "leadDays": 0,
+  "quote": "0 values each in webhook_types and webhook_codes . Identity Verification and Monitor are now enabled by default in Sandbox. In Sandb"
+ },
+ {
+  "company": "plaid",
+  "kind": "endpoint",
+  "key": "/beta/incidents/v1/get",
+  "firstSeen": "2026-12-18",
+  "items": [
+   "POST /beta/incidents/v1/get"
+  ],
+  "summary": "Get an institution incident",
+  "state": "unannounced"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/invites/{}/target-users",
+  "firstSeen": "2026-01-14",
+  "items": [
+   "GET /invites/{}/target-users",
+   "GET /invites/{}/target-users/job-status",
+   "PUT /invites/{}/target-users"
+  ],
+  "summary": "Get the target users for an invite.",
+  "state": "announced",
+  "announcedOn": "2026-01-13",
+  "leadDays": 0,
+  "quote": "el-invite Create Channel Invite has been updated to support target_users_file and role_ids parameters. target_users_file : A CSV fil"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/lobbies/{}/messages/{}/moderation-metadata",
+  "firstSeen": "2026-02-18",
+  "items": [
+   "PUT /lobbies/{}/messages/{}/moderation-metadata"
+  ],
+  "summary": "Update the external moderation metadata for a lobby message.",
+  "state": "announced",
+  "announcedOn": "2026-02-20",
+  "leadDays": 2,
+  "quote": "endpoints that enable you to modify the application-scoped moderation metadata on both game direct messages and lobby messages. Combined w"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/partner-sdk/dms/{}/{}/messages/{}/moderation-metadata",
+  "firstSeen": "2026-02-18",
+  "items": [
+   "PUT /partner-sdk/dms/{}/{}/messages/{}/moderation-metadata"
+  ],
+  "summary": "Update the external moderation metadata for a user message (DM).",
+  "state": "announced",
+  "announcedOn": "2026-02-20",
+  "leadDays": 2,
+  "quote": "endpoints that enable you to modify the application-scoped moderation metadata on both game direct messages and lobby messages. Combined w"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/channels/{}/voice-status",
+  "firstSeen": "2026-04-16",
+  "items": [
+   "PUT /channels/{}/voice-status"
+  ],
+  "summary": "Set a voice channel's status.",
+  "state": "announced",
+  "announcedOn": "2026-04-20",
+  "leadDays": 4,
+  "quote": "ice-channel-status Set Voice Channel Status endpoint ( PUT /channels/{channel.id}/voice-status ) allows apps to set a short string (up to 500 characters)"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/guilds/{}/requests",
+  "firstSeen": "2026-05-06",
+  "items": [
+   "GET /guilds/{}/requests",
+   "PATCH /guilds/{}/requests/{}"
+  ],
+  "summary": "List join requests for guild, optionally filtered by application status",
+  "state": "announced",
+  "announcedOn": "2026-05-05",
+  "leadDays": 0,
+  "quote": "remium scope. To receive Nitro subscription level, you must request the identify.premium scope during OAuth authorization. With"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/guilds/{}/incident-actions",
+  "firstSeen": "2026-06-05",
+  "items": [
+   "PUT /guilds/{}/incident-actions"
+  ],
+  "summary": "Modifies the incident actions of the guild",
+  "state": "unannounced"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/guilds/{}/scheduled-events/{}/exceptions",
+  "firstSeen": "2026-06-05",
+  "items": [
+   "DELETE /guilds/{}/scheduled-events/{}/exceptions/{}",
+   "PATCH /guilds/{}/scheduled-events/{}/exceptions/{}",
+   "POST /guilds/{}/scheduled-events/{}/exceptions"
+  ],
+  "summary": "Create an exception to a recurring guild scheduled event",
+  "state": "unannounced"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/guilds/{}/scheduled-events/{}/users/counts",
+  "firstSeen": "2026-06-05",
+  "items": [
+   "GET /guilds/{}/scheduled-events/{}/users/counts"
+  ],
+  "summary": "Get the count of users subscribed to a guild scheduled event",
+  "state": "unannounced"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/guilds/{}/scheduled-events/{}/{}/users",
+  "firstSeen": "2026-06-05",
+  "items": [
+   "GET /guilds/{}/scheduled-events/{}/{}/users"
+  ],
+  "summary": "Get a list of users subscribed to a guild scheduled event exception",
+  "state": "unannounced"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "DELETE /lobbies/{}",
+  "firstSeen": "2026-06-05",
+  "items": [
+   "DELETE /lobbies/{}"
+  ],
+  "summary": "Deletes the specified lobby if it exists. It is safe to call even if the lobby is already deleted.",
+  "state": "unannounced"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/skus/{}/subscriptions",
+  "firstSeen": "2026-06-05",
+  "items": [
+   "GET /skus/{}/subscriptions",
+   "GET /skus/{}/subscriptions/{}"
+  ],
+  "summary": "Returns all subscriptions containing the SKU, filtered by user.",
+  "state": "unannounced"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/invites/{}/target-users/bulk-add",
+  "firstSeen": "2026-09-08",
+  "items": [
+   "POST /invites/{}/target-users/bulk-add"
+  ],
+  "summary": "Add multiple target users to an existing invite.",
+  "state": "announced",
+  "announcedOn": "2026-09-18",
+  "leadDays": 10,
+  "quote": "from an invite’s target users /developers/resources/invitebulk-add-target-users Bulk-Add Target Users : Adds multiple users, p"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/invites/{}/target-users/bulk-delete",
+  "firstSeen": "2026-09-08",
+  "items": [
+   "POST /invites/{}/target-users/bulk-delete"
+  ],
+  "summary": "Remove multiple target users from an existing invite.",
+  "state": "announced",
+  "announcedOn": "2026-09-18",
+  "leadDays": 10,
+  "quote": "a user_ids array of snowflakes /developers/resources/invitebulk-delete-target-users Bulk-Delete Target Users : Removes multiple us"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/invites/{}/target-users/{}",
+  "firstSeen": "2026-09-08",
+  "items": [
+   "DELETE /invites/{}/target-users/{}",
+   "PUT /invites/{}/target-users/{}"
+  ],
+  "summary": "Add a target user to an existing invite.",
+  "state": "announced",
+  "announcedOn": "2026-09-18",
+  "leadDays": 10,
+  "quote": "September 18, 2026 HTTP API new-invite-target-user-endpoints-and-options New Invite Target User Endpoints and"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/channels/{}/permissions/member",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "GET /channels/{}/permissions/member/{}"
+  ],
+  "summary": "Returns the fully cascaded permissions for a member in this channel, applying their roles and the channel's permission overwrites.",
+  "state": "announced",
+  "announcedOn": "2026-10-30",
+  "leadDays": 3,
+  "quote": "October 30, 2026 HTTP API new-endpoints-for-getting-member-and-role-permissions-for-guilds-and-channels New Endpoints for getting member an"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/channels/{}/permissions/role",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "GET /channels/{}/permissions/role/{}"
+  ],
+  "summary": "Returns the permissions a role grants in this channel, applying the channel's permission overwrites on top of the role's guild-level permissions.",
+  "state": "announced",
+  "announcedOn": "2026-10-29",
+  "leadDays": 2,
+  "quote": "October 29, 2026 HTTP API Gateway channel-and-role-position-update-audit-logs Channel and Role Position Update"
+ },
+ {
+  "company": "discord",
+  "kind": "endpoint",
+  "key": "/guilds/{}/permissions",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "GET /guilds/{}/permissions/member/{}",
+   "GET /guilds/{}/permissions/role/{}"
+  ],
+  "summary": "Returns the fully cascaded guild-level permissions for a member, applying all of their roles including @everyone's",
+  "state": "announced",
+  "announcedOn": "2026-09-18",
+  "leadDays": 0,
+  "quote": "our require the caller to be the inviter or have the MANAGE_GUILD permission. september-17-2026"
+ }
+]
