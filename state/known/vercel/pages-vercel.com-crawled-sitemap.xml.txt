@@ -1543,6 +1543,7 @@ https://vercel.com/docs/cli/redeploy
 https://vercel.com/docs/cli/redirects
 https://vercel.com/docs/cli/release-notes
 https://vercel.com/docs/cli/remove
+https://vercel.com/docs/cli/reviews
 https://vercel.com/docs/cli/rollback
 https://vercel.com/docs/cli/rolling-release
 https://vercel.com/docs/cli/routes

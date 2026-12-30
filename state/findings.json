@@ -3889,5 +3889,18 @@
    "https://vercel.com/docs/board/guides/personal-agents"
   ],
   "state": "unannounced"
+ },
+ {
+  "company": "vercel",
+  "kind": "page",
+  "key": "https://vercel.com/docs/cli/reviews",
+  "firstSeen": "2026-12-30",
+  "items": [
+   "https://vercel.com/docs/cli/reviews"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-09",
+  "leadDays": 0,
+  "quote": "AI Gateway Production Index — 2026 Year in Review There is no single leader in AI because there is no longe"
  }
 ]
