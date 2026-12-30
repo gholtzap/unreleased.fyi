@@ -3914,5 +3914,26 @@
   ],
   "summary": "Update a Sandbox's Agent",
   "state": "unannounced"
+ },
+ {
+  "company": "vercel",
+  "kind": "endpoint",
+  "key": "GET /aliases/{}/protection-bypass",
+  "firstSeen": "2026-12-30",
+  "items": [
+   "GET /aliases/{}/protection-bypass"
+  ],
+  "summary": "Get the shareable links for a URL",
+  "state": "unannounced"
+ },
+ {
+  "company": "vercel",
+  "kind": "page",
+  "key": "https://vercel.com/docs/rest-api/aliases/get-the-shareable-links-for-a-url",
+  "firstSeen": "2026-12-30",
+  "items": [
+   "https://vercel.com/docs/rest-api/aliases/get-the-shareable-links-for-a-url"
+  ],
+  "state": "unannounced"
  }
 ]

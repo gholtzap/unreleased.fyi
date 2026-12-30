@@ -2328,6 +2328,7 @@ https://vercel.com/docs/rest-api/ai-gateway/upsert-ai-gateway-budget-default
 https://vercel.com/docs/rest-api/aliases/assign-an-alias
 https://vercel.com/docs/rest-api/aliases/delete-an-alias
 https://vercel.com/docs/rest-api/aliases/get-an-alias
+https://vercel.com/docs/rest-api/aliases/get-the-shareable-links-for-a-url
 https://vercel.com/docs/rest-api/aliases/list-aliases
 https://vercel.com/docs/rest-api/aliases/list-deployment-aliases
 https://vercel.com/docs/rest-api/aliases/update-the-protection-bypass-for-a-url

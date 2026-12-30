@@ -81,6 +81,7 @@ GET /ai-gateway/rules
 GET /ai-gateway/virtual-model-configs
 GET /ai-gateway/virtual-model-configs/list
 GET /ai-gateway/virtual-model-configs/{}
+GET /aliases/{}/protection-bypass
 GET /domains/records/{}
 GET /storage/stores/{}
 GET /v1/access-groups
