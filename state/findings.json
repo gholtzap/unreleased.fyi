@@ -3902,5 +3902,17 @@
   "announcedOn": "2026-12-09",
   "leadDays": 0,
   "quote": "AI Gateway Production Index — 2026 Year in Review There is no single leader in AI because there is no longe"
+ },
+ {
+  "company": "digitalocean",
+  "kind": "endpoint",
+  "key": "/v2/sandboxes/{}/agent",
+  "firstSeen": "2026-12-30",
+  "items": [
+   "GET /v2/sandboxes/{}/agent/updates/{}",
+   "PATCH /v2/sandboxes/{}/agent"
+  ],
+  "summary": "Update a Sandbox's Agent",
+  "state": "unannounced"
  }
 ]

@@ -589,6 +589,7 @@ GET /v2/sandboxes/workspaces
 GET /v2/sandboxes/workspaces/{}
 GET /v2/sandboxes/{}
 GET /v2/sandboxes/{}/agent/events
+GET /v2/sandboxes/{}/agent/updates/{}
 GET /v2/sandboxes/{}/commands
 GET /v2/sandboxes/{}/commands/{}/stream
 GET /v2/sandboxes/{}/exec
@@ -666,6 +667,7 @@ PATCH /v2/partner_network_connect/attachments/{}
 PATCH /v2/projects/default
 PATCH /v2/projects/{}
 PATCH /v2/sandboxes/{}
+PATCH /v2/sandboxes/{}/agent
 PATCH /v2/spaces/keys/{}
 PATCH /v2/vpc_peerings/{}
 PATCH /v2/vpcs/{}
