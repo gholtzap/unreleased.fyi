@@ -1,5 +1,6 @@
 // Names the days from the reader's own date, opens the newest one, and filters by companies.
 import { dayLabel, leadingDays } from "./days";
+import { glide } from "./motion";
 
 function find<T extends HTMLElement>(id: string, type: new () => T): T {
   const node = document.getElementById(id);
@@ -22,6 +23,8 @@ const lines: { node: HTMLElement; name: string }[] = [{ node: all, name: all.tex
 const nothing = find("nothing", HTMLElement);
 const leads = dated(".lead");
 const days = dated(".day");
+/** Everything a filter can move. */
+const movable = [...document.querySelectorAll<HTMLElement>("#nothing, .lead h2, .lead .company, .day")];
 
 /** Hides the companies that are not chosen and returns the blocks that stay. Choosing none means all of them. */
 function filter(node: HTMLElement, chosen: Set<string>): HTMLElement[] {
@@ -77,7 +80,7 @@ function choose() {
   if (picking) history.replaceState(null, "", address);
   else history.pushState(null, "", address);
   picking = true;
-  draw();
+  glide(movable, draw);
 }
 
 function move(to: number) {
@@ -136,7 +139,7 @@ menu.addEventListener("pointermove", (event) => {
   const line = event.target.closest("label, button")?.querySelector("input") ?? event.target.closest("button");
   if (line && line !== document.activeElement) line.focus({ preventScroll: true });
 });
-addEventListener("hashchange", draw);
+addEventListener("hashchange", () => glide(movable, draw));
 // A tab left open overnight must not keep calling yesterday "Today".
 document.addEventListener("visibilitychange", draw);
 draw();
