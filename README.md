@@ -23,7 +23,7 @@ Add a company in `companies.json`. The first read records what already exists an
 
 ## The timeline
 
-`bun run site` writes the timeline to `dist/index.html`. Vercel does the same after every push to `main`. Only people signed in to the Vercel team can open it.
+`bun run site` writes the timeline to `dist/index.html`. Vercel does the same after every push to `main`. Anyone can open it at https://unannounced-phi.vercel.app. Preview builds need a Vercel sign-in.
 
 Each finding is on the day it first appeared, under its own address. The page shows only what was recorded: addresses, dates, the company's own description of a single endpoint, and the changelog words that matched. It never says that something was announced, because a match only compares names.
 

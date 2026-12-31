@@ -41,8 +41,8 @@ function row({ day, gone, finding: f }: Moment): string {
   const status = gone ? `Removed, first seen ${shortDate(f.firstSeen, day)}`
     : f.state === "withdrawn" ? `Removed ${shortDate(f.withdrawnOn, day)}`
     : match ? `<span class="opens">Changelog match ${shortDate(match.announcedOn, day)}</span>`
-    : "";
-  const mark = f.state === "unannounced" ? "open" : gone ? "gone" : "";
+    : "No changelog match";
+  const mark = gone ? "gone" : "";
   const line = `<div class="what">${opens ? `<code${mark && ` class="${mark}"`}>${breakable(name)}</code>` : address(name, mark)}${facts.length ? `<div class="facts">${facts.join(" ")}</div>` : ""}</div>
 <div class="status">${status}</div>`;
   if (!opens) return `<li><div class="row">${line}</div></li>`;

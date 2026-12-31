@@ -56,6 +56,14 @@ test("a changelog match shows its date and exact words, and claims nothing more"
   expect(html).not.toMatch(/\d+ days? early/);
 });
 
+test("a finding without a match says so in the same plain words, and nothing is highlighted", () => {
+  expect(on("2026-12-31")).toContain("Marked not public No changelog match");
+  expect(on("2026-12-29")).toContain("At least one marked not public No changelog match");
+  expect(html.match(/No changelog match/g)).toHaveLength(2);
+  expect(html).not.toContain("Highlighted");
+  expect(html).not.toContain("--mark");
+});
+
 test("a removed endpoint is on the day it appeared and on the day it went away", () => {
   expect(on("2026-12-01")).toContain("GET /v1/lasers Removed Dec 29");
   expect(on("2026-12-29")).toContain("GET /v1/lasers Removed, first seen Dec 1");
