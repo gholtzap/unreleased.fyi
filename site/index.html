@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
 <title>unreleased.fyi</title>
 <style>%STYLE%</style>
 </head>
@@ -20,11 +21,11 @@
 </header>
 <main>
 <section id="nothing" hidden><h2>Today</h2><p>Nothing found</p></section>
-%LEADS%
-<div id="earlier">
-%DAYS%
-</div>
+<div id="earlier"></div>
 </main>
-<script type="module">%SCRIPT%</script>
+<script type="application/json" id="days">%DAYS%</script>
+<script type="text/plain" id="newest">%NEWEST%</script>
+<script>%SCRIPT%</script>
+<script type="text/plain" id="rest">%REST%</script>
 </body>
 </html>

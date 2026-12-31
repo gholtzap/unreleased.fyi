@@ -68,17 +68,18 @@ document.addEventListener("click", (event) => {
 });
 
 /** Makes a change to the page, then slides what stayed to its new place and fades in what is new. */
-export function glide(nodes: HTMLElement[], change: () => void) {
+export function glide(select: () => HTMLElement[], change: () => void) {
   if (still.matches) return change();
   for (const fold of [...folds.values()]) settle(fold);
-  const before = new Map(nodes.filter((node) => node.offsetParent).map((node) => [node, node.getBoundingClientRect().top]));
+  const tops = () => new Map(select().filter((node) => node.offsetParent).map((node) => [node, node.getBoundingClientRect().top]));
+  const before = tops();
   for (const slide of slides) slide.cancel();
   change();
 
   const seen = (top: number | undefined) => top !== undefined && top < innerHeight;
-  const moves = nodes.filter((node) => node.offsetParent).map((node) => ({ node, from: before.get(node), to: node.getBoundingClientRect().top })).filter(({ from, to }) => seen(from) || seen(to));
-  slides = moves.flatMap(({ node, from, to }) => {
-    if (from === to) return [];
+  slides = [...tops()].flatMap(([node, to]) => {
+    const from = before.get(node);
+    if (from === to || !(seen(from) || seen(to))) return [];
     if (from === undefined) return [node.animate({ opacity: [0, 1] }, { duration: TIME - 80, delay: 80, easing: "ease-out", fill: "backwards" })];
     // Nothing has to come from further away than just off screen.
     const distance = Math.max(-innerHeight, Math.min(from - to, innerHeight));
