@@ -7,6 +7,8 @@ import type { Item } from "./sources";
 /** Raise this when `extract` changes, so remembered files are read again. */
 const VERSION = 1;
 const MAX_FILES = 5000;
+/** File hosts answer with any of these when a file does not exist. */
+const ABSENT = [400, 403, 404];
 /** Kept low on purpose. The first read of a large site takes a few minutes, and later reads only fetch new files. */
 const AT_ONCE = 2;
 type Script = { refs: string[]; items: Item[] };
@@ -93,8 +95,12 @@ export function scriptRefs(text: string, from: string): string[] {
     const built = pieces.length === 1 ? pieces.every((p) => /^[\w~-]{8,}$/.test(p)) : pieces.some((p) => /^[\w~-]{6,}$/.test(p) && /\d/.test(p));
     if (built) refs.add(new URL(file, folder).href);
   };
-  for (const [, name = ""] of text.matchAll(/["'`]([^"'`()\s<>=,${}]*\.js)["'`]/g)) add(name);
+  // A name used as a key, as in {"./a.js":"123"}, is a module inside this file. A name like ".b76a.js" is the end of one.
+  for (const [, opening, name = "", colon] of text.matchAll(/([{,]\s*)?["'`]([^"'`()\s<>=,${}]*\.js)["'`](\s*:)?/g)) {
+    if (!(opening && colon) && !/^\.\w/.test(name)) add(name);
+  }
   for (const [, number = "", rest = ""] of text.matchAll(/(\d+)===?\w+\?["'`][^"'`]*?\$\{\w+\}([\w.~-]*\.js)["'`]/g)) add(`${number}${rest}`);
+  for (const [, number = "", rest = ""] of text.matchAll(/(\d+)===\w+\)return\s*["'`]{2}\+\w+\+["'`](\.[\w.~-]*\.js)["'`]/g)) add(`${number}${rest}`);
   return [...refs];
 }
 
@@ -103,10 +109,11 @@ export function scriptRefs(text: string, from: string): string[] {
  * File names change when their content does, so a file that was read once is not downloaded again.
  * After a failure, the next run continues from the files that were read.
  */
-export async function readScripts(pages: string[], cachePath: string): Promise<Item[]> {
+export async function readScripts(pages: string[], hosts: string[], cachePath: string): Promise<Item[]> {
   const old = await readCache(cachePath);
   const scripts: Record<string, Script> = {};
   let missing = 0;
+  const onPage = new Set<string>();
   const save = async (all: Record<string, Script>) => {
     await mkdir(dirname(cachePath), { recursive: true });
     await Bun.write(`${cachePath}.tmp`, JSON.stringify({ version: VERSION, scripts: all }));
@@ -116,7 +123,7 @@ export async function readScripts(pages: string[], cachePath: string): Promise<I
   const readOne = async (url: string): Promise<{ url: string; script: Script | null }> => {
     if (old[url]) return { url, script: old[url] };
     await Bun.sleep(PAUSE_MS);
-    const text = await getTextIfFound(url);
+    const text = await getTextIfFound(url, onPage.has(url) ? [404] : ABSENT);
     if (text === null) return { url, script: null };
     const script = { refs: scriptRefs(text, url), items: extract(text) };
     old[url] = script;
@@ -131,15 +138,15 @@ export async function readScripts(pages: string[], cachePath: string): Promise<I
     }
   };
 
-  let next = new Set<string>();
   for (const page of pages) {
     const html = await getText(page);
     const found = [...html.matchAll(/["'(=]((?:https?:\/\/|\/)[^"'()\s<>\\]*?\.js)(?:\?[^"'\s\\]*)?\\?["')]/g)]
       .map(([, address = ""]) => new URL(address, page))
-      .filter((u) => u.host === new URL(page).host && !/\/(?:cdn-cgi|sentinel|analytics)\//.test(u.pathname));
+      .filter((u) => [new URL(page).host, ...hosts].includes(u.host) && !/\/(?:cdn-cgi|sentinel|analytics)\//.test(u.pathname));
     if (!found.length) throw new Error(`${page}: no scripts found`);
-    for (const u of found) next.add(u.origin + u.pathname);
+    for (const u of found) onPage.add(u.origin + u.pathname);
   }
+  let next = new Set(onPage);
   while (next.size) {
     const batch = [...next];
     if (Object.keys(scripts).length + batch.length > MAX_FILES) throw new Error(`${pages[0]}: more than ${MAX_FILES} scripts`);

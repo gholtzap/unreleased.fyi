@@ -2,7 +2,7 @@
 
 Finds endpoints, pages and features that companies have published but not announced.
 
-Every six hours it reads each company's API spec and sitemap. For ChatGPT, the OpenAI Platform, the Claude Platform and Cursor it also reads the scripts their sites send to a visitor who is not signed in. If something new appears and the changelog does not mention it, it opens an issue. When the changelog does mention it, the finding closes with the number of days it was early.
+Every six hours it reads each company's API spec and sitemap. For some, such as ChatGPT, Discord and Spotify, it also reads the scripts their web apps send to a visitor who is not signed in. If something new appears and the changelog does not mention it, it opens an issue. When the changelog does mention it, the finding closes with the number of days it was early.
 
 Example: Stripe's `/v2/billing/contracts` appeared in its public spec on 25 June 2026. The changelog announced the Contracts API on 16 December, 174 days later.
 
@@ -19,7 +19,13 @@ To change the code, run `bun install` once, then `bun run test`. It checks the t
 
 The schedule runs on this Mac: `scripts/install.sh` sets it up, and `~/Library/Logs/unannounced.log` shows what it did.
 
-Add a company in `companies.json`. The first read records what already exists and reports nothing.
+Add a company in `companies.json`. The first read records what already exists and reports nothing. Before adding one:
+
+- Check that the site's `robots.txt` allows every address.
+- Give it a changelog or newsroom with dates. Without one, nothing can be called unannounced.
+- If its scripts are on another host, list that host in `scriptHosts`. Scripts from hosts that are not listed are left out.
+- Use `onlyPages` and `ignorePages` to leave out blog posts, templates and copies for other countries.
+- Replay a spec only as far back as the changelog goes. An older start calls things unannounced when the changelog only lost them.
 
 ## The timeline
 
@@ -27,7 +33,7 @@ Add a company in `companies.json`. The first read records what already exists an
 
 Each finding is on the day it first appeared, under its own address. The page shows only what was recorded: addresses, dates, the company's own description of a single endpoint, and the changelog words that matched. It never says that something was announced, because a match only compares names.
 
-With the page served locally, `bun run check:ui` checks its layout.
+With a page served locally, `bun run check:ui` checks its layout. It stops at 5,000 elements, which the full page exceeds. Check smaller pages, each built from part of `findings.json`: `bun site/build.ts <output folder> <folder with findings.json>`.
 
 ## What it takes from scripts
 
@@ -47,7 +53,7 @@ Scripts are remembered in `.cache/`, so only new files are downloaded. Raise `VE
 
 ## Rules
 
-- It reads public files only, and leaves out sites that refuse automated visitors, such as `claude.ai`. It never calls the endpoints it finds and never sends credentials.
+- It reads public files only, and leaves out sites that refuse automated visitors, such as `claude.ai`, or whose `robots.txt` says no, such as Instagram and Netflix. It never calls the endpoints it finds and never sends credentials.
 - If any part of a company's sitemap, spec, scripts or changelog cannot be read, nothing is recorded for that company until the next run.
 - After four unreadable checks in a row, about a day, it opens an issue saying so.
 

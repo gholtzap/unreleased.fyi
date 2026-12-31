@@ -3277,8 +3277,11 @@
    "PUT /inboxes/{}/threads/{}/labels"
   ],
   "summary": "Create an inbox",
-  "state": "unannounced",
-  "docs": "https://resend.com/docs/api-reference/inboxes/add-thread-labels"
+  "docs": "https://resend.com/docs/api-reference/inboxes/add-thread-labels",
+  "state": "announced",
+  "announcedOn": "2026-10-22",
+  "leadDays": 9,
+  "quote": "Announcing Inboxes https://resend.com/blog/announcing-inboxes"
  },
  {
   "company": "resend",
@@ -3971,5 +3974,5005 @@
    "https://developers.openai.com/api/docs/guides/researcher-api"
   ],
   "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/ad_accounts/entity_history",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "GET /ad_accounts/entity_history"
+  ],
+  "summary": "Get ad entities change history",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/ad_accounts/{}/ab_tests",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "GET /ad_accounts/{}/ab_tests",
+   "GET /ad_accounts/{}/ab_tests/{}",
+   "PATCH /ad_accounts/{}/ab_tests",
+   "POST /ad_accounts/{}/ab_tests"
+  ],
+  "summary": "Update AB test",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/ad_accounts/{}/ad_groups/{}/publisher_blocklists",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "GET /ad_accounts/{}/ad_groups/{}/publisher_blocklists",
+   "PATCH /ad_accounts/{}/ad_groups/{}/publisher_blocklists"
+  ],
+  "summary": "Get ad group publisher blocklist",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/ad_accounts/{}/allowed_domains",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "GET /ad_accounts/{}/allowed_domains"
+  ],
+  "summary": "Get RMN allowed url domains for advertiser",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/ad_accounts/{}/conversion_segments",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "DELETE /ad_accounts/{}/conversion_segments/{}",
+   "PATCH /ad_accounts/{}/conversion_segments/{}",
+   "POST /ad_accounts/{}/conversion_segments"
+  ],
+  "summary": "Create conversion segment",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/ad_accounts/{}/publisher_blocklists",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "GET /ad_accounts/{}/publisher_blocklists",
+   "PATCH /ad_accounts/{}/publisher_blocklists"
+  ],
+  "summary": "Get ad account publisher blocklist",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/businesses/{}/ad_account_requests",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "GET /businesses/{}/ad_account_requests",
+   "POST /businesses/{}/ad_account_requests/accept",
+   "POST /businesses/{}/ad_account_requests/reject"
+  ],
+  "summary": "Get AOAA requests",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/businesses/{}/analytics",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "GET /businesses/{}/analytics",
+   "GET /businesses/{}/analytics/aggregated_timeline"
+  ],
+  "summary": "Get business analytics",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/businesses/{}/partners/{}/ad_account_request",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "POST /businesses/{}/partners/{}/ad_account_request"
+  ],
+  "summary": "Create AOAA request",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/businesses/{}/partners/{}/ad_account_requests",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "DELETE /businesses/{}/partners/{}/ad_account_requests/{}",
+   "PATCH /businesses/{}/partners/{}/ad_account_requests/{}"
+  ],
+  "summary": "Update AOAA request",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/businesses/{}/rmn",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "GET /businesses/{}/rmn/contracts/{}",
+   "GET /businesses/{}/rmn/partners/{}/allowed_domains",
+   "GET /businesses/{}/rmn/partners/{}/contracts/history",
+   "PATCH /businesses/{}/rmn/contracts/{}/process",
+   "POST /businesses/{}/rmn/partners/{}/invite"
+  ],
+  "summary": "Get RMN billing contract by ID",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/catalogs/supplemental_feeds",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "DELETE /catalogs/supplemental_feeds/{}",
+   "GET /catalogs/supplemental_feeds",
+   "GET /catalogs/supplemental_feeds/{}",
+   "PATCH /catalogs/supplemental_feeds/{}",
+   "POST /catalogs/supplemental_feeds"
+  ],
+  "summary": "List supplemental feeds",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/catalogs/{}",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "DELETE /catalogs/{}/country_locale_mapping",
+   "GET /catalogs/{}/auto_localization_configs/{}",
+   "GET /catalogs/{}/auto_localization_configs/{}/translations",
+   "GET /catalogs/{}/country_locale_mapping",
+   "PATCH /catalogs/{}",
+   "POST /catalogs/{}/auto_localization_configs",
+   "POST /catalogs/{}/auto_localization_configs/{}/translations/review",
+   "PUT /catalogs/{}/auto_localization_configs/{}",
+   "PUT /catalogs/{}/country_locale_mapping"
+  ],
+  "summary": "Update catalog default country and locale",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/collaborative_catalogs",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "POST /collaborative_catalogs"
+  ],
+  "summary": "Create collaborative catalog",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/overlay_assignment_rules",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "DELETE /overlay_assignment_rules/{}",
+   "GET /overlay_assignment_rules",
+   "GET /overlay_assignment_rules/{}",
+   "PATCH /overlay_assignment_rules/{}",
+   "POST /overlay_assignment_rules"
+  ],
+  "summary": "Get overlay assignment rules",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/overlays",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "DELETE /overlays/{}",
+   "GET /overlays",
+   "GET /overlays/{}",
+   "PATCH /overlays/{}",
+   "POST /overlays"
+  ],
+  "summary": "Get overlays",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/business_access/business_rmn_invites/{}/auth_process_action",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "POST /business_access/business_rmn_invites/{}/auth_process_action"
+  ],
+  "summary": "Process RMN business relationship invite action",
+  "state": "unannounced"
+ },
+ {
+  "company": "pinterest",
+  "kind": "endpoint",
+  "key": "/media_library/businesses/{}/assets",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "DELETE /media_library/businesses/{}/assets",
+   "GET /media_library/businesses/{}/assets",
+   "GET /media_library/businesses/{}/assets/{}",
+   "PATCH /media_library/businesses/{}/assets",
+   "POST /media_library/businesses/{}/assets"
+  ],
+  "summary": "Get all assets",
+  "state": "unannounced"
+ },
+ {
+  "company": "figma",
+  "kind": "endpoint",
+  "key": "/v2/teams/{}/folders",
+  "firstSeen": "2026-08-11",
+  "items": [
+   "GET /v2/teams/{}/folders"
+  ],
+  "summary": "Get top-level folders in a team",
+  "state": "announced",
+  "announcedOn": "2026-08-03",
+  "leadDays": 0,
+  "quote": "orms, files inevitably get harder to find. We've introduced folders, so your team can add structure to files that flexes as project work evol"
+ },
+ {
+  "company": "figma",
+  "kind": "endpoint",
+  "key": "/v2/folders",
+  "firstSeen": "2026-08-11",
+  "items": [
+   "GET /v2/folders/{}/files",
+   "GET /v2/folders/{}/folders",
+   "GET /v2/folders/{}/meta"
+  ],
+  "summary": "Get subfolders in a folder",
+  "state": "announced",
+  "announcedOn": "2026-08-03",
+  "leadDays": 0,
+  "quote": "Get organized with nested folders f402636b-a94b-40a4-b4ee-423ad6c1c1d7"
+ },
+ {
+  "company": "figma",
+  "kind": "endpoint",
+  "key": "/v1/files/{}/duplicate",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /v1/files/{}/duplicate"
+  ],
+  "summary": "Duplicate a file",
+  "state": "announced",
+  "announcedOn": "2026-10-22",
+  "leadDays": 0,
+  "quote": "t-api/file-endpoints/post-file-duplicate-endpoint POST /v1/files/:file_key/duplicate to duplicate files, along with the file_duplicate:write sco"
+ },
+ {
+  "company": "figma",
+  "kind": "endpoint",
+  "key": "/v1/teams",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /v1/teams"
+  ],
+  "summary": "Create a team",
+  "state": "announced",
+  "announcedOn": "2026-10-22",
+  "leadDays": 0,
+  "quote": "lans have more ways to manage paid AI credit usage, support team collaboration, and automate everyday workflows. http"
+ },
+ {
+  "company": "figma",
+  "kind": "endpoint",
+  "key": "/v1/teams/{}",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "GET /v1/teams/{}"
+  ],
+  "summary": "Get a team",
+  "state": "announced",
+  "announcedOn": "2026-10-22",
+  "leadDays": 0,
+  "quote": "lans have more ways to manage paid AI credit usage, support team collaboration, and automate everyday workflows. http"
+ },
+ {
+  "company": "figma",
+  "kind": "endpoint",
+  "key": "/v1/teams/{}/invites",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /v1/teams/{}/invites"
+  ],
+  "summary": "Invite users to a team",
+  "state": "announced",
+  "announcedOn": "2026-10-22",
+  "leadDays": 0,
+  "quote": "st-api/teams-endpoints/post-team-invites-endpoint POST /v1/teams/:team_id/invites to invite team members, along with the team_members:write s"
+ },
+ {
+  "company": "figma",
+  "kind": "endpoint",
+  "key": "/v1/teams/{}/folders",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /v1/teams/{}/folders"
+  ],
+  "summary": "Create a folder",
+  "state": "announced",
+  "announcedOn": "2026-10-22",
+  "leadDays": 0,
+  "quote": "t-api/folders-endpoints/post-team-folder-endpoint POST /v1/teams/:team_id/folders to create top-level folders, along with the folders:write s"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/customers/requirements",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v2/customers/requirements"
+  ],
+  "summary": "Get customer requirements",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/customers-kyc/requirements"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/user-operations",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/user-operations/{}"
+  ],
+  "summary": "Get a user operation for end user EVM Smart Account",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/borrow-positions",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/borrow-positions",
+   "POST /v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/borrow-positions",
+   "POST /v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/borrow-positions/adjust",
+   "POST /v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/borrow-positions/close"
+  ],
+  "summary": "List borrow positions for an end user smart account",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/embedded-wallet-api/evm/borrow-products",
+  "firstSeen": "2026-09-25",
+  "items": [
+   "GET /v2/embedded-wallet-api/evm/borrow-products",
+   "GET /v2/embedded-wallet-api/evm/borrow-products/{}"
+  ],
+  "summary": "List borrow products",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/payment-sessions/{}/authorizations/mandate",
+  "firstSeen": "2026-10-06",
+  "items": [
+   "POST /v2/payment-sessions/{}/authorizations/mandate"
+  ],
+  "summary": "Authorize a payment session with a mandate",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/api-reference/v2/rest-api/mandates/approve-a-mandate-with-a-wallet"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/mandates",
+  "firstSeen": "2026-10-06",
+  "items": [
+   "GET /v2/mandates",
+   "GET /v2/mandates/{}",
+   "GET /v2/mandates/{}/approvals",
+   "GET /v2/mandates/{}/approvals/wallet/options",
+   "GET /v2/mandates/{}/approvals/{}",
+   "GET /v2/mandates/{}/revocations",
+   "GET /v2/mandates/{}/revocations/wallet/options",
+   "GET /v2/mandates/{}/revocations/{}",
+   "POST /v2/mandates",
+   "POST /v2/mandates/{}/approvals/wallet",
+   "POST /v2/mandates/{}/cancel",
+   "POST /v2/mandates/{}/revocations/wallet"
+  ],
+  "summary": "Create a mandate",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/api-reference/v2/rest-api/mandates/approve-a-mandate-with-a-wallet"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/embedded-wallet-api/end-users/{}/delegation/revoke",
+  "firstSeen": "2026-10-06",
+  "items": [
+   "POST /v2/embedded-wallet-api/end-users/{}/delegation/revoke"
+  ],
+  "summary": "Revoke delegation for end user",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/coinbase-wallet/reference/base-pay/revoke"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/embedded-wallet-api/end-users/{}/address/{}/delegation/revoke",
+  "firstSeen": "2026-10-06",
+  "items": [
+   "POST /v2/embedded-wallet-api/end-users/{}/address/{}/delegation/revoke"
+  ],
+  "summary": "Revoke account-scoped delegation for end user",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/coinbase-wallet/reference/base-pay/revoke"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/top-up-links",
+  "firstSeen": "2026-10-16",
+  "items": [
+   "POST /v2/top-up-links"
+  ],
+  "summary": "Create a Top-Up Link",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-12-01",
+  "docs": "https://docs.cdp.coinbase.com/api-reference/v2/rest-api/top-up-links/create-a-top-up-link"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/policy-engine/simulate",
+  "firstSeen": "2026-10-16",
+  "items": [
+   "POST /v2/policy-engine/simulate"
+  ],
+  "summary": "Simulate policies",
+  "state": "announced",
+  "announcedOn": "2026-10-23",
+  "leadDays": 7,
+  "quote": "ould treat a wallet operation before you send it. POST /v2/policy-engine/simulate returns the action that the real operation would take. S"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/policy-engine/policies/{}/pause",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /v2/policy-engine/policies/{}/pause"
+  ],
+  "summary": "Pause policy",
+  "state": "announced",
+  "announcedOn": "2026-10-23",
+  "leadDays": 1,
+  "quote": "urity-and-policies/policy-engine/simulate-policies.md) Pause and resume policies: Stop enforcing a policy without deleting its rules or ch"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/policy-engine/policies/{}/resume",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /v2/policy-engine/policies/{}/resume"
+  ],
+  "summary": "Resume policy",
+  "state": "announced",
+  "announcedOn": "2026-10-23",
+  "leadDays": 1,
+  "quote": "policies/policy-engine/simulate-policies.md) Pause and resume policies: Stop enforcing a policy without deleting its rules or ch"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/onramp/mobile",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /v2/onramp/mobile/attestation/challenges",
+   "POST /v2/onramp/mobile/attestation/registrations",
+   "POST /v2/onramp/mobile/sessions",
+   "POST /v2/onramp/mobile/sessions/challenges"
+  ],
+  "summary": "Create an onramp mobile challenge",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/evm/accounts/{}/lend/redeem-fees",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /v2/evm/accounts/{}/lend/redeem-fees"
+  ],
+  "summary": "Redeem vault fees with an EVM account",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/evm/smart-accounts/{}/lend/redeem-fees",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /v2/evm/smart-accounts/{}/lend/redeem-fees"
+  ],
+  "summary": "Redeem vault fees with an EVM Smart Account",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/lend/vaults",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v2/lend/vaults",
+   "GET /v2/lend/vaults/{}"
+  ],
+  "summary": "List vaults",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/lend/positions",
+  "firstSeen": "2026-11-10",
+  "items": [
+   "GET /v2/lend/positions"
+  ],
+  "summary": "List lend positions",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/api-reference/clearing-api/rest-api/positions/get-positions"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/evm/accounts/{}/lend/deposit",
+  "firstSeen": "2026-11-10",
+  "items": [
+   "POST /v2/evm/accounts/{}/lend/deposit"
+  ],
+  "summary": "Deposit into a vault with an EVM account",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/prime/concepts/transactions/deposits"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/evm/smart-accounts/{}/lend/deposit",
+  "firstSeen": "2026-11-10",
+  "items": [
+   "POST /v2/evm/smart-accounts/{}/lend/deposit"
+  ],
+  "summary": "Deposit into a vault with an EVM Smart Account",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/prime/concepts/transactions/deposits"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/evm/accounts/{}/lend/withdraw",
+  "firstSeen": "2026-11-10",
+  "items": [
+   "POST /v2/evm/accounts/{}/lend/withdraw"
+  ],
+  "summary": "Withdraw from a vault with an EVM account",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/evm/smart-accounts/{}/lend/withdraw",
+  "firstSeen": "2026-11-10",
+  "items": [
+   "POST /v2/evm/smart-accounts/{}/lend/withdraw"
+  ],
+  "summary": "Withdraw from a vault with an EVM Smart Account",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/accounts/{}/policy",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "DELETE /v2/accounts/{}/policy",
+   "GET /v2/accounts/{}/policy",
+   "PUT /v2/accounts/{}/policy"
+  ],
+  "summary": "Get account policy",
+  "state": "announced",
+  "announcedOn": "2026-12-10",
+  "leadDays": 9,
+  "quote": "hrough the API. The API reference now documents the account policy endpoints, and policy simulation accepts operation: transfer with"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/embedded-wallet-api/end-users/{}/evm/{}/lend",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "GET /v2/embedded-wallet-api/end-users/{}/evm/{}/lend/positions",
+   "POST /v2/embedded-wallet-api/end-users/{}/evm/{}/lend/deposit",
+   "POST /v2/embedded-wallet-api/end-users/{}/evm/{}/lend/withdraw"
+  ],
+  "summary": "List lend positions",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/api-reference/v2/rest-api/lend/deposit-into-a-vault-with-an-evm-account"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/lend",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "POST /v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/lend/deposit",
+   "POST /v2/embedded-wallet-api/end-users/{}/evm/smart-accounts/{}/lend/withdraw"
+  ],
+  "summary": "Deposit into a vault from a Smart Account",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/api-reference/v2/rest-api/lend/deposit-into-a-vault-with-an-evm-account"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/data/webhooks/subscriptions/{}/matches",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "GET /v2/data/webhooks/subscriptions/{}/matches",
+   "GET /v2/data/webhooks/subscriptions/{}/matches/{}"
+  ],
+  "summary": "List webhook subscription matched events",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/data/webhooks/subscriptions/{}/deliveries",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "GET /v2/data/webhooks/subscriptions/{}/deliveries",
+   "GET /v2/data/webhooks/subscriptions/{}/deliveries/{}"
+  ],
+  "summary": "List webhook subscription deliveries",
+  "state": "unannounced"
+ },
+ {
+  "company": "coinbase",
+  "kind": "endpoint",
+  "key": "/v2/acceptance/top-up-links",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "POST /v2/acceptance/top-up-links"
+  ],
+  "summary": "Create a Top-Up Link",
+  "state": "unannounced",
+  "docs": "https://docs.cdp.coinbase.com/api-reference/v2/rest-api/top-up-links/create-a-top-up-link"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/broadcasts",
+  "firstSeen": "2026-08-07",
+  "items": [
+   "DELETE /2/broadcasts/chat/moderators/{}",
+   "DELETE /2/broadcasts/chat/mutes/{}",
+   "DELETE /2/broadcasts/scheduled/{}",
+   "DELETE /2/broadcasts/{}/chat/mutes/{}",
+   "DELETE /2/broadcasts/{}/chat/{}",
+   "GET /2/broadcasts",
+   "GET /2/broadcasts/chat/moderators",
+   "GET /2/broadcasts/chat/mutes",
+   "GET /2/broadcasts/scheduled",
+   "GET /2/broadcasts/scheduled/{}",
+   "GET /2/broadcasts/{}",
+   "POST /2/broadcasts/chat/moderators",
+   "POST /2/broadcasts/scheduled",
+   "POST /2/broadcasts/scheduled/{}/live",
+   "POST /2/broadcasts/{}/chat",
+   "POST /2/broadcasts/{}/chat/mutes",
+   "PUT /2/broadcasts/scheduled/{}",
+   "PUT /2/broadcasts/{}/state"
+  ],
+  "summary": "List broadcasts",
+  "state": "announced",
+  "announcedOn": "2026-11-05",
+  "leadDays": 90,
+  "quote": "026 X API v2 Livestream API: new /2/sources and /2/broadcasts routes; /2/users/:user_id routes deprecated You can now"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/messages/delete",
+  "firstSeen": "2026-08-07",
+  "items": [
+   "POST /2/chat/conversations/{}/messages/delete"
+  ],
+  "summary": "Delete Chat messages",
+  "state": "announced",
+  "announcedOn": "2026-10-26",
+  "leadDays": 80,
+  "quote": "mproved Direct Message refusal error details Create Direct Message requests (POST /2/dm_conversations, POST /2/dm_conversations/:id/messages, and POST /2/dm_"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/notes/evaluate",
+  "firstSeen": "2026-08-07",
+  "items": [
+   "POST /2/notes/evaluate"
+  ],
+  "summary": "Evaluate Community Notes",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "POST /2/users/{}/bookmarks/folders",
+  "firstSeen": "2026-08-07",
+  "items": [
+   "POST /2/users/{}/bookmarks/folders"
+  ],
+  "summary": "Create Bookmark Folder",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "GET /2/broadcasts/{}/chat",
+  "firstSeen": "2026-08-13",
+  "items": [
+   "GET /2/broadcasts/{}/chat"
+  ],
+  "summary": "Get broadcast chat history",
+  "state": "unannounced",
+  "docs": "https://docs.x.com/livestream-api/chat/accessing-live-chat"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/usage/credits",
+  "firstSeen": "2026-08-24",
+  "items": [
+   "GET /2/usage/credits"
+  ],
+  "summary": "Get usage credits",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/account",
+  "firstSeen": "2026-08-26",
+  "items": [
+   "GET /2/account",
+   "POST /2/account"
+  ],
+  "summary": "Get developer account",
+  "state": "announced",
+  "announcedOn": "2026-10-02",
+  "leadDays": 37,
+  "quote": "ts can now earn free X API credits two ways: a one-time \\$20 when an account saves its first eligible payment card, and a one-time match"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/bots",
+  "firstSeen": "2026-08-26",
+  "items": [
+   "DELETE /2/bots/{}",
+   "DELETE /2/bots/{}/token",
+   "GET /2/bots",
+   "POST /2/bots",
+   "POST /2/bots/{}/token",
+   "PUT /2/bots/{}"
+  ],
+  "summary": "Get Bots",
+  "state": "unannounced",
+  "docs": "https://docs.x.com/x-api/bots/create-a-bot"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "DELETE /2/compliance/jobs/{}",
+  "firstSeen": "2026-08-26",
+  "items": [
+   "DELETE /2/compliance/jobs/{}"
+  ],
+  "summary": "Cancel Compliance Job",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/compliance/jobs/{}/download",
+  "firstSeen": "2026-08-26",
+  "items": [
+   "GET /2/compliance/jobs/{}/download"
+  ],
+  "summary": "Download Compliance Job Results",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/compliance/jobs/{}/upload",
+  "firstSeen": "2026-08-26",
+  "items": [
+   "PUT /2/compliance/jobs/{}/upload"
+  ],
+  "summary": "Upload Compliance Job Submission",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "POST /2/users/{}/blocking",
+  "firstSeen": "2026-09-09",
+  "items": [
+   "POST /2/users/{}/blocking"
+  ],
+  "summary": "Users ID Block",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/users/{}/blocking/{}",
+  "firstSeen": "2026-09-09",
+  "items": [
+   "DELETE /2/users/{}/blocking/{}"
+  ],
+  "summary": "Unblock User",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "DELETE /2/chat/conversations/{}",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "DELETE /2/chat/conversations/{}"
+  ],
+  "summary": "Delete a Chat conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "PUT /2/chat/conversations/{}",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "PUT /2/chat/conversations/{}"
+  ],
+  "summary": "Update a Chat group conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/admin_requests",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /2/chat/conversations/{}/admin_requests",
+   "POST /2/chat/conversations/{}/admin_requests",
+   "POST /2/chat/conversations/{}/admin_requests/{}/approve",
+   "POST /2/chat/conversations/{}/admin_requests/{}/reject"
+  ],
+  "summary": "Get pending admin requests for a Chat group conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/admin_settings",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "PUT /2/chat/conversations/{}/admin_settings"
+  ],
+  "summary": "Update the admin-only settings of a Chat group conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/admins",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "POST /2/chat/conversations/{}/admins",
+   "POST /2/chat/conversations/{}/admins/remove"
+  ],
+  "summary": "Add admins to a Chat group conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/invite",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "DELETE /2/chat/conversations/{}/invite",
+   "POST /2/chat/conversations/{}/invite",
+   "POST /2/chat/conversations/{}/invite/disable"
+  ],
+  "summary": "Disable a Chat group invite link",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/invites",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /2/chat/conversations/{}/invites/{}"
+  ],
+  "summary": "Get a Chat group invite link",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/join_requests",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "POST /2/chat/conversations/{}/join_requests",
+   "POST /2/chat/conversations/{}/join_requests/reject"
+  ],
+  "summary": "Request to join a Chat group",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/members/remove",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "POST /2/chat/conversations/{}/members/remove"
+  ],
+  "summary": "Remove members from a Chat group conversation",
+  "state": "announced",
+  "announcedOn": "2026-09-29",
+  "leadDays": 0,
+  "quote": "nts for X Activity API Today, we added the broadcast.chat.remove event to the X Activity API"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/message_ttl",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "DELETE /2/chat/conversations/{}/message_ttl",
+   "POST /2/chat/conversations/{}/message_ttl/remove",
+   "PUT /2/chat/conversations/{}/message_ttl"
+  ],
+  "summary": "Turn off disappearing messages in a Chat conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/mute",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "DELETE /2/chat/conversations/{}/mute",
+   "POST /2/chat/conversations/{}/mute"
+  ],
+  "summary": "Unmute a Chat conversation",
+  "state": "unannounced",
+  "docs": "https://docs.x.com/x-api/users/mutes/integrate"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/pinned_messages",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /2/chat/conversations/{}/pinned_messages"
+  ],
+  "summary": "Get Chat Conversation Pinned Messages",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/screen_capture",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "PUT /2/chat/conversations/{}/screen_capture"
+  ],
+  "summary": "Update screen capture settings for a Chat conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/settings",
+  "firstSeen": "2026-09-30",
+  "items": [
+   "GET /2/chat/settings",
+   "PUT /2/chat/settings"
+  ],
+  "summary": "Get Chat settings",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/message_requests",
+  "firstSeen": "2026-10-08",
+  "items": [
+   "GET /2/chat/message_requests",
+   "GET /2/chat/message_requests/{}",
+   "POST /2/chat/message_requests/{}/accept"
+  ],
+  "summary": "Get Chat Message Requests",
+  "state": "announced",
+  "announcedOn": "2026-10-26",
+  "leadDays": 18,
+  "quote": "mproved Direct Message refusal error details Create Direct Message requests (POST /2/dm_conversations, POST /2/dm_conversations/:id/"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/archive",
+  "firstSeen": "2026-10-12",
+  "items": [
+   "DELETE /2/chat/conversations/{}/archive",
+   "POST /2/chat/conversations/{}/archive"
+  ],
+  "summary": "Unarchive a Chat conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/unread",
+  "firstSeen": "2026-10-12",
+  "items": [
+   "POST /2/chat/conversations/{}/unread"
+  ],
+  "summary": "Mark Conversation as Unread",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/calls/scheduled",
+  "firstSeen": "2026-10-16",
+  "items": [
+   "DELETE /2/calls/scheduled/{}",
+   "GET /2/calls/scheduled",
+   "GET /2/calls/scheduled/{}",
+   "POST /2/calls/scheduled",
+   "POST /2/calls/scheduled/{}/rsvp",
+   "PUT /2/calls/scheduled/{}"
+  ],
+  "summary": "List scheduled calls",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/calls/{}",
+  "firstSeen": "2026-10-18",
+  "items": [
+   "GET /2/calls/{}",
+   "POST /2/calls/{}/join",
+   "POST /2/calls/{}/leave"
+  ],
+  "summary": "Get a call",
+  "state": "announced",
+  "announcedOn": "2026-11-05",
+  "leadDays": 18,
+  "quote": "es deprecated You can now take a stream source live in one call with POST /2/broadcasts"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/sources",
+  "firstSeen": "2026-10-19",
+  "items": [
+   "DELETE /2/sources/{}",
+   "GET /2/sources",
+   "GET /2/sources/{}",
+   "GET /2/sources/{}/stream_key",
+   "POST /2/sources",
+   "PUT /2/sources/{}"
+  ],
+  "summary": "List stream sources",
+  "state": "announced",
+  "announcedOn": "2026-11-05",
+  "leadDays": 17,
+  "quote": "Nov 5, 2026 X API v2 Livestream API: new /2/sources and /2/broadcasts routes; /2/users/:user_id routes dep"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/calls",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /2/calls"
+  ],
+  "summary": "Create a call",
+  "state": "announced",
+  "announcedOn": "2026-11-05",
+  "leadDays": 14,
+  "quote": "es deprecated You can now take a stream source live in one call with POST /2/broadcasts"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/users/me/followers",
+  "firstSeen": "2026-10-24",
+  "items": [
+   "GET /2/users/me/followers"
+  ],
+  "summary": "Get the authenticated user's followers",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/users/me/following",
+  "firstSeen": "2026-10-24",
+  "items": [
+   "GET /2/users/me/following"
+  ],
+  "summary": "Get the users the authenticated user follows",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "POST /2/broadcasts/chat/mutes",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "POST /2/broadcasts/chat/mutes"
+  ],
+  "summary": "Mute or time out a user in chat",
+  "state": "unannounced",
+  "docs": "https://docs.x.com/x-api/users/mutes/integrate"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/users/{}/sources",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "DELETE /2/users/{}/sources/{}",
+   "GET /2/users/{}/sources",
+   "GET /2/users/{}/sources/{}",
+   "POST /2/users/{}/sources",
+   "PUT /2/users/{}/sources/{}"
+  ],
+  "summary": "List a user's stream sources",
+  "state": "announced",
+  "announcedOn": "2026-11-05",
+  "leadDays": 9,
+  "quote": "standard X API problem format. The original routes under /2/users/:user_id/sources and /2/users/:user_id/broadcasts are deprecated and will"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "DELETE /2/broadcasts/{}",
+  "firstSeen": "2026-10-28",
+  "items": [
+   "DELETE /2/broadcasts/{}"
+  ],
+  "summary": "Delete a broadcast",
+  "state": "announced",
+  "announcedOn": "2026-11-05",
+  "leadDays": 8,
+  "quote": "om/livestream-api/broadcasts/end-broadcast), deleted with DELETE /2/broadcasts/:id"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/region",
+  "firstSeen": "2026-10-28",
+  "items": [
+   "GET /2/region"
+  ],
+  "summary": "Get the ingest region",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/users/{}/broadcasts",
+  "firstSeen": "2026-10-28",
+  "items": [
+   "DELETE /2/users/{}/broadcasts/{}",
+   "GET /2/users/{}/broadcasts",
+   "GET /2/users/{}/broadcasts/{}",
+   "POST /2/users/{}/broadcasts",
+   "PUT /2/users/{}/broadcasts/{}/state"
+  ],
+  "summary": "List a user's broadcasts",
+  "state": "announced",
+  "announcedOn": "2026-11-05",
+  "leadDays": 8,
+  "quote": "The original routes under /2/users/:user_id/sources and /2/users/:user_id/broadcasts are deprecated and will be removed on"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "POST /2/broadcasts",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "POST /2/broadcasts"
+  ],
+  "summary": "Go Live on a Source",
+  "state": "announced",
+  "announcedOn": "2026-09-29",
+  "leadDays": 0,
+  "quote": "Broadcast chat removal events for X Activity API Today, we added the broadcast.chat.remove event to the X Activity API"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/broadcasts/categories",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "GET /2/broadcasts/categories"
+  ],
+  "summary": "List Live Categories",
+  "state": "announced",
+  "announcedOn": "2026-12-11",
+  "leadDays": 29,
+  "quote": "notified in real time when the user changes the title, live category, chat option, or replay availability of a broadcast they own that is live or has ended. The payload lists what"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/media/amplify",
+  "firstSeen": "2026-11-16",
+  "items": [
+   "GET /2/media/amplify/programs",
+   "GET /2/media/amplify/programs/{}",
+   "GET /2/media/amplify/programs/{}/posts",
+   "POST /2/media/amplify/posts"
+  ],
+  "summary": "Add Post to Amplify Programs",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/media/library",
+  "firstSeen": "2026-11-16",
+  "items": [
+   "DELETE /2/media/library/{}",
+   "GET /2/media/library/categories",
+   "POST /2/media/library",
+   "PUT /2/media/library/{}"
+  ],
+  "summary": "Add Media to Library",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "PUT /2/broadcasts/{}",
+  "firstSeen": "2026-11-18",
+  "items": [
+   "PUT /2/broadcasts/{}"
+  ],
+  "summary": "Update a Broadcast",
+  "state": "unannounced",
+  "docs": "https://docs.x.com/livestream-api/broadcasts/create-broadcast"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/trends/locations",
+  "firstSeen": "2026-11-18",
+  "items": [
+   "GET /2/trends/locations"
+  ],
+  "summary": "Get Trend Locations",
+  "state": "announced",
+  "announcedOn": "2026-11-17",
+  "leadDays": 0,
+  "quote": "Nov 17, 2026 X API v2 Trends by WOEID: location in the response GET /2/trends/by/woeid/:woeid"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/posts/drafts",
+  "firstSeen": "2026-11-19",
+  "items": [
+   "DELETE /2/posts/drafts/{}",
+   "GET /2/posts/drafts",
+   "POST /2/posts/drafts"
+  ],
+  "summary": "Get Post Drafts",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/delete",
+  "firstSeen": "2026-11-25",
+  "items": [
+   "POST /2/chat/conversations/{}/delete"
+  ],
+  "summary": "Delete a Chat Conversation",
+  "state": "announced",
+  "announcedOn": "2026-12-21",
+  "leadDays": 26,
+  "quote": "hat key upload is missing a connected app's copy POST /2/chat/conversations/{id}/keys now returns a dedicated problem type when a key"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/unarchive",
+  "firstSeen": "2026-11-25",
+  "items": [
+   "POST /2/chat/conversations/{}/unarchive"
+  ],
+  "summary": "Unarchive a Chat Conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/chat/conversations/{}/unmute",
+  "firstSeen": "2026-11-25",
+  "items": [
+   "POST /2/chat/conversations/{}/unmute"
+  ],
+  "summary": "Unmute a Chat Conversation",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "GET /2/chat/conversations/{}/keys",
+  "firstSeen": "2026-12-05",
+  "items": [
+   "GET /2/chat/conversations/{}/keys"
+  ],
+  "summary": "Get Chat Conversation Keys",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/notes/quota",
+  "firstSeen": "2026-12-09",
+  "items": [
+   "GET /2/notes/quota"
+  ],
+  "summary": "Get Community Notes Quota",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/broadcasts/{}/cohosts",
+  "firstSeen": "2026-12-18",
+  "items": [
+   "DELETE /2/broadcasts/{}/cohosts/{}",
+   "GET /2/broadcasts/{}/cohosts",
+   "POST /2/broadcasts/{}/cohosts",
+   "PUT /2/broadcasts/{}/cohosts/{}"
+  ],
+  "summary": "Get Broadcast Co-hosts",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/calls/calendar/link",
+  "firstSeen": "2026-12-18",
+  "items": [
+   "POST /2/calls/calendar/link"
+  ],
+  "summary": "Link a Call Calendar",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "DELETE /2/calls/calendar/link",
+  "firstSeen": "2026-12-24",
+  "items": [
+   "DELETE /2/calls/calendar/link"
+  ],
+  "summary": "Unlink a Call Calendar",
+  "state": "unannounced"
+ },
+ {
+  "company": "x",
+  "kind": "endpoint",
+  "key": "/2/calls/calendar/links",
+  "firstSeen": "2026-12-24",
+  "items": [
+   "GET /2/calls/calendar/links"
+  ],
+  "summary": "List Call Calendars",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/analytics-query-api/v1/universes",
+  "firstSeen": "2026-07-07",
+  "items": [
+   "GET /analytics-query-api/v1/universes/{}/operations/dimension-values/{}",
+   "GET /analytics-query-api/v1/universes/{}/operations/metrics/{}",
+   "POST /analytics-query-api/v1/universes/{}/dimension-values",
+   "POST /analytics-query-api/v1/universes/{}/metrics"
+  ],
+  "summary": "Queries dimension values for a universe.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/assets#thumbnails.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "GET /v1/assets#thumbnails.roblox.com"
+  ],
+  "summary": "Thumbnails assets.",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-11-05"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/autolocalization/games/{}/autolocalizationtable#localizationtables.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "PATCH /v1/autolocalization/games/{}/autolocalizationtable#localizationtables.roblox.com",
+   "POST /v1/autolocalization/games/{}/autolocalizationtable#localizationtables.roblox.com"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/autolocalization/games/{}/settings#localizationtables.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "PATCH /v1/autolocalization/games/{}/settings#localizationtables.roblox.com"
+  ],
+  "summary": "Sets a game's auto-localization related settings",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/autolocalization/metadata#localizationtables.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "GET /v1/autolocalization/metadata#localizationtables.roblox.com"
+  ],
+  "summary": "Metadata for AutoLocalization Configuration",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/badges/{}/icon#publish.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "POST /v1/badges/{}/icon#publish.roblox.com"
+  ],
+  "summary": "Overwrites a badge icon with a new one.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/birthdate#users.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "GET /v1/birthdate#users.roblox.com"
+  ],
+  "summary": "Get the user's birthdate",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/description#users.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "GET /v1/description#users.roblox.com",
+   "POST /v1/description#users.roblox.com"
+  ],
+  "summary": "Get the user's description",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/email/verify#accountsettings.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "POST /v1/email/verify#accountsettings.roblox.com"
+  ],
+  "summary": "Send verify email to the authenticated user's email address",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/gender#users.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "GET /v1/gender#users.roblox.com",
+   "POST /v1/gender#users.roblox.com"
+  ],
+  "summary": "Get the user's gender",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/metadata#friends.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "GET /v1/metadata#friends.roblox.com"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/metadata#twostepverification.roblox.com",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "GET /v1/metadata#twostepverification.roblox.com"
+  ],
+  "summary": "Gets two step verification system metadata.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/my/trusted-friends/requests",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "GET /v1/my/trusted-friends/requests"
+  ],
+  "summary": "Get all incoming trusted friend requests using exclusive start paging.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/user/trusted-friend-requests/count",
+  "firstSeen": "2026-07-21",
+  "items": [
+   "GET /v1/user/trusted-friend-requests/count"
+  ],
+  "summary": "Return the number of pending trusted friend requests.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/thumbnail-personalization-api/v1/universes",
+  "firstSeen": "2026-07-22",
+  "items": [
+   "DELETE /thumbnail-personalization-api/v1/universes/{}/thumbnails",
+   "GET /thumbnail-personalization-api/v1/universes/{}/personalization",
+   "GET /thumbnail-personalization-api/v1/universes/{}/thumbnails",
+   "GET /thumbnail-personalization-api/v1/universes/{}/thumbnails/uploads/status",
+   "POST /thumbnail-personalization-api/v1/universes/{}/personalization/create",
+   "POST /thumbnail-personalization-api/v1/universes/{}/personalization/update",
+   "POST /thumbnail-personalization-api/v1/universes/{}/thumbnails/uploads"
+  ],
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/universes/{}/configuration/playtesters",
+  "firstSeen": "2026-07-24",
+  "items": [
+   "DELETE /v1/universes/{}/configuration/playtesters",
+   "GET /v1/universes/{}/configuration/playtesters",
+   "POST /v1/universes/{}/configuration/playtesters",
+   "POST /v1/universes/{}/configuration/playtesters/eligibility"
+  ],
+  "summary": "Remove playtesters from an owned universe.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/ads-management/v1",
+  "firstSeen": "2026-07-24",
+  "items": [
+   "GET /ads-management/v1/advertisable-universes",
+   "GET /ads-management/v1/billing-accounts",
+   "GET /ads-management/v1/billing-accounts/{}",
+   "GET /ads-management/v1/billing-accounts/{}/payment-activities",
+   "GET /ads-management/v1/campaign-options",
+   "GET /ads-management/v1/campaigns",
+   "GET /ads-management/v1/campaigns/{}",
+   "GET /ads-management/v1/campaigns/{}/ads",
+   "GET /ads-management/v1/campaigns/{}/ads/{}",
+   "GET /ads-management/v1/campaigns/{}/performance",
+   "GET /ads-management/v1/creatives",
+   "GET /ads-management/v1/creatives/{}",
+   "PATCH /ads-management/v1/campaigns/{}",
+   "PATCH /ads-management/v1/campaigns/{}/ads/{}",
+   "PATCH /ads-management/v1/creatives/{}",
+   "POST /ads-management/v1/audience-estimates",
+   "POST /ads-management/v1/billing-accounts/{}/ad-credit-conversions:preview",
+   "POST /ads-management/v1/campaign-recommendations",
+   "POST /ads-management/v1/campaigns",
+   "POST /ads-management/v1/campaigns:batchGetPerformance",
+   "POST /ads-management/v1/campaigns:batchGetStatus",
+   "POST /ads-management/v1/campaigns:validate",
+   "POST /ads-management/v1/performance-estimates"
+  ],
+  "summary": "List advertisable universes",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/community-tier/evaluate",
+  "firstSeen": "2026-07-31",
+  "items": [
+   "POST /v1/groups/{}/community-tier/evaluate"
+  ],
+  "state": "withdrawn",
+  "withdrawnOn": "2026-11-05",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/ScriptDebuggerService/Evaluate"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/virtual-events/v3",
+  "firstSeen": "2026-07-31",
+  "items": [
+   "DELETE /virtual-events/v3/game-events/{}",
+   "GET /virtual-events/v3/game-events/{}",
+   "GET /virtual-events/v3/universes/{}/game-events",
+   "PATCH /virtual-events/v3/game-events/{}",
+   "POST /virtual-events/v3/universes/{}/game-events"
+  ],
+  "summary": "Permanently delete an existing game event. Returns 204 No Content on success. Permission is enforced via an explicit pre-check: callers that can read but not ed",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/virtual-events"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v4/avatar",
+  "firstSeen": "2026-08-06",
+  "items": [
+   "GET /v4/avatar",
+   "GET /v4/avatar/users/{}"
+  ],
+  "summary": "Gets the currently wearing avatar definition for the authenticated user.",
+  "state": "announced",
+  "announcedOn": "2026-06-22",
+  "leadDays": 0,
+  "quote": "Test Introducing Offers: Roblox-Funded Promotions on Avatar Items Hi Creators, Today, we’re starting to test Offers, a"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v4/outfits/{}/details",
+  "firstSeen": "2026-08-06",
+  "items": [
+   "GET /v4/outfits/{}/details"
+  ],
+  "summary": "Gets the definition for an outfit.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/avatar",
+  "firstSeen": "2026-08-18",
+  "items": [
+   "PATCH /v2/avatar"
+  ],
+  "summary": "Sets the avatar to the incoming avatar using field masks.",
+  "state": "announced",
+  "announcedOn": "2026-07-07",
+  "leadDays": 0,
+  "quote": "tions and a More Consistent Marketplace: Unifying 2D and 3D Avatar Item Publishing Update July 13, 2026 Update July 7, 20"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "PATCH /v4/avatar",
+  "firstSeen": "2026-08-18",
+  "items": [
+   "PATCH /v4/avatar"
+  ],
+  "summary": "Sets the avatar to the incoming avatar using field masks.",
+  "state": "announced",
+  "announcedOn": "2026-08-17",
+  "leadDays": 0,
+  "quote": "Update to Avatar Body Validation: Ensuring Consistent Scaling for Avatars Ke"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v4/outfits/create",
+  "firstSeen": "2026-08-18",
+  "items": [
+   "POST /v4/outfits/create"
+  ],
+  "summary": "Creates a new outfit.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v4/outfits/{}",
+  "firstSeen": "2026-08-18",
+  "items": [
+   "PATCH /v4/outfits/{}"
+  ],
+  "summary": "Updates the contents of an outfit.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/creator-configs-public-api/v1/experimentation/universes",
+  "firstSeen": "2026-08-18",
+  "items": [
+   "DELETE /creator-configs-public-api/v1/experimentation/universes/{}/experiments/{}",
+   "GET /creator-configs-public-api/v1/experimentation/universes/{}/experiments",
+   "GET /creator-configs-public-api/v1/experimentation/universes/{}/experiments/{}",
+   "GET /creator-configs-public-api/v1/experimentation/universes/{}/experiments/{}/stats",
+   "GET /creator-configs-public-api/v1/experimentation/universes/{}/operations/{}",
+   "PATCH /creator-configs-public-api/v1/experimentation/universes/{}/experiments/{}",
+   "POST /creator-configs-public-api/v1/experimentation/universes/{}/experiments",
+   "POST /creator-configs-public-api/v1/experimentation/universes/{}/experiments/{}:complete",
+   "POST /creator-configs-public-api/v1/experimentation/universes/{}/experiments/{}:schedule",
+   "POST /creator-configs-public-api/v1/experimentation/universes/{}/experiments/{}:start",
+   "POST /creator-configs-public-api/v1/experimentation/universes/{}/experiments:calculateMde"
+  ],
+  "summary": "Lists experiments for a universe.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/preferences/publishing",
+  "firstSeen": "2026-08-20",
+  "items": [
+   "DELETE /v1/preferences/publishing",
+   "GET /v1/preferences/publishing",
+   "PATCH /v1/preferences/publishing",
+   "POST /v1/preferences/publishing"
+  ],
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/production/publishing/publish-games-and-places"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/account/pin",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "DELETE /v1/account/pin",
+   "GET /v1/account/pin",
+   "PATCH /v1/account/pin",
+   "POST /v1/account/pin",
+   "POST /v1/account/pin/lock",
+   "POST /v1/account/pin/unlock"
+  ],
+  "summary": "Request for deletes the account pin from the account.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/client-assertion",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/client-assertion"
+  ],
+  "summary": "Creates a client assertion to be used when generating an auth ticket.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/external",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/external/{}/sso/oauth/callback",
+   "GET /v1/external/{}/sso/oauth/init",
+   "POST /v1/external/access",
+   "POST /v1/external/login",
+   "POST /v1/external/loginAndLink",
+   "POST /v1/external/signup",
+   "POST /v1/external/unlink",
+   "POST /v1/external/{}/sso/native/nonce",
+   "POST /v1/external/{}/sso/oauth/callback",
+   "POST /v1/external/{}/sso/saml/assertion-consumer-service"
+  ],
+  "summary": "Signs a user up for Roblox and links the account to the authenticated external provider ID.",
+  "state": "announced",
+  "announcedOn": "2026-08-24",
+  "leadDays": 0,
+  "quote": "Creators, You can now integrate Roblox directly into your external tools, custom web dashboards, and CI/CD pipelines across th"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/localization-table/tables/{}/asset-entries",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/localization-table/tables/{}/asset-entries"
+  ],
+  "summary": "Gets a page of asset (image) entries for the specified table, along with the table's per-locale asset translations.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/login",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v1/login",
+   "POST /v1/login/linked"
+  ],
+  "summary": "Authenticates a user.",
+  "state": "unannounced",
+  "docs": "https://www.roblox.com/login"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/logout",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v1/logout"
+  ],
+  "summary": "Destroys the current authentication session.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/logoutfromallsessionsandreauthenticate",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v1/logoutfromallsessionsandreauthenticate"
+  ],
+  "summary": "Logs out user from all other sessions.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/metadata#auth.roblox.com",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/metadata#auth.roblox.com"
+  ],
+  "summary": "Get the metadata",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/passkey",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/passkey/su-eligibility",
+   "POST /v1/passkey/DeleteCredentialBatch",
+   "POST /v1/passkey/FinishRegistration",
+   "POST /v1/passkey/ListCredentials",
+   "POST /v1/passkey/RenameCredential",
+   "POST /v1/passkey/StartAuthentication",
+   "POST /v1/passkey/StartRegistration",
+   "POST /v1/passkey/finish-ar-preauth-registration",
+   "POST /v1/passkey/finish-preauth-registration",
+   "POST /v1/passkey/start-authentication-by-user",
+   "POST /v1/passkey/start-preauth-registration"
+  ],
+  "summary": "Disables a batch of credentials for the specified user.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/revert",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/revert/account",
+   "POST /v1/revert/account",
+   "POST /v1/revert/invalidate-tickets"
+  ],
+  "summary": "Get Revert Account ticket info",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/signup",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v1/signup",
+   "POST /v1/signup/linked"
+  ],
+  "summary": "Endpoint for signing up a new user",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/social",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/social/connected-providers",
+   "POST /v1/social/{}/disconnect"
+  ],
+  "summary": "Get social network user information if the given social auth method is connected to current user.",
+  "state": "announced",
+  "announcedOn": "2026-11-02",
+  "leadDays": 60,
+  "quote": "026 Creators, We’ve seen discussions across DevForum and social media about account bans, and we want to address this direc"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/username",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/username/change/price",
+   "POST /v1/username"
+  ],
+  "summary": "Change the user's username",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/usernames",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/usernames",
+   "GET /v1/usernames/validate",
+   "POST /v1/usernames/recover",
+   "POST /v1/usernames/validate"
+  ],
+  "summary": "Gets a list of existing usernames on Roblox based on the query parameters",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/validators",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/validators/email",
+   "GET /v1/validators/recommendedUsernameFromDisplayName",
+   "GET /v1/validators/username",
+   "POST /v1/validators/recommendedUsernameFromDisplayName",
+   "POST /v1/validators/username"
+  ],
+  "summary": "Tries to check if an email is valid",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/xbox",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/xbox/connection",
+   "GET /v1/xbox/get-login-consecutive-days",
+   "POST /v1/xbox/disconnect",
+   "POST /v1/xbox/translate"
+  ],
+  "summary": "Check if the current user has an Xbox connected. Also returns the gamertag of the Xbox account if connected.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/login",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v2/login",
+   "POST /v2/login/linked"
+  ],
+  "summary": "Authenticates a user.",
+  "state": "unannounced",
+  "docs": "https://www.roblox.com/login"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/logout",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v2/logout"
+  ],
+  "summary": "Destroys the current authentication session.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/logoutfromallsessionsandreauthenticate",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v2/logoutfromallsessionsandreauthenticate"
+  ],
+  "summary": "Logs out user from all other sessions.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/metadata",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v2/metadata"
+  ],
+  "summary": "Get the metadata",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/passwords",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v2/passwords/current-status",
+   "GET /v2/passwords/reset",
+   "GET /v2/passwords/validate",
+   "POST /v2/passwords/reset",
+   "POST /v2/passwords/reset/send",
+   "POST /v2/passwords/reset/verify",
+   "POST /v2/passwords/validate"
+  ],
+  "summary": "Returns password status for current user, asynchronously.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/revert",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v2/revert/account",
+   "POST /v2/revert/account",
+   "POST /v2/revert/invalidate-tickets"
+  ],
+  "summary": "Get Revert Account ticket info",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/signup",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v2/signup",
+   "POST /v2/signup/linked"
+  ],
+  "summary": "Endpoint for signing up a new user",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/username",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v2/username/change/price",
+   "POST /v2/username"
+  ],
+  "summary": "Change the user's username",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/usernames",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v2/usernames",
+   "GET /v2/usernames/validate",
+   "POST /v2/usernames/recover",
+   "POST /v2/usernames/validate"
+  ],
+  "summary": "Gets a list of existing usernames on Roblox based on the query parameters",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v3/logout",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v3/logout"
+  ],
+  "summary": "Destroys the current authentication session while reporting metrics like url and reason for logout.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/account-creation/metadata",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/account-creation/metadata"
+  ],
+  "summary": "Get metadata for adding auth methods.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/auth/metadata",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/auth/metadata"
+  ],
+  "summary": "Gets Auth meta data",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/identity-verification/login",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v1/identity-verification/login"
+  ],
+  "summary": "Endpoint for login with identity verification",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-12-17",
+  "docs": "https://www.roblox.com/login"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/identity/initialize-login",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v1/identity/initialize-login"
+  ],
+  "summary": "Initiates identifier-first login flow by returning a list of login methods for user(s).",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/passwords/validate",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/passwords/validate",
+   "POST /v1/passwords/validate"
+  ],
+  "summary": "Endpoint for checking if a password is valid.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/recovery/metadata",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v1/recovery/metadata"
+  ],
+  "summary": "Get metadata for forgot endpoints",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/session/refresh",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v1/session/refresh"
+  ],
+  "summary": "Logs out user from the current session and create a new one.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/ConfigSnapshot/Refresh"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/user/passwords/change",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v1/user/passwords/change"
+  ],
+  "summary": "Changes the password for the authenticated user.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/auth/metadata",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v2/auth/metadata"
+  ],
+  "summary": "Gets Auth meta data",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/identity-verification/login",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v2/identity-verification/login"
+  ],
+  "summary": "Endpoint for login with identity verification",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-12-17",
+  "docs": "https://www.roblox.com/login"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/recovery/metadata",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /v2/recovery/metadata"
+  ],
+  "summary": "Get metadata for forgot endpoints",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/session/refresh",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v2/session/refresh"
+  ],
+  "summary": "Logs out user from the current session and create a new one.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/ConfigSnapshot/Refresh"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/user/passwords/change",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v2/user/passwords/change"
+  ],
+  "summary": "Changes the password for the authenticated user.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v3/users/{}/two-step-verification/login",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "POST /v3/users/{}/two-step-verification/login"
+  ],
+  "summary": "Authenticates as a user given a two step verification verification token.",
+  "state": "unannounced",
+  "docs": "https://www.roblox.com/login"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/account/upgrade",
+  "firstSeen": "2026-10-01",
+  "items": [
+   "POST /v1/account/upgrade"
+  ],
+  "summary": "Attaches a sign-in credential to the calling account.",
+  "state": "unannounced",
+  "docs": "https://www.roblox.com/upgrades/robux"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/matchmaking-api/v1/matchmaking/universe/{}/start-place",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "DELETE /matchmaking-api/v1/matchmaking/universe/{}/start-place",
+   "GET /matchmaking-api/v1/matchmaking/universe/{}/start-place",
+   "GET /matchmaking-api/v1/matchmaking/universe/{}/start-place/test",
+   "POST /matchmaking-api/v1/matchmaking/universe/{}/start-place"
+  ],
+  "summary": "Deletes the start place override for a universe.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/payouts/latest",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "GET /v1/groups/{}/payouts/latest"
+  ],
+  "summary": "Gets the latest one-time payout for each requested user.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/payouts/suggested",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "GET /v1/groups/{}/payouts/suggested"
+  ],
+  "summary": "Gets suggested one-time payouts for eligible collaborators.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/payouts/universes",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "GET /v1/groups/{}/payouts/universes"
+  ],
+  "summary": "Gets payout-visible universes for a group.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/universes/{}/payouts",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "GET /v1/universes/{}/payouts"
+  ],
+  "summary": "Gets recurring payouts for a group-owned universe.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/groups/{}/invitations",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "DELETE /v2/groups/{}/invitations/{}",
+   "GET /v2/groups/{}/invitations",
+   "GET /v2/groups/{}/invitations/{}",
+   "PATCH /v2/groups/{}/invitations/{}",
+   "POST /v2/groups/{}/invitations"
+  ],
+  "summary": "List open invitations to a group",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/groups/{}/roles/{}/invitations",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "GET /v2/groups/{}/roles/{}/invitations"
+  ],
+  "summary": "List open invitations to a group that grant a role",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/groups/{}/users/{}/invitation",
+  "firstSeen": "2026-10-02",
+  "items": [
+   "GET /v2/groups/{}/users/{}/invitation"
+  ],
+  "summary": "Get the open invitation to a group for a user",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/locales/supported-locales-for-feature",
+  "firstSeen": "2026-10-07",
+  "items": [
+   "GET /v1/locales/supported-locales-for-feature"
+  ],
+  "summary": "Get list of Supported locales for a specific feature.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/analytics-alert-control-plane/v1/resource/{}/id/{}/alerts",
+  "firstSeen": "2026-10-09",
+  "items": [
+   "DELETE /analytics-alert-control-plane/v1/resource/{}/id/{}/alerts/{}",
+   "GET /analytics-alert-control-plane/v1/resource/{}/id/{}/alerts",
+   "GET /analytics-alert-control-plane/v1/resource/{}/id/{}/alerts/incidents",
+   "PATCH /analytics-alert-control-plane/v1/resource/{}/id/{}/alerts/{}",
+   "POST /analytics-alert-control-plane/v1/resource/{}/id/{}/alerts"
+  ],
+  "summary": "Returns the alert configurations for a resource. Optionally filter by alert IDs, firing status, severity, or metric name.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/guides/alerts"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/catalog/items/details/complete",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "POST /v1/catalog/items/details/complete"
+  ],
+  "summary": "Returns list of item details complete with user ownership and economy information. Batch version of GetItemDetailsComplete. Items with critical errors are retur",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/games/{}/servers",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "GET /v1/games/{}/servers/{}"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-10-23",
+  "leadDays": 8,
+  "quote": "s Hi Creators, We’re launching structured stack traces for server logs, which link stack frames in your game server error logs directly to the originating script and li"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/deactivate",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "POST /v1/groups/{}/deactivate"
+  ],
+  "summary": "Deactivates the group as its owner.",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-11-05",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/Tool/Deactivate"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/sponsored-pages",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "GET /v1/sponsored-pages"
+  ],
+  "summary": "Retrieves sponsored pages to serve to a user on a specific device type in a specific country.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "PATCH /v1/universes/{}/payouts",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "PATCH /v1/universes/{}/payouts"
+  ],
+  "summary": "Updates recurring payouts for a group-owned universe.",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-11-05"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/games/{}/servers",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "GET /v2/games/{}/servers/{}"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-10-23",
+  "leadDays": 8,
+  "quote": "s Hi Creators, We’re launching structured stack traces for server logs, which link stack frames in your game server error logs directly to the originating script and li"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/ads-tracking/click",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "POST /v1/ads-tracking/click"
+  ],
+  "summary": "Records an ad click.",
+  "state": "announced",
+  "announcedOn": "2026-10-12",
+  "leadDays": 0,
+  "quote": "Starting October 12, 2026, we’re updating how impressions, clicks, and plays from Home, Search, and Charts are recorded. This"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/public-server-browser-service/games/{}/servers",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "GET /v1/public-server-browser-service/games/{}/servers/{}"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-10-23",
+  "leadDays": 8,
+  "quote": "s Hi Creators, We’re launching structured stack traces for server logs, which link stack frames in your game server error logs directly to the originating script and li"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/sponsored-games/click",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "POST /v1/sponsored-games/click"
+  ],
+  "summary": "Records clicks for sponsored games.",
+  "state": "announced",
+  "announcedOn": "2026-10-12",
+  "leadDays": 0,
+  "quote": "Starting October 12, 2026, we’re updating how impressions, clicks, and plays from Home, Search, and Charts are recorded. This"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/sponsored/catalog-assets/{}/create",
+  "firstSeen": "2026-10-15",
+  "items": [
+   "GET /v1/sponsored/catalog-assets/{}/create"
+  ],
+  "summary": "Returns the asset information for creating a new sponsored campaign.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/log-attribute-http-service/v1/universe-regexes",
+  "firstSeen": "2026-10-16",
+  "items": [
+   "DELETE /log-attribute-http-service/v1/universe-regexes/{}",
+   "GET /log-attribute-http-service/v1/universe-regexes",
+   "POST /log-attribute-http-service/v1/universe-regexes",
+   "PUT /log-attribute-http-service/v1/universe-regexes/{}",
+   "PUT /log-attribute-http-service/v1/universe-regexes/{}/ignore",
+   "PUT /log-attribute-http-service/v1/universe-regexes/{}/reorder"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/service-efficiency-api/v1",
+  "firstSeen": "2026-10-16",
+  "items": [
+   "DELETE /service-efficiency-api/v1/payment_profiles/users/{}",
+   "GET /service-efficiency-api/v1/accounts/groups/{}",
+   "GET /service-efficiency-api/v1/accounts/users/{}",
+   "GET /service-efficiency-api/v1/billing_activities/groups/{}",
+   "GET /service-efficiency-api/v1/billing_activities/users/{}",
+   "GET /service-efficiency-api/v1/bills/groups/{}",
+   "GET /service-efficiency-api/v1/bills/users/{}",
+   "GET /service-efficiency-api/v1/configurations/universes/{}",
+   "GET /service-efficiency-api/v1/eligibility/groups/{}",
+   "GET /service-efficiency-api/v1/eligibility/users/{}",
+   "GET /service-efficiency-api/v1/is_allowed",
+   "GET /service-efficiency-api/v1/payment_profiles/groups/{}/service_efficiency",
+   "GET /service-efficiency-api/v1/payment_profiles/users/{}",
+   "GET /service-efficiency-api/v1/payment_profiles/users/{}/service_efficiency",
+   "GET /service-efficiency-api/v1/usages/universes/{}",
+   "PATCH /service-efficiency-api/v1/configurations/universes/{}",
+   "POST /service-efficiency-api/v1/payment_profiles/users/{}",
+   "POST /service-efficiency-api/v1/payments/groups/{}",
+   "POST /service-efficiency-api/v1/payments/users/{}",
+   "PUT /service-efficiency-api/v1/accounts/groups/{}",
+   "PUT /service-efficiency-api/v1/accounts/users/{}",
+   "PUT /service-efficiency-api/v1/payment_profiles/groups/{}/service_efficiency",
+   "PUT /service-efficiency-api/v1/payment_profiles/users/{}/service_efficiency"
+  ],
+  "summary": "Operation to Get an Account for a Group.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/universe-performance-raqi/v1/events/logging/universe/{}/log-details",
+  "firstSeen": "2026-10-16",
+  "items": [
+   "GET /universe-performance-raqi/v1/events/logging/universe/{}/log-details"
+  ],
+  "summary": "Get logs based on message hash ids, keywords, placeVersions, start/end time.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/analytics-benchmark/v1/universes/{}/benchmarks",
+  "firstSeen": "2026-10-22",
+  "items": [
+   "POST /analytics-benchmark/v1/universes/{}/benchmarks"
+  ],
+  "summary": "Returns daily benchmark percentiles for a metric, comparing a universe against other experiences on Roblox.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/guides/analytics/benchmarks"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/beta-program-channel-version",
+  "firstSeen": "2026-10-23",
+  "items": [
+   "GET /v2/beta-program-channel-version"
+  ],
+  "summary": "Get the channel and current version guid of a beta program the currently logged in user may use, whether or not they are opted in to it. Only Studio binary type",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/alias",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v1/alias/{}/{}"
+  ],
+  "summary": "Retrieves an asset by its alias (universeID/name)",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/assets",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v1/assets"
+  ],
+  "summary": "Thumbnails assets.",
+  "state": "announced",
+  "announcedOn": "2026-10-19",
+  "leadDays": 0,
+  "quote": "ace: We’re excited to announce some updates to our In-Game Asset Creation system! What’s Changing? API Method Rename: We"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/assets/{}/resale-data",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v1/assets/{}/resale-data"
+  ],
+  "summary": "Gets asset resale data.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/addfunds",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v1/groups/{}/addfunds/allowed",
+   "GET /v1/groups/{}/addfunds/latest"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/currency",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v1/groups/{}/currency"
+  ],
+  "summary": "Gets currency for the specified group.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/snapshot-robux",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v1/groups/{}/snapshot-robux"
+  ],
+  "summary": "Gets the robux amount at old dev-ex rate for the specified group. The response field RobuxAt35 is the amount of robux a group has at the dev ex rate of $3.50 pe",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/users-payout-eligibility",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v1/groups/{}/users-payout-eligibility"
+  ],
+  "summary": "Gets the group payout eligibility for a group of users.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/products",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v1/products/{}"
+  ],
+  "summary": "Retrieves the product purchasable details given its id.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/users/{}/currency",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v1/users/{}/currency"
+  ],
+  "summary": "Gets currency for the specified user.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/alias",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /v2/alias/{}/{}"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/stream-notifications/page",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "POST /v2/stream-notifications/page"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-11-03",
+  "leadDays": 0,
+  "quote": "al Text in Beta, a new optional field on your game settings page for brief secondary information about your game. It’s avail"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v3/assets",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "POST /v3/assets/batch",
+   "POST /v3/assets/prewarm"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-10-19",
+  "leadDays": 0,
+  "quote": "ace: We’re excited to announce some updates to our In-Game Asset Creation system! What’s Changing? API Method Rename: We"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/tracking/click",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "POST /v2/tracking/click"
+  ],
+  "summary": "Records an ad click.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/PluginToolbarButton/Click"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/bundles",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "GET /v1/bundles/metadata",
+   "GET /v1/bundles/status/{}",
+   "POST /v1/bundles",
+   "POST /v1/bundles/create-context"
+  ],
+  "summary": "Create a new bundle with the provided information.",
+  "state": "announced",
+  "announcedOn": "2026-12-04",
+  "leadDays": 22,
+  "quote": "Inventory API to fetch what assets, game passes, badges or bundles a user owns, you can stop reading now. Starting today, we’"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/collectibles",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "DELETE /v1/collectibles/{}/sale-schedule",
+   "GET /v1/collectibles/check-item-configuration-access",
+   "GET /v1/collectibles/check-item-publish-access",
+   "GET /v1/collectibles/check-item-upload-access",
+   "GET /v1/collectibles/commission-rates",
+   "GET /v1/collectibles/metadata",
+   "GET /v1/collectibles/price-floor",
+   "GET /v1/collectibles/publishing-fees",
+   "GET /v1/collectibles/publishing-fees/preview",
+   "GET /v1/collectibles/regional-pricing/preview",
+   "GET /v1/collectibles/regional-pricing/representative-countries",
+   "GET /v1/collectibles/rental-pricing/preview",
+   "GET /v1/collectibles/revenue-split",
+   "GET /v1/collectibles/{}/restock-eligibility",
+   "GET /v1/collectibles/{}/restocking-fees",
+   "PATCH /v1/collectibles/bulk-update",
+   "PATCH /v1/collectibles/update-item-display-information",
+   "PATCH /v1/collectibles/{}",
+   "POST /v1/collectibles",
+   "POST /v1/collectibles/{}/restock"
+  ],
+  "summary": "Publishes a given target as a Collectible.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/delist-item",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "POST /v1/delist-item"
+  ],
+  "summary": "Delists an item, permanently archiving it so it is no longer visible to any users on the marketplace.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/folders",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "DELETE /v1/folders/{}",
+   "DELETE /v1/folders/{}/items",
+   "GET /v1/folders",
+   "GET /v1/folders/{}",
+   "GET /v1/folders/{}/items",
+   "PATCH /v1/folders/{}",
+   "POST /v1/folders",
+   "POST /v1/folders/{}/items"
+  ],
+  "summary": "Gets all folders belonging to the User or a Group.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/Folder"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/items",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "GET /v1/items",
+   "GET /v1/items/by-creator",
+   "GET /v1/items/by-token",
+   "GET /v1/items/categories",
+   "GET /v1/items/price-floor",
+   "GET /v1/items/upload-fee",
+   "POST /v1/items/categories/batch"
+  ],
+  "summary": "Get an item by its id.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/permissions",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "GET /v1/permissions/action-allowed-for-item-type",
+   "GET /v1/permissions/groups",
+   "GET /v1/permissions/item-types"
+  ],
+  "summary": "Returns whether the authenticated user (or group on their behalf) may perform the given marketplace action for a specific asset, bundle, or look type.",
+  "state": "announced",
+  "announcedOn": "2026-12-16",
+  "leadDays": 34,
+  "quote": "startup, and MCP agents can edit during playtests, request permissions, build and test plugins in one session, and open and save p"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/analytics-custom-dashboards/v1/universes",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "GET /analytics-custom-dashboards/v1/universes/{}/custom-dashboards",
+   "GET /analytics-custom-dashboards/v1/universes/{}/custom-dashboards/capabilities",
+   "GET /analytics-custom-dashboards/v1/universes/{}/custom-dashboards/pinned",
+   "GET /analytics-custom-dashboards/v1/universes/{}/custom-dashboards/{}",
+   "PATCH /analytics-custom-dashboards/v1/universes/{}/custom-dashboards/{}/metadata",
+   "POST /analytics-custom-dashboards/v1/universes/{}/custom-dashboard-documents/validate",
+   "POST /analytics-custom-dashboards/v1/universes/{}/custom-dashboards",
+   "POST /analytics-custom-dashboards/v1/universes/{}/custom-dashboards/{}/delete",
+   "POST /analytics-custom-dashboards/v1/universes/{}/custom-dashboards/{}/publish"
+  ],
+  "summary": "Validates a candidate dashboard document.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/server-management/v1/universes/{}/places/{}/game-servers/{}/client-sessions/{}/logs",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "GET /server-management/v1/universes/{}/places/{}/game-servers/{}/client-sessions/{}/logs"
+  ],
+  "summary": "Lists client log entries emitted during a play session on a game server.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/asset-types/{}/agents",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "GET /v1/asset-types/{}/agents"
+  ],
+  "summary": "Gets agents of type requestModel.AgentType who are allowed to perform requestModel.ActionType for assetType.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/avatar-item-updates/create-context",
+  "firstSeen": "2026-11-12",
+  "items": [
+   "POST /v1/avatar-item-updates/create-context"
+  ],
+  "summary": "Mint an avatar item update context (parent operation) for an existing catalog item. Studio threads the returned operationId as the ParentOperationId of the stag",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/assets/v1/assets/{}:multipartUpload",
+  "firstSeen": "2026-11-13",
+  "items": [
+   "PATCH /assets/v1/assets/{}:multipartUpload"
+  ],
+  "summary": "Starts a multipart upload operation to update assets.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/assets/v1/assets:multipartUpload",
+  "firstSeen": "2026-11-13",
+  "items": [
+   "POST /assets/v1/assets:multipartUpload"
+  ],
+  "summary": "Starts a multipart upload operation to create assets.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/assets/v1/operations/{}:multipartUpload",
+  "firstSeen": "2026-11-13",
+  "items": [
+   "DELETE /assets/v1/operations/{}:multipartUpload"
+  ],
+  "summary": "Abort a multipart asset upload.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/assets/v1/operations/{}:multipartUploadChunkComplete",
+  "firstSeen": "2026-11-13",
+  "items": [
+   "POST /assets/v1/operations/{}:multipartUploadChunkComplete"
+  ],
+  "summary": "Records a chunk upload complete.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/assets/v1/operations/{}:multipartUploadComplete",
+  "firstSeen": "2026-11-13",
+  "items": [
+   "POST /assets/v1/operations/{}:multipartUploadComplete"
+  ],
+  "summary": "Records a multipart upload complete and returns a URL to poll the status.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/content-metadata",
+  "firstSeen": "2026-11-13",
+  "items": [
+   "GET /v1/content-metadata/appeal-status",
+   "POST /v1/content-metadata/appeal"
+  ],
+  "summary": "Creates a content metadata appeal for an asset.",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-11-17"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/my/trusted-friends/candidates",
+  "firstSeen": "2026-11-14",
+  "items": [
+   "GET /v1/my/trusted-friends/candidates"
+  ],
+  "summary": "Get a page of friends that the authenticated user can add as trusted friends. Friends with a pending trusted friend request from the user come after the other f",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/notifications/v1",
+  "firstSeen": "2026-11-14",
+  "items": [
+   "GET /notifications/v1/developer-analytics/get-notifs-analytics",
+   "GET /notifications/v1/developer-configuration/experience-notification",
+   "GET /notifications/v1/developer-configuration/experience-notifications-list",
+   "POST /notifications/v1/developer-configuration/archive-notification",
+   "POST /notifications/v1/developer-configuration/create-notification",
+   "POST /notifications/v1/developer-configuration/update-notification",
+   "POST /notifications/v1/experience-notifications/unfollow",
+   "POST /notifications/v1/report-notification"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-12-15",
+  "leadDays": 31,
+  "quote": "Game Notifications: Scheduled Sends and New Analytics Key Takeaways You can no"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "POST /ads-management/v1/creatives",
+  "firstSeen": "2026-11-17",
+  "items": [
+   "POST /ads-management/v1/creatives"
+  ],
+  "summary": "Add an asset to the creative library",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "PATCH /matchmaking-api/v1/matchmaking/universe/{}/start-place",
+  "firstSeen": "2026-11-20",
+  "items": [
+   "PATCH /matchmaking-api/v1/matchmaking/universe/{}/start-place"
+  ],
+  "summary": "Turns the start place override for a universe on or off. A new override starts turned off.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/external/link-candidate",
+  "firstSeen": "2026-11-21",
+  "items": [
+   "GET /v1/external/link-candidate",
+   "POST /v1/external/link-candidate/confirm"
+  ],
+  "summary": "The user ids a provider sign-in matched, and the Google or Apple email on the token. Flow 1 holds the token id in a cookie. Flows 2 and 3 send it as `linkCandid",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/cloud/v2/universes/{}/memory-store/hash-maps",
+  "firstSeen": "2026-11-24",
+  "items": [
+   "DELETE /cloud/v2/universes/{}/memory-store/hash-maps/{}/items/{}",
+   "GET /cloud/v2/universes/{}/memory-store/hash-maps/{}/items",
+   "GET /cloud/v2/universes/{}/memory-store/hash-maps/{}/items/{}",
+   "PATCH /cloud/v2/universes/{}/memory-store/hash-maps/{}/items/{}",
+   "POST /cloud/v2/universes/{}/memory-store/hash-maps/{}/items",
+   "POST /cloud/v2/universes/{}/memory-store/hash-maps/{}/items:batchGet"
+  ],
+  "summary": "List Keys",
+  "state": "announced",
+  "announcedOn": "2026-12-09",
+  "leadDays": 15,
+  "quote": "Memory Stores API. You can read and write your live game’s Hash Maps from your own tools and backends without joining a server."
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/cloud-authentication/v1",
+  "firstSeen": "2026-11-24",
+  "items": [
+   "GET /cloud-authentication/v1/scopes",
+   "POST /cloud-authentication/v1/canUseApiKeys"
+  ],
+  "summary": "Checks whether the current user can create and use API keys under the group.",
+  "state": "announced",
+  "announcedOn": "2026-12-04",
+  "leadDays": 10,
+  "quote": "can stop reading now. Starting today, we’re enabling Open Cloud authentication on the Invent&hellip;"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/place-annotations-service/v1",
+  "firstSeen": "2026-11-24",
+  "items": [
+   "POST /place-annotations-service/v1/channel-preference",
+   "POST /place-annotations-service/v1/get-channel-preference",
+   "POST /place-annotations-service/v1/get-place-preference",
+   "POST /place-annotations-service/v1/place-preference"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/vlop-api/v1",
+  "firstSeen": "2026-11-24",
+  "items": [
+   "GET /vlop-api/v1/research/query/{}",
+   "GET /vlop-api/v1/research/query/{}/result",
+   "GET /vlop-api/v1/researcher/roles",
+   "POST /vlop-api/v1/research/query"
+  ],
+  "summary": "Submit a researcher query",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-12-15"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/oauth/v1/scopes",
+  "firstSeen": "2026-11-25",
+  "items": [
+   "GET /oauth/v1/scopes"
+  ],
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/luau/scope"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/ownership-transfer/v1",
+  "firstSeen": "2026-11-25",
+  "items": [
+   "GET /ownership-transfer/v1/transfers/resource/group/{}/eligibility",
+   "GET /ownership-transfer/v1/users/permissibleGroups",
+   "POST /ownership-transfer/v1/transfers/cancel",
+   "POST /ownership-transfer/v1/transfers/invalidTargets",
+   "POST /ownership-transfer/v1/transfers/reject",
+   "POST /ownership-transfer/v1/transfers/resource"
+  ],
+  "summary": "Returns a list of creators that should be excluded as possible targets for a transfer for the given resource due to having been denied too recently",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/groups/{}/roles/{}/permissions",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /v2/groups/{}/roles/{}/permissions",
+   "GET /v2/groups/{}/roles/{}/permissions/{}/{}"
+  ],
+  "summary": "Gets the permissions of a role on a group, or on an experience or forum category of the group. When you omit entityType and entityId, the entity is the group. T",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/groups/{}/users/search",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /v2/groups/{}/users/search"
+  ],
+  "summary": "Searches the members of a group by name. The caller must be authenticated. When the member list of the group is not public, the caller must be a member of the g",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v3/users/{}/badges",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /v3/users/{}/badges",
+   "GET /v3/users/{}/badges/awarded-dates",
+   "GET /v3/users/{}/badges/{}/awarded-date"
+  ],
+  "summary": "Gets a list of badges a user has been awarded.",
+  "state": "announced",
+  "announcedOn": "2026-12-03",
+  "leadDays": 0,
+  "quote": "Find where players stop playing, check a change, or set up badges by granting your agent access through MCP permi&hellip;"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/universe-session-metadata-service/v1/universes",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /universe-session-metadata-service/v1/universes/{}/places",
+   "POST /universe-session-metadata-service/v1/universes/{}/play-sessions/query"
+  ],
+  "summary": "Returns the places of a universe that have play sessions, each with the versions that were played.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/downloads/{}/check-capacity",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /v1/downloads/{}/check-capacity"
+  ],
+  "summary": "Return whether this edge can serve the requested workload.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/groups/{}/permissions/resolved",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /v2/groups/{}/permissions/resolved"
+  ],
+  "summary": "Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group. When you omit",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/groups/{}/{}/permissions/resolved",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /v2/groups/{}/{}/permissions/resolved"
+  ],
+  "summary": "Gets the roles of a group and the permissions that the caller has on each role. The caller must be authenticated. The response includes the private roles that t",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/groups/{}/{}/{}/permissions/resolved",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /v2/groups/{}/{}/{}/permissions/resolved"
+  ],
+  "summary": "Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group. When you omit",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/users/{}/friends/find",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /v2/users/{}/friends/find"
+  ],
+  "summary": "Get a paginated list of all friends for the specified user.",
+  "state": "announced",
+  "announcedOn": "2026-12-03",
+  "leadDays": 0,
+  "quote": "s to the Studio MCP Server. Expanding Open Cloud Access: Find where players stop playing, check a change, or set up badge"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/{}/{}/permissions/resolved",
+  "firstSeen": "2026-12-04",
+  "items": [
+   "GET /v2/{}/{}/permissions/resolved"
+  ],
+  "summary": "Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group. When you omit",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/creator-asset-tooling-api/v1",
+  "firstSeen": "2026-12-05",
+  "items": [
+   "POST /creator-asset-tooling-api/v1/deep-copy",
+   "POST /creator-asset-tooling-api/v1/dependencies",
+   "POST /creator-asset-tooling-api/v1/status"
+  ],
+  "summary": "Creates a deep copy of an asset.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/marketplace-publishing-requirements-api/v1/requirements",
+  "firstSeen": "2026-12-05",
+  "items": [
+   "GET /marketplace-publishing-requirements-api/v1/requirements"
+  ],
+  "summary": "Gets publishing and pricing requirements for a given CreatorStore product and Creator",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/player-generated-reviews-service/v1/channels/experience-discovery-page",
+  "firstSeen": "2026-12-05",
+  "items": [
+   "GET /player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{}",
+   "GET /player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{}/reviews",
+   "GET /player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{}/reviews/export",
+   "POST /player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{}/reviews",
+   "POST /player-generated-reviews-service/v1/channels/experience-discovery-page/reviews/{}/report"
+  ],
+  "summary": "Returns channel information for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/announcements",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "DELETE /v1/groups/{}/announcements/{}",
+   "GET /v1/groups/{}/announcements",
+   "PATCH /v1/groups/{}/announcements/{}",
+   "POST /v1/groups/{}/announcements/drafts",
+   "POST /v1/groups/{}/announcements/drafts/{}/publish"
+  ],
+  "summary": "Lists the published announcements of a group, newest first, one page at a time. The page size can be 10 or 25. Other page sizes return 400. The sortOrder parame",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/roles/{}/users/{}",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "DELETE /v1/groups/{}/roles/{}/users/{}"
+  ],
+  "summary": "Removes one role from a member of a group. The member stays in the group and keeps their other roles. To remove a member from the group, use a different endpoin",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "PATCH /v1/universes/{}/badges",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "PATCH /v1/universes/{}/badges"
+  ],
+  "summary": "Updates the order of a set of badges.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/production/publishing/badges"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/universes/{}/badges/is-authorized-to-reorder",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "GET /v1/universes/{}/badges/is-authorized-to-reorder"
+  ],
+  "summary": "Returns whether the requesting user is authorized to reorder badges for the given universe.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/studio-plugin-api/v1/plugins",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "GET /studio-plugin-api/v1/plugins"
+  ],
+  "summary": "Gets plugin details by ids.",
+  "state": "announced",
+  "announcedOn": "2026-10-27",
+  "leadDays": 0,
+  "quote": "alien: You can now capture :camera_with_flash: individual plugin windows within Studio with Ctrl + Shift + 2 and the Screenshot Plugin action. Here’s a beautifully formatted table o&helli"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/universe-analytics-insights/v2/universes/{}/insights",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "GET /universe-analytics-insights/v2/universes/{}/insights",
+   "GET /universe-analytics-insights/v2/universes/{}/insights/benchmark-scorecard",
+   "GET /universe-analytics-insights/v2/universes/{}/insights/{}/detail",
+   "POST /universe-analytics-insights/v2/universes/{}/insights/metrics-summary",
+   "POST /universe-analytics-insights/v2/universes/{}/insights/snooze"
+  ],
+  "summary": "Returns detailed data for one insight.",
+  "state": "announced",
+  "announcedOn": "2026-12-10",
+  "leadDays": 2,
+  "quote": "elease Badges Updates: Awarded Dates, Rarity Stats, Badges Insights, and More Key Takeaways Badges now support 100-badge batch"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/assets/v1/assets/{}/versions/{}:changeState",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "POST /assets/v1/assets/{}/versions/{}:changeState"
+  ],
+  "summary": "Submits a request to change the state of an asset version (e.g. to publish). Returns a long-running operation whose id the caller polls (GET /v1/operations/{ope",
+  "state": "withdrawn",
+  "withdrawnOn": "2026-12-12",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/Humanoid/ChangeState"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/catalog/check-item-configuration-access",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "GET /v1/catalog/check-item-configuration-access"
+  ],
+  "summary": "Returns whether the user has access to configure the item.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/catalog/items/{}/details",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "GET /v1/catalog/items/{}/details"
+  ],
+  "summary": "Returns catalog item details, complete with user ownership and economy information.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v2/recommendations",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "GET /v2/recommendations/{}"
+  ],
+  "summary": "Generic recommendations endpoint for various catalog subjects - assets, bundles, user-inventory etc.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/production/recommendation"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v4/outfits/pin",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "DELETE /v4/outfits/pin",
+   "PUT /v4/outfits/pin"
+  ],
+  "summary": "Removes the pin for the authenticated user and universe.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v4/outfits/pinned-outfit",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "GET /v4/outfits/pinned-outfit"
+  ],
+  "summary": "Gets the outfit pinned for the authenticated user in a universe.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/asset-metadata-retrieval-service/v1/audio/metadata",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "GET /asset-metadata-retrieval-service/v1/audio/metadata"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/creator-recommended-events-api/v1/live-stats/universes",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "GET /creator-recommended-events-api/v1/live-stats/universes/{}"
+  ],
+  "summary": "GetLiveEvents gets the most recent events of an event type for a universe.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/toolbox-service/v1/voting/vote",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "GET /toolbox-service/v1/voting/vote"
+  ],
+  "summary": "Used to check if the vote exists",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/toolbox-service/v2/home/configuration",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "GET /toolbox-service/v2/home/configuration"
+  ],
+  "summary": "Fetches the consolidated v2 home configuration: the frontend taxonomy tree (navigation, swimlanes, layout, and bottom-grid hints) from `Resources/SubcategoriesT",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/Configuration"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/universes/v1/universes/create",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "POST /universes/v1/universes/create"
+  ],
+  "summary": "Creates an experience from a template place, owned by the caller or by a group.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/universes/v1/user/universes/{}/places",
+  "firstSeen": "2026-12-10",
+  "items": [
+   "POST /universes/v1/user/universes/{}/places"
+  ],
+  "summary": "Creates a place in an experience by copying a template place.",
+  "state": "announced",
+  "announcedOn": "2026-12-09",
+  "leadDays": 0,
+  "quote": "can join their friends directly on reserved servers in the places you enroll, and those joins count to&hellip;"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/look-api",
+  "firstSeen": "2026-12-11",
+  "items": [
+   "DELETE /look-api/v1/looks/{}",
+   "GET /look-api/v1/groups/{}/looks/{}",
+   "GET /look-api/v1/looks/{}/favorite",
+   "GET /look-api/v1/users/{}/looks",
+   "GET /look-api/v1/users/{}/looks/{}",
+   "GET /look-api/v2/looks/by-outfit/{}",
+   "GET /look-api/v2/looks/{}",
+   "PATCH /look-api/v1/looks/{}",
+   "POST /look-api/v1/looks/create",
+   "POST /look-api/v1/looks/favorite/create",
+   "POST /look-api/v1/looks/favorite/delete",
+   "POST /look-api/v1/looks/preview",
+   "POST /look-api/v1/looks/purchase-details"
+  ],
+  "summary": "Lists the looks of one type that a group created.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/brand-platform/v1/brand-metadata/creator",
+  "firstSeen": "2026-12-11",
+  "items": [
+   "GET /brand-platform/v1/brand-metadata/creator/account-info",
+   "GET /brand-platform/v1/brand-metadata/creator/contact-info",
+   "GET /brand-platform/v1/brand-metadata/creator/invoice-readiness",
+   "PUT /brand-platform/v1/brand-metadata/creator/account-info",
+   "PUT /brand-platform/v1/brand-metadata/creator/contact-info"
+  ],
+  "summary": "Get creator account info.",
+  "state": "announced",
+  "announcedOn": "2026-12-08",
+  "leadDays": 0,
+  "quote": "idelity Motion: Leveling Up Roblox Character Movement Hello Creators, Today we’re releasing High-Fidelity Motion into Studio Be"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/commerce/v1/experiences/{}/commerce-products",
+  "firstSeen": "2026-12-12",
+  "items": [
+   "DELETE /commerce/v1/experiences/{}/commerce-products/{}",
+   "GET /commerce/v1/experiences/{}/commerce-products",
+   "GET /commerce/v1/experiences/{}/commerce-products/virtual-benefits/{}",
+   "POST /commerce/v1/experiences/{}/commerce-products",
+   "POST /commerce/v1/experiences/{}/commerce-products/{}/image",
+   "PUT /commerce/v1/experiences/{}/commerce-products/{}",
+   "PUT /commerce/v1/experiences/{}/commerce-products/{}/status"
+  ],
+  "summary": "List commerce products for an experience.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/production/monetization/commerce-products"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/content-quality-api/v1/universes",
+  "firstSeen": "2026-12-12",
+  "items": [
+   "GET /content-quality-api/v1/universes/{}/quality-status",
+   "GET /content-quality-api/v1/universes/{}/thumbnails"
+  ],
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/creator-devex-data-service/v1/devexEligibleRobux",
+  "firstSeen": "2026-12-12",
+  "items": [
+   "GET /creator-devex-data-service/v1/devexEligibleRobux"
+  ],
+  "summary": "GetDevexEligibleRobux for authenticated user. This data is delayed due to needing redshift data via powerhouse and frost",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/doc-site/v2/feeds",
+  "firstSeen": "2026-12-12",
+  "items": [
+   "GET /doc-site/v2/feeds"
+  ],
+  "summary": "Returns mixed content feeds for a surface.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/core-content/v1",
+  "firstSeen": "2026-12-15",
+  "items": [
+   "GET /core-content/v1/allowlist-self-enrollment-eligibility",
+   "GET /core-content/v1/creator-eligibility/{}",
+   "GET /core-content/v1/metadata",
+   "GET /core-content/v1/transaction/{}/status",
+   "GET /core-content/v1/universe-eligibility/{}/creator-eligibility",
+   "POST /core-content/v1/transaction/{}",
+   "POST /core-content/v1/transaction/{}/refund",
+   "POST /core-content/v1/universe-eligibility/batch"
+  ],
+  "summary": "Gets public transaction fee metadata from current settings.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/creator-updates-api/v1/changelog/posts",
+  "firstSeen": "2026-12-15",
+  "items": [
+   "GET /creator-updates-api/v1/changelog/posts",
+   "GET /creator-updates-api/v1/changelog/posts/pinned",
+   "GET /creator-updates-api/v1/changelog/posts/{}"
+  ],
+  "summary": "Fetches a paginated changelog feed. tag optionally narrows the result to posts carrying that tag. lang selects the language variant (defaults to `en_us`); see C",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/gameserver-datamodel-dumps/v1/crash-dumps",
+  "firstSeen": "2026-12-15",
+  "items": [
+   "GET /gameserver-datamodel-dumps/v1/crash-dumps",
+   "GET /gameserver-datamodel-dumps/v1/crash-dumps/{}"
+  ],
+  "summary": "List crash dumps",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/research-api/v1",
+  "firstSeen": "2026-12-15",
+  "items": [
+   "GET /research-api/v1/research/query/{}",
+   "GET /research-api/v1/research/query/{}/result",
+   "GET /research-api/v1/researcher/roles",
+   "POST /research-api/v1/research/query"
+  ],
+  "summary": "Submit a researcher query",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/cloud/v2/notification-opt-in",
+  "firstSeen": "2026-12-16",
+  "items": [
+   "GET /cloud/v2/notification-opt-in"
+  ],
+  "summary": "Get User Notification Opt-In",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/cloud/v2/notifications",
+  "firstSeen": "2026-12-16",
+  "items": [
+   "GET /cloud/v2/notifications",
+   "POST /cloud/v2/notifications/{}:cancel"
+  ],
+  "summary": "List Scheduled Notifications",
+  "state": "announced",
+  "announcedOn": "2026-12-15",
+  "leadDays": 0,
+  "quote": "Game Notifications: Scheduled Sends and New Analytics Key Takeaways You can no"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/studio-user-data-api",
+  "firstSeen": "2026-12-16",
+  "items": [
+   "DELETE /studio-user-data-api/beta-feature",
+   "DELETE /studio-user-data-api/plugin-metadata",
+   "DELETE /studio-user-data-api/plugin-metadata/{}",
+   "GET /studio-user-data-api/beta-feature",
+   "GET /studio-user-data-api/beta-feature-metadata",
+   "GET /studio-user-data-api/plugin-metadata",
+   "PATCH /studio-user-data-api/beta-feature",
+   "PATCH /studio-user-data-api/beta-feature-metadata",
+   "PATCH /studio-user-data-api/plugin-metadata",
+   "PATCH /studio-user-data-api/plugin-metadata/batch",
+   "POST /studio-user-data-api/beta-feature",
+   "POST /studio-user-data-api/beta-feature/initialize",
+   "POST /studio-user-data-api/plugin-metadata"
+  ],
+  "summary": "Deletes multiple beta features by their names",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/studio-user-settings",
+  "firstSeen": "2026-12-16",
+  "items": [
+   "GET /studio-user-settings/plugin-permissions",
+   "GET /studio-user-settings/plugin-permissions/types",
+   "GET /studio-user-settings/plugin-permissions/v2/plugins",
+   "GET /studio-user-settings/plugin-permissions/{}",
+   "GET /studio-user-settings/v1/user/studiodata/{}",
+   "PATCH /studio-user-settings/v1/user/studiodata/{}",
+   "POST /studio-user-settings/plugin-permissions/{}"
+  ],
+  "summary": "Get all plugin permissions for a user and a specified plugin permission type. If permissionType is not specified, the default permission type returned will be S",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/material-generation/v2",
+  "firstSeen": "2026-12-16",
+  "items": [
+   "POST /material-generation/v2/generate-material-async",
+   "POST /material-generation/v2/get-generated-material",
+   "POST /material-generation/v2/get-uploaded-material",
+   "POST /material-generation/v2/upload-material-async"
+  ],
+  "summary": "Generates a material",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/my/friends/{}/status",
+  "firstSeen": "2026-12-17",
+  "items": [
+   "GET /v1/my/friends/{}/status"
+  ],
+  "summary": "Gets friend status of a specified user against the requesting user.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/users/{}/friends/recommendations",
+  "firstSeen": "2026-12-17",
+  "items": [
+   "GET /v1/users/{}/friends/recommendations"
+  ],
+  "summary": "Get Friend Recommendations for a user, based on the recommendation source they're in an experiment for",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/production/recommendation"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/affiliate-links/v1",
+  "firstSeen": "2026-12-17",
+  "items": [
+   "GET /affiliate-links/v1/groups/{}/eligibility",
+   "GET /affiliate-links/v1/groups/{}/links",
+   "GET /affiliate-links/v1/groups/{}/links/metadata",
+   "GET /affiliate-links/v1/links",
+   "GET /affiliate-links/v1/links/metadata",
+   "GET /affiliate-links/v1/links/requirements",
+   "GET /affiliate-links/v1/links/resolve",
+   "GET /affiliate-links/v1/universes/{}/eligibility",
+   "POST /affiliate-links/v1/groups/{}/links",
+   "POST /affiliate-links/v1/links",
+   "PUT /affiliate-links/v1/groups/{}/links",
+   "PUT /affiliate-links/v1/links"
+  ],
+  "summary": "Get the eligibility status of a group",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/affiliate-links"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/content-safety/v1/places/{}/safety-status",
+  "firstSeen": "2026-12-17",
+  "items": [
+   "GET /content-safety/v1/places/{}/safety-status"
+  ],
+  "summary": "Retrieves the safety status of a place. Requires edit permission on the place's universe.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/game-runtime/v1/universes/{}/places",
+  "firstSeen": "2026-12-17",
+  "items": [
+   "DELETE /game-runtime/v1/universes/{}/places/{}/game-servers/{}",
+   "DELETE /game-runtime/v1/universes/{}/places/{}/versions/{}/game-servers/{}",
+   "GET /game-runtime/v1/universes/{}/places/{}/game-servers",
+   "GET /game-runtime/v1/universes/{}/places/{}/game-servers/{}",
+   "GET /game-runtime/v1/universes/{}/places/{}/game-servers/{}/tasks",
+   "GET /game-runtime/v1/universes/{}/places/{}/game-servers/{}/tasks/{}",
+   "GET /game-runtime/v1/universes/{}/places/{}/game-servers/{}/tasks/{}/logs",
+   "GET /game-runtime/v1/universes/{}/places/{}/versions/{}/game-servers",
+   "GET /game-runtime/v1/universes/{}/places/{}/versions/{}/game-servers/{}",
+   "POST /game-runtime/v1/universes/{}/places/{}/game-servers",
+   "POST /game-runtime/v1/universes/{}/places/{}/game-servers/{}/tasks",
+   "POST /game-runtime/v1/universes/{}/places/{}/versions/{}/game-servers"
+  ],
+  "summary": "List active GameServers for a place, optionally scoped to a specific place version. Paginated: pass the previous response's `nextPageToken` back as `pageToken` ",
+  "state": "announced",
+  "announcedOn": "2026-12-16",
+  "leadDays": 0,
+  "quote": "Run More Than One Team Test for a Place Key Takeaways You can now test your change while a collabor"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/marketplace-fiat-service/v1",
+  "firstSeen": "2026-12-17",
+  "items": [
+   "GET /marketplace-fiat-service/v1/purchaser/payments",
+   "GET /marketplace-fiat-service/v1/purchaser/report/payments",
+   "GET /marketplace-fiat-service/v1/seller/balance",
+   "GET /marketplace-fiat-service/v1/seller/payments",
+   "GET /marketplace-fiat-service/v1/seller/payouts",
+   "GET /marketplace-fiat-service/v1/seller/payouts-total",
+   "GET /marketplace-fiat-service/v1/seller/products/{}",
+   "GET /marketplace-fiat-service/v1/seller/report/payments"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/packages-api/v1",
+  "firstSeen": "2026-12-17",
+  "items": [
+   "GET /packages-api/v1/packages/assets/{}/versions/notes",
+   "GET /packages-api/v1/universes/{}/packages",
+   "POST /packages-api/v1/canPublish",
+   "POST /packages-api/v1/packages/assets/versions/metadata/get",
+   "POST /packages-api/v1/packages/assets/versions/notes/get",
+   "POST /packages-api/v1/packages/assets/{}/versions/{}",
+   "POST /packages-api/v1/packages/version-note/{}/versions/{}",
+   "POST /packages-api/v1/places/{}/packages",
+   "PUT /packages-api/v1/places/{}/packages"
+  ],
+  "summary": "Check whether the user can publish an asset that contains the assetIds (textures/meshes) as dependencies.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/developer-products/v2/universes/{}/developer-products/creator:batchGet",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "POST /developer-products/v2/universes/{}/developer-products/creator:batchGet"
+  ],
+  "summary": "Batch get developer product configs by product IDs",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/experience-guidelines-service",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /experience-guidelines-service/v1beta1/countries",
+   "GET /experience-guidelines-service/v1beta1/creator-controls-age-restriction/{}",
+   "GET /experience-guidelines-service/v1beta1/creator-controls-geo-restriction/{}",
+   "POST /experience-guidelines-service/v1beta1/creator-controls-age-restriction/{}",
+   "POST /experience-guidelines-service/v1beta1/creator-controls-geo-restriction/{}",
+   "POST /experience-guidelines-service/v2beta1/detailed-guidelines"
+  ],
+  "summary": "Gets all country names.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/game-passes/v1/game-passes",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /game-passes/v1/game-passes/universes/{}/sales-limit",
+   "POST /game-passes/v1/game-passes/{}:revokeOwnership"
+  ],
+  "summary": "Checks if a game pass can be put on sale",
+  "state": "announced",
+  "announcedOn": "2026-11-04",
+  "leadDays": 0,
+  "quote": "ing Studio. This includes setting up developer products and game passes, changing game settings, reading an&hellip;"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/game-passes/v1/metadata",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /game-passes/v1/metadata"
+  ],
+  "summary": "Get request to fetch metadata on the service",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/game-passes/v1/universes/{}/game-passes/creator:batchGet",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "POST /game-passes/v1/universes/{}/game-passes/creator:batchGet"
+  ],
+  "summary": "Batch get game pass configs by their game pass ids",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/v1/groups/{}/forums",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /v1/groups/{}/forums",
+   "GET /v1/groups/{}/forums/{}/posts",
+   "GET /v1/groups/{}/forums/{}/posts/pinned",
+   "GET /v1/groups/{}/forums/{}/posts/{}/comments"
+  ],
+  "summary": "List Group Forum Categories",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/catalog-api/v1/favorites/users/{}/favorites/{}/assets",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /catalog-api/v1/favorites/users/{}/favorites/{}/assets"
+  ],
+  "summary": "Lists the marketplace assets favorited by a given user with the given assetTypeId.",
+  "state": "announced",
+  "announcedOn": "2026-12-16",
+  "leadDays": 0,
+  "quote": "Full Release Luau Asset Creation APIs for Plugins, MCP, Open-Cloud Hi Creators, Lu"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/creator-notifications/v1/creator-stream-notifications/users",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /creator-notifications/v1/creator-stream-notifications/users/{}/notifications",
+   "PUT /creator-notifications/v1/creator-stream-notifications/users/{}/notification/{}",
+   "PUT /creator-notifications/v1/creator-stream-notifications/users/{}/notifications"
+  ],
+  "summary": "Sets the read status of a notification.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/creator-settings/v1/notifications/settings",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "PATCH /creator-settings/v1/notifications/settings",
+   "POST /creator-settings/v1/notifications/settings"
+  ],
+  "summary": "Update the Creator Notification preferences for the given user.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/developer-products/v1/universes/{}/gifting-trading",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /developer-products/v1/universes/{}/gifting-trading",
+   "POST /developer-products/v1/universes/{}/gifting-trading"
+  ],
+  "summary": "Get gifting/trading status for a universe.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/event-subscription/v1",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "POST /event-subscription/v1/subscribe",
+   "POST /event-subscription/v1/unsubscribe",
+   "POST /event-subscription/v1/unsubscribe-client",
+   "POST /event-subscription/v1/unsubscribe-user"
+  ],
+  "summary": "subscribe user/client to a list of specific events (request size limited)",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/experience-guidelines-api/experience-guidelines/get-age-recommendation",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "POST /experience-guidelines-api/experience-guidelines/get-age-recommendation"
+  ],
+  "summary": "Gets the age recommendation for an experience.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/experience-subscriptions/v1/experiences/{}/experience-subscriptions",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /experience-subscriptions/v1/experiences/{}/experience-subscriptions",
+   "GET /experience-subscriptions/v1/experiences/{}/experience-subscriptions/permission",
+   "GET /experience-subscriptions/v1/experiences/{}/experience-subscriptions/prices",
+   "GET /experience-subscriptions/v1/experiences/{}/experience-subscriptions/{}",
+   "PATCH /experience-subscriptions/v1/experiences/{}/experience-subscriptions/{}",
+   "POST /experience-subscriptions/v1/experiences/{}/experience-subscriptions/analytics"
+  ],
+  "summary": "Get developer subscription products for a universe.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/feedback-api/v1/feedback/create-localization",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "POST /feedback-api/v1/feedback/create-localization"
+  ],
+  "summary": "Ingest a new localization feedback event. This endpoint is necessary cause RCC does not support protobuf, thus can't use default CreateFeedback ep.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/fiat-paid-access-service/v1",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /fiat-paid-access-service/v1/payout/account-status",
+   "GET /fiat-paid-access-service/v1/product/prices",
+   "GET /fiat-paid-access-service/v1/product/seller",
+   "GET /fiat-paid-access-service/v1/purchase/list",
+   "GET /fiat-paid-access-service/v1/purchase/refund-eligibility"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/game-update-notifications/v1",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /game-update-notifications/v1/history/{}",
+   "POST /game-update-notifications/v1/filter",
+   "POST /game-update-notifications/v1/publish/{}"
+  ],
+  "summary": "Filters game update text.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/price-experimentation-api/v2/universes",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /price-experimentation-api/v2/universes/{}/experiments/{}/product-details",
+   "GET /price-experimentation-api/v2/universes/{}/experiments/{}/summary",
+   "POST /price-experimentation-api/v2/universes/{}/product-transaction-volumes:batchGet"
+  ],
+  "summary": "Returns fully hydrated product details for an experiment, resolving legacy target IDs to actual product identifiers and enriching with metadata.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/profile-insights-api/v1/multiProfileInsights",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "POST /profile-insights-api/v1/multiProfileInsights"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/shops-api/v1/shops",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /shops-api/v1/shops",
+   "GET /shops-api/v1/shops/{}/creator",
+   "GET /shops-api/v1/shops/{}/items/creator"
+  ],
+  "summary": "Returns a list of shops for the given scope.",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/production/monetization/shop"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/teamcreate/v1/MultiGetUniversesActiveSessionMembers",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "GET /teamcreate/v1/MultiGetUniversesActiveSessionMembers"
+  ],
+  "summary": "Invokes Roblox.TeamCreatePresence.Service.MultiGetUniversesActiveSessionMembersOperation operation.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/webhook-configuration/v1",
+  "firstSeen": "2026-12-19",
+  "items": [
+   "DELETE /webhook-configuration/v1/webhooks/{}",
+   "GET /webhook-configuration/v1/groups/{}/webhooks",
+   "GET /webhook-configuration/v1/universes/{}/webhooks",
+   "GET /webhook-configuration/v1/users/{}/webhooks",
+   "GET /webhook-configuration/v1/webhooks/{}",
+   "POST /webhook-configuration/v1/groups/{}/webhooks",
+   "POST /webhook-configuration/v1/universes/{}/webhooks",
+   "POST /webhook-configuration/v1/users/{}/webhooks",
+   "POST /webhook-configuration/v1/webhooks/event/trigger",
+   "PUT /webhook-configuration/v1/webhooks/{}"
+  ],
+  "summary": "List a group's webhooks.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/core-content/v2/universe",
+  "firstSeen": "2026-12-22",
+  "items": [
+   "GET /core-content/v2/universe/{}/age-estimation-status",
+   "GET /core-content/v2/universe/{}/audience-reach",
+   "GET /core-content/v2/universe/{}/chip-status"
+  ],
+  "summary": "Gets whether the universe owner's AMP age estimation (FAE) is verified and whether they can invite playtesters. Requires publish access or analytics view access",
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/universes"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/core-content/v2/user/{}/publish-permissions",
+  "firstSeen": "2026-12-22",
+  "items": [
+   "GET /core-content/v2/user/{}/publish-permissions"
+  ],
+  "summary": "Gets backend-derived publish permissions for a creator.",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/creator-transparency-service/v1/restriction",
+  "firstSeen": "2026-12-22",
+  "items": [
+   "GET /creator-transparency-service/v1/restriction"
+  ],
+  "summary": "GetRestriction",
+  "state": "unannounced"
+ },
+ {
+  "company": "roblox",
+  "kind": "endpoint",
+  "key": "/preset-chat/v2/creator/universe/{}/preset-chat",
+  "firstSeen": "2026-12-22",
+  "items": [
+   "DELETE /preset-chat/v2/creator/universe/{}/preset-chat",
+   "GET /preset-chat/v2/creator/universe/{}/preset-chat",
+   "POST /preset-chat/v2/creator/universe/{}/preset-chat/draft",
+   "POST /preset-chat/v2/creator/universe/{}/preset-chat/publish"
+  ],
+  "summary": "Reverts the universe to Roblox default presets. Transitions the most recent PUBLISHED version to REVOKED_DEFAULT_RESET and clears isLive.",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/interaction-limits/pulls/creation-cap",
+  "firstSeen": "2026-07-10",
+  "items": [
+   "GET /repos/{}/{}/interaction-limits/pulls/creation-cap",
+   "PATCH /repos/{}/{}/interaction-limits/pulls/creation-cap"
+  ],
+  "summary": "Get pull request creation cap for a repository",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/secret-scanning/custom-patterns",
+  "firstSeen": "2026-07-14",
+  "items": [
+   "DELETE /orgs/{}/secret-scanning/custom-patterns",
+   "GET /orgs/{}/secret-scanning/custom-patterns",
+   "PATCH /orgs/{}/secret-scanning/custom-patterns/{}",
+   "POST /orgs/{}/secret-scanning/custom-patterns"
+  ],
+  "summary": "List organization custom patterns",
+  "state": "announced",
+  "announcedOn": "2026-06-11",
+  "leadDays": 0,
+  "quote": "ing. You can now more easily manage secret scanning alerts, custom patterns, and push protection bypasses. For more information, see e"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/secret-scanning/custom-patterns",
+  "firstSeen": "2026-07-14",
+  "items": [
+   "DELETE /repos/{}/{}/secret-scanning/custom-patterns",
+   "GET /repos/{}/{}/secret-scanning/custom-patterns",
+   "PATCH /repos/{}/{}/secret-scanning/custom-patterns/{}",
+   "POST /repos/{}/{}/secret-scanning/custom-patterns"
+  ],
+  "summary": "List repository custom patterns",
+  "state": "announced",
+  "announcedOn": "2026-06-11",
+  "leadDays": 0,
+  "quote": "ing. You can now more easily manage secret scanning alerts, custom patterns, and push protection bypasses. For more information, see e"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/enterprises/{}/copilot/metrics/reports/repos-1-day",
+  "firstSeen": "2026-07-16",
+  "items": [
+   "GET /enterprises/{}/copilot/metrics/reports/repos-1-day"
+  ],
+  "summary": "Get Copilot enterprise repository report for a specific day",
+  "state": "announced",
+  "announcedOn": "2026-07-17",
+  "leadDays": 1,
+  "quote": "or a single day: GET /enterprises/{enterprise}/copilot/metrics/reports/repos-1-day?day=YYYY-MM-DD GET /orgs/{org}/copilot/metrics/reports/"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/copilot/metrics/reports/repos-1-day",
+  "firstSeen": "2026-07-16",
+  "items": [
+   "GET /orgs/{}/copilot/metrics/reports/repos-1-day"
+  ],
+  "summary": "Get Copilot organization repository report for a specific day",
+  "state": "announced",
+  "announcedOn": "2026-07-17",
+  "leadDays": 1,
+  "quote": "or a single day: GET /enterprises/{enterprise}/copilot/metrics/reports/repos-1-day?day=YYYY-MM-DD GET /orgs/{org}/copilot/metrics/reports/"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/issues/{}/suggestions",
+  "firstSeen": "2026-07-22",
+  "items": [
+   "GET /repos/{}/{}/issues/{}/suggestions",
+   "POST /repos/{}/{}/issues/{}/suggestions/{}/approve",
+   "POST /repos/{}/{}/issues/{}/suggestions/{}/dismiss"
+  ],
+  "summary": "List issue suggestions",
+  "state": "announced",
+  "announcedOn": "2026-06-18",
+  "leadDays": 0,
+  "quote": ". If potential matches are found, they appear inline in the issue creation form with up to three suggestions. You can review the suggested issues or continue creating y"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/artifacts/metadata/deployment-record/cluster/{}/jobs",
+  "firstSeen": "2026-07-27",
+  "items": [
+   "GET /orgs/{}/artifacts/metadata/deployment-record/cluster/{}/jobs/{}",
+   "POST /orgs/{}/artifacts/metadata/deployment-record/cluster/{}/jobs"
+  ],
+  "summary": "Create a cluster deployment records job",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/stacks",
+  "firstSeen": "2026-07-28",
+  "items": [
+   "GET /repos/{}/{}/stacks",
+   "GET /repos/{}/{}/stacks/{}",
+   "POST /repos/{}/{}/stacks",
+   "POST /repos/{}/{}/stacks/{}/add",
+   "POST /repos/{}/{}/stacks/{}/unstack"
+  ],
+  "summary": "List pull request stacks",
+  "state": "announced",
+  "announcedOn": "2026-07-30",
+  "leadDays": 2,
+  "quote": "sts that each represent focused layers of your change. With stacks, you can inde… The post Stacked pull requests are now in"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/pulls/{}/merge-async",
+  "firstSeen": "2026-08-04",
+  "items": [
+   "GET /repos/{}/{}/pulls/{}/merge-async/{}",
+   "PUT /repos/{}/{}/pulls/{}/merge-async"
+  ],
+  "summary": "Merge a pull request asynchronously",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/interaction-limits/pulls/creation-cap",
+  "firstSeen": "2026-08-04",
+  "items": [
+   "GET /orgs/{}/interaction-limits/pulls/creation-cap",
+   "PATCH /orgs/{}/interaction-limits/pulls/creation-cap"
+  ],
+  "summary": "Get pull request creation cap for an org",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/stargazers/count",
+  "firstSeen": "2026-08-20",
+  "items": [
+   "GET /repos/{}/{}/stargazers/count"
+  ],
+  "summary": "Get stargazer count",
+  "state": "announced",
+  "announcedOn": "2026-08-20",
+  "leadDays": 0,
+  "quote": "change, and when it happened. Because Code Quality billing counts active committers on enabled repositories, you can now see"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/enterprises/{}/members/{}/teams",
+  "firstSeen": "2026-08-26",
+  "items": [
+   "GET /enterprises/{}/members/{}/teams"
+  ],
+  "summary": "List enterprise teams for a user",
+  "state": "announced",
+  "announcedOn": "2026-08-25",
+  "leadDays": 0,
+  "quote": "very repository, which helps your governance and compliance teams report across the whole organization instead of individuall"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/actions/runners/deprecations",
+  "firstSeen": "2026-09-02",
+  "items": [
+   "GET /orgs/{}/actions/runners/deprecations/{}"
+  ],
+  "summary": "Get runner version end-of-life schedule for an organization",
+  "state": "announced",
+  "announcedOn": "2026-08-31",
+  "leadDays": 0,
+  "quote": "plans. Model Deprecation date Suggested alternative Gemini 3.1 Pro 2026-09-01"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/actions/runners/deprecations",
+  "firstSeen": "2026-09-02",
+  "items": [
+   "GET /repos/{}/{}/actions/runners/deprecations/{}"
+  ],
+  "summary": "Get runner version end-of-life schedule for a repository",
+  "state": "announced",
+  "announcedOn": "2026-08-31",
+  "leadDays": 0,
+  "quote": "plans. Model Deprecation date Suggested alternative Gemini 3.1 Pro 2026-09-01"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/stargazers/history",
+  "firstSeen": "2026-09-03",
+  "items": [
+   "GET /repos/{}/{}/stargazers/history"
+  ],
+  "summary": "Get repository star history",
+  "state": "announced",
+  "announcedOn": "2026-09-04",
+  "leadDays": 1,
+  "quote": "Track repository star growth over time with the new star history REST API endpoint without exposing stargazer identities. The post New API endpoint provides privacy-s"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/code-scanning/ai-scan",
+  "firstSeen": "2026-09-10",
+  "items": [
+   "GET /orgs/{}/code-scanning/ai-scan",
+   "PATCH /orgs/{}/code-scanning/ai-scan"
+  ],
+  "summary": "Get the AI Scan setting for an organization",
+  "state": "announced",
+  "announcedOn": "2026-09-10",
+  "leadDays": 0,
+  "quote": "n for selected repositories, users can use the /orgs/{org}/code-scanning/ai-scan and /repos/{owner}/{repo}/code-scanning/ai-scan endpoint"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/code-scanning/ai-scan",
+  "firstSeen": "2026-09-10",
+  "items": [
+   "GET /repos/{}/{}/code-scanning/ai-scan",
+   "PATCH /repos/{}/{}/code-scanning/ai-scan"
+  ],
+  "summary": "Get AI Scan enablement for a repository",
+  "state": "announced",
+  "announcedOn": "2026-09-10",
+  "leadDays": 0,
+  "quote": "n for selected repositories, users can use the /orgs/{org}/code-scanning/ai-scan and /repos/{owner}/{repo}/code-scanning/ai-scan endpoint"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/actions/policies",
+  "firstSeen": "2026-09-16",
+  "items": [
+   "DELETE /orgs/{}/actions/policies/{}",
+   "GET /orgs/{}/actions/policies",
+   "GET /orgs/{}/actions/policies/{}",
+   "POST /orgs/{}/actions/policies",
+   "PUT /orgs/{}/actions/policies/{}"
+  ],
+  "summary": "List organization Actions policies",
+  "state": "announced",
+  "announcedOn": "2026-09-15",
+  "leadDays": 0,
+  "quote": "vel, helping security and compliance teams apply consistent policies across their enterprise. Previously, enforcement only preve"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/actions/policies",
+  "firstSeen": "2026-09-16",
+  "items": [
+   "DELETE /repos/{}/{}/actions/policies/{}",
+   "GET /repos/{}/{}/actions/policies",
+   "GET /repos/{}/{}/actions/policies/{}",
+   "POST /repos/{}/{}/actions/policies",
+   "PUT /repos/{}/{}/actions/policies/{}"
+  ],
+  "summary": "List repository Actions policies",
+  "state": "announced",
+  "announcedOn": "2026-09-15",
+  "leadDays": 0,
+  "quote": "vel, helping security and compliance teams apply consistent policies across their enterprise. Previously, enforcement only preve"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/issues/{}/relates_to",
+  "firstSeen": "2026-09-24",
+  "items": [
+   "DELETE /repos/{}/{}/issues/{}/relates_to/{}",
+   "GET /repos/{}/{}/issues/{}/relates_to",
+   "POST /repos/{}/{}/issues/{}/relates_to"
+  ],
+  "summary": "List issues related to an issue",
+  "state": "announced",
+  "announcedOn": "2026-08-20",
+  "leadDays": 0,
+  "quote": "ing it easier to focus on the work that’s still open. The issue dependency REST API endpoints (blocked_by, blocking, and relates_to) now filter results based on the token’s granted scope."
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/properties/installations",
+  "firstSeen": "2026-09-28",
+  "items": [
+   "DELETE /orgs/{}/properties/installations/values/{}",
+   "GET /orgs/{}/properties/installations",
+   "GET /orgs/{}/properties/installations/schema",
+   "PATCH /orgs/{}/properties/installations/values",
+   "PATCH /orgs/{}/properties/installations/values/{}",
+   "POST /orgs/{}/properties/installations"
+  ],
+  "summary": "Get registered app installations for external custom properties",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/actions/jobs/{}/steps/{}/logs",
+  "firstSeen": "2026-09-28",
+  "items": [
+   "GET /repos/{}/{}/actions/jobs/{}/steps/{}/logs"
+  ],
+  "summary": "Download step logs for a workflow run job",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/pulls/{}/requested_reviewers/rerequest",
+  "firstSeen": "2026-10-03",
+  "items": [
+   "POST /repos/{}/{}/pulls/{}/requested_reviewers/rerequest"
+  ],
+  "summary": "Rerequest reviewers for a pull request",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/automations",
+  "firstSeen": "2026-10-13",
+  "items": [
+   "GET /agents/automations",
+   "GET /agents/automations/available-tools",
+   "GET /agents/automations/available-triggers",
+   "GET /agents/automations/{}",
+   "GET /agents/automations/{}/tasks"
+  ],
+  "summary": "List automations for user",
+  "state": "announced",
+  "announcedOn": "2026-09-10",
+  "leadDays": 0,
+  "quote": "Project HydraFusion in Copilot CLI. We also introduced new agent automation in Visual Studio… The post GitHub Copilot weekly release"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/repos/{}/{}/automations",
+  "firstSeen": "2026-10-13",
+  "items": [
+   "DELETE /agents/repos/{}/{}/automations/{}",
+   "GET /agents/repos/{}/{}/automations",
+   "GET /agents/repos/{}/{}/automations/{}",
+   "PATCH /agents/repos/{}/{}/automations/{}",
+   "POST /agents/repos/{}/{}/automations"
+  ],
+  "summary": "List automations for a repository",
+  "state": "announced",
+  "announcedOn": "2026-09-21",
+  "leadDays": 0,
+  "quote": "matically call the new REST API endpoints to build your own reporting and automation. This release is available now for GitHub Enterprise Clou"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/repos/{}/{}/automations/available-tools",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "GET /agents/repos/{}/{}/automations/available-tools"
+  ],
+  "summary": "List available automation tools for a repository",
+  "state": "announced",
+  "announcedOn": "2026-10-01",
+  "leadDays": 0,
+  "quote": ") macos-15-xlarge For up-to-date information about available tools and software, see the runner images repository . If you ru"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/repos/{}/{}/automations/available-triggers",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "GET /agents/repos/{}/{}/automations/available-triggers"
+  ],
+  "summary": "List available automation triggers for a repository",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/repos/{}/{}/automations/{}/tasks",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "GET /agents/repos/{}/{}/automations/{}/tasks",
+   "POST /agents/repos/{}/{}/automations/{}/tasks"
+  ],
+  "summary": "List tasks for an automation in a repository",
+  "state": "announced",
+  "announcedOn": "2026-10-01",
+  "leadDays": 0,
+  "quote": "development from implementation through pull request merge. Automations handle repeatable tasks, agent merge helps land changes, and improved session manag"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/issues/{}/artifacts",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "DELETE /repos/{}/{}/issues/{}/artifacts/{}",
+   "GET /repos/{}/{}/issues/{}/artifacts",
+   "GET /repos/{}/{}/issues/{}/artifacts/{}",
+   "PATCH /repos/{}/{}/issues/{}/artifacts/{}",
+   "POST /repos/{}/{}/issues/{}/artifacts"
+  ],
+  "summary": "List issue artifacts",
+  "state": "announced",
+  "announcedOn": "2026-10-28",
+  "leadDays": 1,
+  "quote": "Get started with gh issue artifact The new gh issue artifact command brings issue artifact support to GitHub CLI. You can use the create ,"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/security-advisories/{}/comments",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "GET /repos/{}/{}/security-advisories/{}/comments",
+   "GET /repos/{}/{}/security-advisories/{}/comments/{}",
+   "PATCH /repos/{}/{}/security-advisories/{}/comments/{}",
+   "POST /repos/{}/{}/security-advisories/{}/comments"
+  ],
+  "summary": "List repository security advisory comments",
+  "state": "announced",
+  "announcedOn": "2026-10-02",
+  "leadDays": 0,
+  "quote": "Confidential comments on repository security advisories https://blog.github.com/changelog/2026-10-02-confidential"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/repos/{}/{}/pulls/{}/agent-merge",
+  "firstSeen": "2026-10-27",
+  "items": [
+   "DELETE /agents/repos/{}/{}/pulls/{}/agent-merge",
+   "GET /agents/repos/{}/{}/pulls/{}/agent-merge",
+   "PUT /agents/repos/{}/{}/pulls/{}/agent-merge"
+  ],
+  "summary": "Get Agent Merge configuration for a pull request",
+  "state": "announced",
+  "announcedOn": "2026-10-01",
+  "leadDays": 0,
+  "quote": "gh pull request merge. Automations handle repeatable tasks, agent merge helps land changes, and improved session management keeps w"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/teams/{}/copilot/customizations",
+  "firstSeen": "2026-11-03",
+  "items": [
+   "DELETE /orgs/{}/teams/{}/copilot/customizations",
+   "GET /orgs/{}/teams/{}/copilot/customizations",
+   "PUT /orgs/{}/teams/{}/copilot/customizations"
+  ],
+  "summary": "Get Copilot customizations for a team",
+  "state": "announced",
+  "announcedOn": "2026-10-26",
+  "leadDays": 0,
+  "quote": "rprise-managed-settingspermissions https://docs.github.com/copilot/concepts/customizations/allowing-safe-commands https://blog.github.com/changelog/20"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/repos/{}/{}/automations/{}/revisions",
+  "firstSeen": "2026-11-04",
+  "items": [
+   "GET /agents/repos/{}/{}/automations/{}/revisions",
+   "GET /agents/repos/{}/{}/automations/{}/revisions/{}"
+  ],
+  "summary": "List revisions for an automation",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/dependabot/runner-settings",
+  "firstSeen": "2026-11-05",
+  "items": [
+   "GET /repos/{}/{}/dependabot/runner-settings",
+   "PUT /repos/{}/{}/dependabot/runner-settings"
+  ],
+  "summary": "Get repository Dependabot runner settings",
+  "state": "announced",
+  "announcedOn": "2026-09-29",
+  "leadDays": 0,
+  "quote": "Repository custom runner settings for Dependabot https://blog.github.com/changelog/2026-09-"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/enterprises/{}/copilot/policies/code-review",
+  "firstSeen": "2026-11-07",
+  "items": [
+   "GET /enterprises/{}/copilot/policies/code-review",
+   "PUT /enterprises/{}/copilot/policies/code-review"
+  ],
+  "summary": "Get the Copilot code review policy for an enterprise",
+  "state": "announced",
+  "announcedOn": "2026-09-23",
+  "leadDays": 0,
+  "quote": "More ways to request and configure Copilot code reviews https://blog.github.com/changelog/2026-09-23-copilot-code"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/copilot/code-review",
+  "firstSeen": "2026-11-07",
+  "items": [
+   "GET /orgs/{}/copilot/code-review/runner",
+   "GET /orgs/{}/copilot/code-review/settings",
+   "PATCH /orgs/{}/copilot/code-review/settings",
+   "PUT /orgs/{}/copilot/code-review/runner"
+  ],
+  "summary": "Get the Copilot code review runner configuration for an organization",
+  "state": "announced",
+  "announcedOn": "2026-09-23",
+  "leadDays": 0,
+  "quote": "More ways to request and configure Copilot code reviews https://blog.github.com/changelog/2026-09-23-copilot-code"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/pulls/{}/copilot-code-review",
+  "firstSeen": "2026-11-07",
+  "items": [
+   "POST /repos/{}/{}/pulls/{}/copilot-code-review"
+  ],
+  "summary": "Request a Copilot code review for a pull request",
+  "state": "announced",
+  "announcedOn": "2026-09-23",
+  "leadDays": 0,
+  "quote": "More ways to request and configure Copilot code reviews https://blog.github.com/changelog/2026-09-23-copilot-code"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/copilot/policies/code-review",
+  "firstSeen": "2026-11-07",
+  "items": [
+   "GET /orgs/{}/copilot/policies/code-review",
+   "PUT /orgs/{}/copilot/policies/code-review"
+  ],
+  "summary": "Get the Copilot code review policy for an organization",
+  "state": "announced",
+  "announcedOn": "2026-09-23",
+  "leadDays": 0,
+  "quote": "More ways to request and configure Copilot code reviews https://blog.github.com/changelog/2026-09-23-copilot-code"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/copilot/code-review/settings",
+  "firstSeen": "2026-11-07",
+  "items": [
+   "GET /repos/{}/{}/copilot/code-review/settings",
+   "PATCH /repos/{}/{}/copilot/code-review/settings"
+  ],
+  "summary": "Get Copilot code review settings for a repository",
+  "state": "announced",
+  "announcedOn": "2026-09-23",
+  "leadDays": 0,
+  "quote": "ull requests or new pushes. Under your profile → Copilot settings , a dedicated “code review” page under Copilot is now available on every Copilot pla"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/user/issue-types",
+  "firstSeen": "2026-11-10",
+  "items": [
+   "DELETE /user/issue-types/{}",
+   "GET /user/issue-types",
+   "POST /user/issue-types",
+   "PUT /user/issue-types/{}"
+  ],
+  "summary": "List issue types",
+  "state": "announced",
+  "announcedOn": "2026-11-11",
+  "leadDays": 1,
+  "quote": "Issue types and fields are available for personal accounts https://bl"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/user/issue-fields",
+  "firstSeen": "2026-11-11",
+  "items": [
+   "DELETE /user/issue-fields/{}",
+   "GET /user/issue-fields",
+   "PATCH /user/issue-fields/{}",
+   "POST /user/issue-fields"
+  ],
+  "summary": "List issue fields",
+  "state": "announced",
+  "announcedOn": "2026-11-11",
+  "leadDays": 0,
+  "quote": "elds-are-available-for-personal-accounts Issue types and issue fields are now generally available on repositories owned by person"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/planning-statuses",
+  "firstSeen": "2026-11-13",
+  "items": [
+   "GET /repos/{}/{}/planning-statuses"
+  ],
+  "summary": "List planning statuses for a repository",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/repos/{}/{}/automation-tags",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "DELETE /agents/repos/{}/{}/automation-tags/{}",
+   "GET /agents/repos/{}/{}/automation-tags",
+   "GET /agents/repos/{}/{}/automation-tags/{}",
+   "PATCH /agents/repos/{}/{}/automation-tags/{}",
+   "POST /agents/repos/{}/{}/automation-tags"
+  ],
+  "summary": "List automation tags in a repository",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/repos/{}/{}/automations/{}/tags",
+  "firstSeen": "2026-12-01",
+  "items": [
+   "DELETE /agents/repos/{}/{}/automations/{}/tags/{}",
+   "PUT /agents/repos/{}/{}/automations/{}/tags/{}"
+  ],
+  "summary": "Attach an automation tag",
+  "state": "unannounced"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/orgs/{}/secret-scanning/custom-patterns/dry-runs",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "DELETE /orgs/{}/secret-scanning/custom-patterns/dry-runs/{}",
+   "GET /orgs/{}/secret-scanning/custom-patterns/dry-runs/{}",
+   "POST /orgs/{}/secret-scanning/custom-patterns/dry-runs"
+  ],
+  "summary": "Bulk dry run organization custom patterns",
+  "state": "announced",
+  "announcedOn": "2026-12-08",
+  "leadDays": 0,
+  "quote": "following endpoints are generally available: POST .../secret-scanning/custom-patterns/dry-runs starts a dry run. GET .../secret-scanning/custom-patter"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/secret-scanning/custom-patterns/dry-runs",
+  "firstSeen": "2026-12-08",
+  "items": [
+   "DELETE /repos/{}/{}/secret-scanning/custom-patterns/dry-runs/{}",
+   "GET /repos/{}/{}/secret-scanning/custom-patterns/dry-runs/{}",
+   "POST /repos/{}/{}/secret-scanning/custom-patterns/dry-runs"
+  ],
+  "summary": "Bulk dry run repository custom patterns",
+  "state": "announced",
+  "announcedOn": "2026-12-08",
+  "leadDays": 0,
+  "quote": "following endpoints are generally available: POST .../secret-scanning/custom-patterns/dry-runs starts a dry run. GET .../secret-scanning/custom-patter"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/agents/repos/{}/{}/automations/configuration",
+  "firstSeen": "2026-12-11",
+  "items": [
+   "GET /agents/repos/{}/{}/automations/configuration"
+  ],
+  "summary": "Get repository automation configuration",
+  "state": "announced",
+  "announcedOn": "2026-12-08",
+  "leadDays": 0,
+  "quote": "t turn off alerts on repositories with an enforced security configuration that enables Dependabot alerts. It also skips repositories"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/code-scanning/agentic-autofixes",
+  "firstSeen": "2026-12-14",
+  "items": [
+   "POST /repos/{}/{}/code-scanning/agentic-autofixes"
+  ],
+  "summary": "Send code scanning alerts to agentic autofix",
+  "state": "announced",
+  "announcedOn": "2026-12-16",
+  "leadDays": 2,
+  "quote": "et started, send a POST request to /repos/{owner}/{repo}/code-scanning/agentic-autofixes with an alert_numbers array containing the alerts you wa"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/pulls/{}/artifacts",
+  "firstSeen": "2026-12-14",
+  "items": [
+   "DELETE /repos/{}/{}/pulls/{}/artifacts/{}",
+   "GET /repos/{}/{}/pulls/{}/artifacts",
+   "GET /repos/{}/{}/pulls/{}/artifacts/{}",
+   "PATCH /repos/{}/{}/pulls/{}/artifacts/{}",
+   "PUT /repos/{}/{}/pulls/{}/artifacts/{}"
+  ],
+  "summary": "List pull request artifacts",
+  "state": "announced",
+  "announcedOn": "2026-12-15",
+  "leadDays": 1,
+  "quote": "eral ways: REST API : Use PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name} to create or update an artifact. GitHub CLI :"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/repos/{}/{}/dependabot/updates",
+  "firstSeen": "2026-12-15",
+  "items": [
+   "GET /repos/{}/{}/dependabot/updates/{}",
+   "POST /repos/{}/{}/dependabot/updates",
+   "POST /repos/{}/{}/dependabot/updates/multi-ecosystem-groups/{}"
+  ],
+  "summary": "Trigger a Dependabot version update",
+  "state": "announced",
+  "announcedOn": "2026-11-03",
+  "leadDays": 0,
+  "quote": "Dependabot version updates support Agent Package Manager https://blog.github.com/cha"
+ },
+ {
+  "company": "github",
+  "kind": "endpoint",
+  "key": "/enterprises/{}/copilot/policies/copilot_in_the_cloud",
+  "firstSeen": "2026-12-16",
+  "items": [
+   "DELETE /enterprises/{}/copilot/policies/copilot_in_the_cloud/organizations",
+   "POST /enterprises/{}/copilot/policies/copilot_in_the_cloud/organizations",
+   "PUT /enterprises/{}/copilot/policies/copilot_in_the_cloud"
+  ],
+  "summary": "Set the Copilot in the cloud policy for an enterprise",
+  "state": "announced",
+  "announcedOn": "2026-11-03",
+  "leadDays": 0,
+  "quote": "select Cloud from the environment selector. Where Copilot cloud tasks run When you run a GitHub Copilot cloud task thr"
  }
 ]

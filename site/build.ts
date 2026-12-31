@@ -63,7 +63,7 @@ function section(day: string, moments: Moment[], companies: Company[]): string {
   return `<section class="day" data-day="${day}"><h2>${shortDate(day, day)}</h2><div class="found">${blocks.join("\n")}</div></section>`;
 }
 
-const companies = await loadCompanies(list);
+const companies = (await loadCompanies(list)).sort((a, b) => a.name.localeCompare(b.name));
 const findings = await new Store(state).findings();
 const strangers = new Set(findings.map((f) => f.company)).difference(new Set(companies.map((c) => c.id)));
 if (strangers.size) throw new Error(`Findings for companies that are not in ${list}: ${[...strangers].join(", ")}`);

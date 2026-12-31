@@ -1,19 +1,21 @@
+import type { Company } from "./config";
 import { getText } from "./http";
+import { isString, listOf, optional, parseJson, shape } from "./json";
 
 export type Entry = { date: string; text: string };
 
 const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
 const MONTH = "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?";
 const FULL_DATE = new RegExp(
-  `(?<![\\w/-])(?:${MONTH} (\\d{1,2})(?:st|nd|rd|th)?,? (20\\d\\d)|(\\d{1,2}) ${MONTH} (20\\d\\d)|(20\\d\\d)-(\\d\\d)-(\\d\\d))(?![\\d/])`,
+  `(?<![\\w/-])(?:${MONTH} (\\d{1,2})(?:st|nd|rd|th)?,? (20\\d\\d)|(\\d{1,2}) ${MONTH} (20\\d\\d)|(20\\d\\d)([-.])(\\d\\d)\\8(\\d\\d))(?![\\d/])`,
   "g",
 );
 const iso = (y: string, month: number, d: string) => `${y}-${String(month).padStart(2, "0")}-${d.padStart(2, "0")}`;
 const monthNumber = (name: string) => MONTHS.indexOf(name.slice(0, 3).toLowerCase()) + 1;
 
 function toDate(m: RegExpMatchArray): string {
-  // One of three forms matched: "June 2, 2026", "2 June 2026" or "2026-06-02".
-  const [, usMonth, usDay = "", usYear = "", ukDay = "", ukMonth, ukYear = "", year = "", month, day = ""] = m;
+  // One of three forms matched: "June 2, 2026", "2 June 2026" or "2026-06-02", which can also have dots.
+  const [, usMonth, usDay = "", usYear = "", ukDay = "", ukMonth, ukYear = "", year = "", , month, day = ""] = m;
   if (usMonth) return iso(usYear, monthNumber(usMonth), usDay);
   if (ukMonth) return iso(ukYear, monthNumber(ukMonth), ukDay);
   return iso(year, Number(month), day);
@@ -29,11 +31,20 @@ const stripTags = (s: string) => s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[
 
 function feedEntries(text: string): Entry[] {
   return [...text.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/g)].flatMap(([block]) => {
-    const stamp = block.match(/<(pubDate|published|updated|dc:date)[^>]*>([^<]+)</)?.[2] ?? "";
+    const stamp = block.match(/<(pubDate|published|updated|dc:date)[^>]*>\s*(?:<!\[CDATA\[)?([^<\]]+)/)?.[2] ?? "";
     const date = stamp.match(/^\s*(20\d\d-\d\d-\d\d)/)?.[1] ?? firstDate(stamp);
     const links = [...block.matchAll(/https?:\/\/[^\s"'<>]+/g)].map((m) => m[0]).join(" ");
     return date ? [{ date, text: stripTags(decode(stripTags(block))) + " " + links }] : [];
   });
+}
+
+/** The list of topics that a Discourse forum gives for a category. */
+type Topic = { title: string; created_at: string; excerpt?: string };
+const isTopic = shape<Topic>({ title: isString, created_at: isString, excerpt: optional(isString) });
+const isForum = shape({ topic_list: shape({ topics: listOf(isTopic) }) });
+function forumEntries(text: string): Entry[] {
+  const list = parseJson(text);
+  return isForum(list) ? list.topic_list.topics.map((t) => ({ date: t.created_at.slice(0, 10), text: `${t.title}\n${t.excerpt ?? ""}` })) : [];
 }
 
 /** Splits on dated headings. Dates inside sentences are ignored, because they often name other days. */
@@ -67,6 +78,14 @@ function looseEntries(text: string): Entry[] {
 
 export function parseAnnouncements(raw: string): Entry[] {
   if (/<(rss|feed)[\s>]/.test(raw.slice(0, 2000))) return feedEntries(raw);
+  if (raw.startsWith('{"')) return forumEntries(raw);
+  const entries = pageEntries(raw);
+  if (entries.length) return entries;
+  // Some pages say "2 hours ago" and give the date only in the tag.
+  return pageEntries(raw.replace(/<time\b[^>]*\bdatetime="(20\d\d-\d\d-\d\d)[^"]*"[^>]*>/gi, " $1 "));
+}
+
+function pageEntries(raw: string): Entry[] {
   let text = raw;
   if (/<html[\s>]/i.test(raw.slice(0, 2000))) {
     text = decode(
@@ -84,10 +103,11 @@ export function parseAnnouncements(raw: string): Entry[] {
   return byHeading.length >= 3 ? byHeading : looseEntries(text);
 }
 
-export async function readAnnouncements(urls: string[]): Promise<Entry[]> {
+export async function readAnnouncements({ announcements, blogs = [] }: Pick<Company, "announcements" | "blogs">): Promise<Entry[]> {
   const all = await Promise.all(
-    urls.map(async (url) => {
-      const entries = parseAnnouncements(await getText(url));
+    [...announcements, ...blogs].map(async (url) => {
+      const text = await getText(url);
+      const entries = parseAnnouncements(blogs.includes(url) ? text.replace(/<(content(?::encoded)?)[\s>][\s\S]*?<\/\1>/g, "") : text);
       if (!entries.length) throw new Error(`${url}: no dated entries found`);
       return entries;
     }),

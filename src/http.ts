@@ -5,19 +5,19 @@ const MAX_BYTES = 80 * 1024 * 1024;
 
 export const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
-/** A file that could not be read. `status` is missing when the site never answered. */
+/** A file that could not be read. `status` is missing when the site never answered, or when it refuses automated visitors. */
 class ReadError extends Error {
   constructor(message: string, readonly status: number | undefined) {
     super(message);
   }
 }
 
-/** Reads a file that may not exist. Only "not found" gives null; every other failure is an error. */
-export async function getTextIfFound(url: string): Promise<string | null> {
+/** Reads a file that may not exist. Only the answers in `absent` give null; every other failure is an error. */
+export async function getTextIfFound(url: string, absent = [404]): Promise<string | null> {
   try {
     return await getText(url);
   } catch (error) {
-    if (error instanceof ReadError && error.status === 404) return null;
+    if (error instanceof ReadError && error.status && absent.includes(error.status)) return null;
     throw error;
   }
 }
@@ -46,6 +46,7 @@ export async function getText(url: string): Promise<string> {
       // A bot challenge is an answer: do not ask again.
       if (res.headers.get("cf-mitigated") === "challenge") {
         last = `HTTP ${res.status}, the site refuses automated visitors`;
+        status = undefined;
         break;
       }
       if (res.status < 500 && res.status !== 429) break;

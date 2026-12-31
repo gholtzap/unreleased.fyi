@@ -1,0 +1,16 @@
+http://contest.duolingo.com/
+http://pillow.duolingo.com/
+http://static.duolingo.com/s3/DuolingoReport_Final.pdf
+https://blog.duolingo.com/
+https://englishtest.duolingo.com/
+https://englishtest.duolingo.com/business
+https://englishtest.duolingo.com/dashboard
+https://englishtest.duolingo.com/edu
+https://englishtest.duolingo.com/faq
+https://englishtest.duolingo.com/ids
+https://englishtest.duolingo.com/scores
+https://incubator.duolingo.com/
+https://incubator.duolingo.com/apply
+https://schools.duolingo.com/
+https://schools.duolingo.com/help
+https://status.duolingo.com/
