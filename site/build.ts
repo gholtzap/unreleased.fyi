@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { type Company, loadCompanies } from "../src/config";
 import type { Finding } from "../src/findings";
 import { Store } from "../src/store";
-import { shortDate } from "./days";
+import { LEADING, shortDate } from "./days";
 
 /** A finding is on the day it appeared and, if it went away, on that day too. */
 type Moment = { day: string; gone: boolean; finding: Finding };
@@ -19,6 +19,8 @@ const withoutTag = (id: string) => id.replace(/^(TEXT|PATH|MODEL|FLAG) /, "").re
 const breakable = (id: string) => escape(withoutTag(id)).replace(/(?<=[^/\s])\/(?=[^/])/g, "/<wbr>");
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 const UNIT = { endpoint: "endpoint", page: "page", code: "item" } as const;
+/** A group in the open day lists this many addresses before folding the rest. */
+const LISTED = 8;
 
 /** Pages can be opened. Endpoints cannot. */
 function address(id: string, className = ""): string {
@@ -26,25 +28,35 @@ function address(id: string, className = ""): string {
   return /^https:\/\/[^*]+$/.test(id) ? `<a href="${escape(id)}" target="_blank" rel="noreferrer">${code}</a>` : code;
 }
 
-function row({ day, gone, finding: f }: Moment): string {
-  const [only] = f.items.length === 1 ? f.items : [];
+const single = (f: Finding) => (f.items.length === 1 ? f.items[0] : undefined);
+
+function facts(f: Finding): string[] {
+  const only = single(f);
+  return [
+    // For a group, the saved description belongs to just one of its endpoints.
+    ...(f.summary && (only || f.kind === "code") ? [`<span>${escape(f.summary)}</span>`] : []),
+    ...(f.notPublic ? [`<span>${only ? "Marked" : "At least one marked"} not public</span>`] : []),
+  ];
+}
+
+function status({ day, gone, finding: f }: Moment): string {
+  return gone ? `Removed, first seen ${shortDate(f.firstSeen, day)}`
+    : f.state === "withdrawn" ? `Removed ${shortDate(f.withdrawnOn, day)}`
+    : f.state === "announced" ? `<span class="opens">Changelog match ${shortDate(f.announcedOn, day)}</span>`
+    : "No changelog match";
+}
+
+/** A finding in an earlier day: one line that opens. */
+function row(moment: Moment): string {
+  const { gone, finding: f } = moment;
+  const only = single(f);
   const name = only ?? f.key;
   const match = f.state === "announced" ? f : undefined;
   const opens = !only || match !== undefined;
-
-  const facts: string[] = [];
-  if (!only) facts.push(`<span class="opens">${count(f.items.length, UNIT[f.kind])}</span>`);
-  // For a group, the saved description belongs to just one of its endpoints.
-  if (f.summary && (only || f.kind === "code")) facts.push(`<span>${escape(f.summary)}</span>`);
-  if (f.notPublic) facts.push(`<span>${only ? "Marked" : "At least one marked"} not public</span>`);
-
-  const status = gone ? `Removed, first seen ${shortDate(f.firstSeen, day)}`
-    : f.state === "withdrawn" ? `Removed ${shortDate(f.withdrawnOn, day)}`
-    : match ? `<span class="opens">Changelog match ${shortDate(match.announcedOn, day)}</span>`
-    : "No changelog match";
+  const notes = [...(only ? [] : [`<span class="opens">${count(f.items.length, UNIT[f.kind])}</span>`]), ...facts(f)];
   const mark = gone ? "gone" : "";
-  const line = `<div class="what">${opens ? `<code${mark && ` class="${mark}"`}>${breakable(name)}</code>` : address(name, mark)}${facts.length ? `<div class="facts">${facts.join(" ")}</div>` : ""}</div>
-<div class="status">${status}</div>`;
+  const line = `<div class="what">${opens ? `<code${mark && ` class="${mark}"`}>${breakable(name)}</code>` : address(name, mark)}${notes.length ? `<div class="facts">${notes.join(" ")}</div>` : ""}</div>
+<div class="status">${status(moment)}</div>`;
   if (!opens) return `<li><div class="row">${line}</div></li>`;
 
   const items = !only || f.kind === "page" ? `<ul class="items">${f.items.map((id) => `<li>${address(id)}</li>`).join("\n")}</ul>` : "";
@@ -52,15 +64,40 @@ function row({ day, gone, finding: f }: Moment): string {
   return `<li><details><summary class="row">${line}</summary><div class="more">${quote}${items}</div></details></li>`;
 }
 
-function section(day: string, moments: Moment[], companies: Company[]): string {
+/** A finding in the open day: every address in view. */
+function full(moment: Moment): string {
+  const { gone, finding: f } = moment;
+  const list = (ids: string[]) => `<ul class="ids">${ids.map((id) => `<li>${address(id, gone ? "gone" : "")}</li>`).join("\n")}</ul>`;
+  const shown = f.items.length > LISTED ? f.items.slice(0, LISTED - 2) : f.items;
+  const rest = f.items.slice(shown.length);
+  const more = rest.length ? `<details><summary><span class="opens">${count(rest.length, `more ${UNIT[f.kind]}`)}</span></summary>${list(rest)}</details>` : "";
+  const notes = facts(f);
+  const outcome = f.state === "announced"
+    ? `<details><summary>${status(moment)}</summary><blockquote>${escape(f.quote)}</blockquote></details>`
+    : `<div class="status">${status(moment)}</div>`;
+  return `<li>${list(shown)}${more}${notes.length ? `<div class="facts">${notes.join(" ")}</div>` : ""}${outcome}</li>`;
+}
+
+/** The findings of one day under their company's name. */
+function blocks(moments: Moment[], companies: Company[], draw: (moment: Moment) => string): string[] {
   const byCompany = Map.groupBy(moments, (m) => m.finding.company);
-  const blocks = companies.flatMap(({ id, name }) => {
+  return companies.flatMap(({ id, name }) => {
     const mine = byCompany.get(id);
     if (!mine) return [];
     const rows = mine.sort((a, b) => Number(a.gone) - Number(b.gone) || a.finding.key.localeCompare(b.finding.key));
-    return `<div class="company" data-company="${id}"><h3>${escape(name)}</h3><ul>${rows.map(row).join("\n")}</ul></div>`;
+    return `<div class="company" data-company="${id}"><h3>${escape(name)}</h3><ul>${rows.map(draw).join("\n")}</ul></div>`;
   });
-  return `<section class="day" data-day="${day}"><h2>${shortDate(day, day)}</h2><div class="found">${blocks.join("\n")}</div></section>`;
+}
+
+/** A day as the page's main content. The page script picks which one to show. */
+function open(day: string, moments: Moment[], companies: Company[]): string {
+  return `<section class="lead" data-day="${day}" hidden><h2>${shortDate(day, day)}</h2>${blocks(moments, companies, full).join("\n")}</section>`;
+}
+
+/** A day folded to one line. The page script writes its companies and count, because both depend on the filter. */
+function folded(day: string, moments: Moment[], companies: Company[]): string {
+  return `<details class="day" data-day="${day}"><summary><h2>${shortDate(day, day)}</h2><span class="names"></span><span class="dots" aria-hidden="true">${"<i></i>".repeat(moments.length)}</span><span class="count"></span></summary>
+<div class="found">${blocks(moments, companies, row).join("\n")}</div></details>`;
 }
 
 const companies = (await loadCompanies(list)).sort((a, b) => a.name.localeCompare(b.name));
@@ -75,6 +112,13 @@ const moments = findings.flatMap((finding): Moment[] => [
 const days = [...Map.groupBy(moments, (m) => m.day)].sort(([a], [b]) => b.localeCompare(a));
 const withFindings = companies.filter((c) => findings.some((f) => f.company === c.id));
 
+// Filtered or not, the open days are always among the newest ones of each company in them.
+const newest = new Map(withFindings.map((c) => [c.id, new Set(days.filter(([, found]) => found.some((m) => m.finding.company === c.id)).slice(0, LEADING).map(([day]) => day))]));
+const leads = days.flatMap(([day, found]) => {
+  const mine = found.filter((m) => newest.get(m.finding.company)?.has(day));
+  return mine.length ? [open(day, mine, companies)] : [];
+});
+
 const built = await Bun.build({ entrypoints: [join(import.meta.dir, "page.ts")], minify: true, target: "browser" });
 const [script] = built.outputs;
 if (!built.success || !script) throw new AggregateError(built.logs, "The page script did not build");
@@ -82,10 +126,11 @@ if (!built.success || !script) throw new AggregateError(built.logs, "The page sc
 const parts: Record<string, string> = {
   STYLE: await Bun.file(join(import.meta.dir, "style.css")).text(),
   COMPANIES: withFindings.map((c) => `<option value="${c.id}">${escape(c.name)}</option>`).join(""),
-  DAYS: days.map(([day, found]) => section(day, found, companies)).join("\n"),
+  LEADS: leads.join("\n"),
+  DAYS: days.map(([day, found]) => folded(day, found, companies)).join("\n"),
   SCRIPT: await script.text(),
 };
 const template = await Bun.file(join(import.meta.dir, "index.html")).text();
 await mkdir(out, { recursive: true });
-await Bun.write(join(out, "index.html"), template.replace(/%(STYLE|COMPANIES|DAYS|SCRIPT)%/g, (_: string, name: string) => parts[name] ?? ""));
+await Bun.write(join(out, "index.html"), template.replace(/%(STYLE|COMPANIES|LEADS|DAYS|SCRIPT)%/g, (_: string, name: string) => parts[name] ?? ""));
 console.log(`${findings.length} findings on ${days.length} days written to ${join(out, "index.html")}`);
