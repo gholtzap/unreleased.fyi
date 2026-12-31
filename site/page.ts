@@ -1,4 +1,4 @@
-// Names the days from the reader's own date, opens the newest one, and filters by company.
+// Names the days from the reader's own date, opens the newest one, and filters by companies.
 import { dayLabel, leadingDays } from "./days";
 
 function find<T extends HTMLElement>(id: string, type: new () => T): T {
@@ -15,17 +15,18 @@ const dated = (selector: string) => [...document.querySelectorAll<HTMLElement>(s
 
 const button = find("company", HTMLButtonElement);
 const menu = find("companies", HTMLElement);
-const choices = [...menu.querySelectorAll("a")].map((link) => ({ link, company: link.hash.slice(1), name: within(link, "span").textContent }));
+const all = within<HTMLButtonElement>(menu, "button");
+const boxes = [...menu.querySelectorAll("input")].map((node) => ({ node, name: node.labels?.[0]?.textContent.trim() ?? "" }));
+/** The lines of the menu, from top to bottom. */
+const lines: { node: HTMLElement; name: string }[] = [{ node: all, name: all.textContent.trim() }, ...boxes];
 const nothing = find("nothing", HTMLElement);
 const leads = dated(".lead");
 const days = dated(".day");
-/** Each company's newest day. Days run from newest to oldest. */
-const latest = new Map(choices.map(({ company }) => [company, days.find(({ node }) => node.querySelector(`.company[data-company="${company}"]`))?.day]));
 
-/** Hides the other companies and returns the blocks that stay. */
-function filter(node: HTMLElement, company: string): HTMLElement[] {
+/** Hides the companies that are not chosen and returns the blocks that stay. Choosing none means all of them. */
+function filter(node: HTMLElement, chosen: Set<string>): HTMLElement[] {
   return [...node.querySelectorAll<HTMLElement>(".company")].filter((block) => {
-    block.hidden = company !== "" && block.dataset["company"] !== company;
+    block.hidden = chosen.size > 0 && !chosen.has(block.dataset["company"] ?? "");
     return !block.hidden;
   });
 }
@@ -33,28 +34,26 @@ function filter(node: HTMLElement, company: string): HTMLElement[] {
 function draw() {
   const now = new Date();
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-  const chosen = choices.find((c) => c.company === location.hash.slice(1)) ?? choices[0];
-  if (!chosen) throw new Error("The company menu is empty");
-  const { company } = chosen;
 
-  within(button, "span").textContent = chosen.name;
-  button.ariaLabel = `Company: ${chosen.name}`;
-  button.classList.toggle("chosen", company !== "");
-  for (const choice of choices) {
-    choice.link.ariaCurrent = choice === chosen ? "true" : null;
-    // The menu opens with this one focused.
-    choice.link.autofocus = choice === chosen;
-    const day = latest.get(choice.company);
-    within(choice.link, ".when").textContent = day ? dayLabel(day, today) : "";
-  }
+  const asked = new Set(location.hash.slice(1).split(","));
+  for (const { node } of boxes) node.checked = asked.has(node.value);
+  const picked = boxes.filter(({ node }) => node.checked);
+  const chosen = new Set(picked.map(({ node }) => node.value));
+  const label = !picked.length ? "All companies" : picked.length > 2 ? `${picked.length} companies` : picked.map(({ name }) => name).join(", ");
+  within(button, "span").textContent = label;
+  button.ariaLabel = `Companies: ${label}`;
+  button.classList.toggle("chosen", picked.length > 0);
+  all.ariaPressed = String(!picked.length);
+  // The menu opens with the first chosen line focused.
+  for (const { node } of lines) node.autofocus = node === (picked[0]?.node ?? all);
 
-  const found = days.map(({ node, day }) => ({ node, day, blocks: filter(node, company) }));
+  const found = days.map(({ node, day }) => ({ node, day, blocks: filter(node, chosen) }));
   const open = leadingDays(found.filter((d) => d.blocks.length).map((d) => d.day), today);
   nothing.hidden = open.some((day) => dayLabel(day, today) === "Today");
 
   for (const { node, day } of leads) {
     node.hidden = !open.includes(day);
-    filter(node, company);
+    filter(node, chosen);
     const heading = within(node, "h2");
     heading.textContent = dayLabel(day, today);
     // A second "Today" continues the first.
@@ -70,8 +69,19 @@ function draw() {
   }
 }
 
+/** Puts the ticked companies in the address. Back undoes everything picked since the menu opened. */
+let picking = false;
+function choose() {
+  const chosen = boxes.filter(({ node }) => node.checked).map(({ node }) => node.value).join(",");
+  const address = location.pathname + location.search + (chosen && `#${chosen}`);
+  if (picking) history.replaceState(null, "", address);
+  else history.pushState(null, "", address);
+  picking = true;
+  draw();
+}
+
 function move(to: number) {
-  choices[Math.max(0, Math.min(to, choices.length - 1))]?.link.focus();
+  lines[Math.max(0, Math.min(to, lines.length - 1))]?.node.focus();
 }
 
 /** Typing the start of a name moves to it. The same letter again moves to the next name with it. */
@@ -83,8 +93,8 @@ function type(letter: string, from: number) {
   typed += letter.toLowerCase();
   const start = [...typed].every((l) => l === typed[0]) ? typed.slice(0, 1) : typed;
   const after = start.length === 1 ? from + 1 : from;
-  const order = [...choices.slice(after), ...choices.slice(0, after)];
-  order.find((c) => c.name.toLowerCase().startsWith(start))?.link.focus();
+  const order = [...lines.slice(after), ...lines.slice(0, after)];
+  order.find(({ name }) => name.toLowerCase().startsWith(start))?.node.focus();
 }
 
 button.addEventListener("keydown", (event) => {
@@ -92,37 +102,40 @@ button.addEventListener("keydown", (event) => {
   event.preventDefault();
   menu.showPopover();
 });
-menu.addEventListener("beforetoggle", () => { typed = ""; });
+menu.addEventListener("beforetoggle", () => { typed = ""; picking = false; });
 menu.addEventListener("toggle", () => menu.querySelector(":focus")?.scrollIntoView({ block: "nearest" }));
+menu.addEventListener("change", choose);
+all.addEventListener("click", () => {
+  if (all.ariaPressed === "true") return;
+  for (const { node } of boxes) node.checked = false;
+  choose();
+});
 menu.addEventListener("keydown", (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
-  const at = choices.findIndex((c) => c.link === document.activeElement);
+  const at = lines.findIndex(({ node }) => node === document.activeElement);
+  const spells = typed !== "" && lines.some(({ name }) => name.toLowerCase().startsWith(`${typed} `));
   if (event.key === "Tab") return menu.hidePopover();
   if (event.key === "ArrowDown") move(at + 1);
   else if (event.key === "ArrowUp") move(at - 1);
   else if (event.key === "Home") move(0);
-  else if (event.key === "End") move(choices.length - 1);
-  else if (event.key === " " && !typed) choices[at]?.link.click();
-  else if (event.key.length === 1) type(event.key, at);
+  else if (event.key === "End") move(lines.length - 1);
+  else if (event.key === "Enter" || (event.key === " " && !spells)) {
+    typed = "";
+    if (!event.repeat) lines[at]?.node.click();
+  } else if (event.key.length === 1) type(event.key, at);
   else return;
   event.preventDefault();
 });
-for (const { link, company } of choices) {
-  // One line is lit at a time, whether the mouse or the keyboard got there last.
-  link.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "mouse" && document.activeElement !== link) link.focus({ preventScroll: true });
-  });
-  link.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    menu.hidePopover();
-    if (company === location.hash.slice(1)) return;
-    // A new entry, so Back undoes the choice.
-    history.pushState(null, "", company ? `#${company}` : location.pathname + location.search);
-    draw();
-    scrollTo(0, 0);
-  });
-}
+// Some browsers also press a focused control when Space is let go.
+menu.addEventListener("keyup", (event) => { if (event.key === " ") event.preventDefault(); });
+// Pressing the mouse must not take the focus from the line under it.
+menu.addEventListener("mousedown", (event) => { if (event.target !== menu) event.preventDefault(); });
+// One line is lit at a time, whether the mouse or the keyboard got there last.
+menu.addEventListener("pointermove", (event) => {
+  if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
+  const line = event.target.closest("label, button")?.querySelector("input") ?? event.target.closest("button");
+  if (line && line !== document.activeElement) line.focus({ preventScroll: true });
+});
 addEventListener("hashchange", draw);
 // A tab left open overnight must not keep calling yesterday "Today".
 document.addEventListener("visibilitychange", draw);
