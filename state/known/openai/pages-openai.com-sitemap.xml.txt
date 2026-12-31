@@ -2,6 +2,8 @@ https://openai.com/
 https://openai.com/12-days
 https://openai.com/about
 https://openai.com/ads
+https://openai.com/ads-library
+https://openai.com/ads-library/terms-of-use
 https://openai.com/ads/holiday
 https://openai.com/api
 https://openai.com/api-fast-mode
@@ -75,6 +77,9 @@ https://openai.com/openworks
 https://openai.com/our-structure
 https://openai.com/products/release-notes
 https://openai.com/proud-partner
+https://openai.com/researcher-program
+https://openai.com/researcher-program/terms-of-use
+https://openai.com/researcher-program/vetted-researchers
 https://openai.com/rosalind
 https://openai.com/safety-alignment
 https://openai.com/safety-alignment/accidental-cot-grading

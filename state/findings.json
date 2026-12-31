@@ -3935,5 +3935,41 @@
    "https://vercel.com/docs/rest-api/aliases/get-the-shareable-links-for-a-url"
   ],
   "state": "unannounced"
+ },
+ {
+  "company": "openai",
+  "kind": "page",
+  "key": "https://openai.com/researcher-program",
+  "firstSeen": "2026-12-31",
+  "items": [
+   "https://openai.com/researcher-program",
+   "https://openai.com/researcher-program/terms-of-use",
+   "https://openai.com/researcher-program/vetted-researchers"
+  ],
+  "state": "announced",
+  "announcedOn": "2026-11-16",
+  "leadDays": 0,
+  "quote": "sts We’re expanding our ChatGPT for Academic Researchers program to offer 200,000 researchers worldwide free access to our f"
+ },
+ {
+  "company": "openai",
+  "kind": "page",
+  "key": "https://openai.com/ads-library",
+  "firstSeen": "2026-12-31",
+  "items": [
+   "https://openai.com/ads-library",
+   "https://openai.com/ads-library/terms-of-use"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "openai",
+  "kind": "page",
+  "key": "https://developers.openai.com/api/docs/guides/researcher-api",
+  "firstSeen": "2026-12-31",
+  "items": [
+   "https://developers.openai.com/api/docs/guides/researcher-api"
+  ],
+  "state": "unannounced"
  }
 ]

@@ -313,6 +313,7 @@ https://developers.openai.com/api/docs/guides/realtime-vad
 https://developers.openai.com/api/docs/guides/realtime-webrtc-warp
 https://developers.openai.com/api/docs/guides/reasoning
 https://developers.openai.com/api/docs/guides/red-teaming
+https://developers.openai.com/api/docs/guides/researcher-api
 https://developers.openai.com/api/docs/guides/reserved-tier
 https://developers.openai.com/api/docs/guides/responses-multi-agent
 https://developers.openai.com/api/docs/guides/retrieval
