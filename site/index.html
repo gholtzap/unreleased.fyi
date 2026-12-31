@@ -12,9 +12,11 @@
 <header>
   <h1>unreleased.fyi</h1>
   <button id="company" type="button" popovertarget="companies"><span>All companies</span>%CHEVRON%</button>
-  <nav id="companies" popover aria-label="Company">
+  <div id="companies" popover role="group" aria-label="Companies">
+    <button type="button">%CHECK%<span>All companies</span></button>
+    <hr>
 %COMPANIES%
-  </nav>
+  </div>
 </header>
 <main>
 <section id="nothing" hidden><h2>Today</h2><p>Nothing found</p></section>
