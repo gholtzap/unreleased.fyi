@@ -29,7 +29,7 @@ Add a company in `companies.json`. The first read records what already exists an
 
 ## The timeline
 
-`bun run site` writes the timeline to `dist/index.html`. Vercel does the same after every push to `main`. Anyone can open it at https://unannounced-phi.vercel.app. Preview builds need a Vercel sign-in.
+`bun run site` writes the timeline to `dist/index.html`. Vercel does the same after every push to `main`. Anyone can open it at https://unreleased.fyi. Preview builds need a Vercel sign-in.
 
 Today is open and every earlier day is one line that opens. When today has nothing, the newest day is open instead. Each finding is on the day it first appeared, under its own address. The page shows only what was recorded: addresses, dates, the company's own description of a single endpoint, and the changelog words that matched. It never says that something was announced, because a match only compares names.
 
