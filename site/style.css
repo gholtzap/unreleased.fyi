@@ -18,7 +18,7 @@ code { font: 400 13px/20px ui-monospace, "SF Mono", Menlo, monospace; overflow-w
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 header { display: flex; align-items: center; gap: 24px; padding: 24px 0 48px; }
-h1 { font-size: 18px; line-height: 24px; font-weight: 500; }
+h1 { font-size: 16px; line-height: 24px; font-weight: 500; }
 select { margin-left: auto; font: inherit; color: inherit; background: var(--raised); border: 0; border-radius: 6px; height: 32px; padding: 0 8px; cursor: pointer; }
 
 h2, h3 { font-size: 13px; line-height: 20px; font-weight: 500; }

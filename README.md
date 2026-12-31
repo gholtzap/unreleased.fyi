@@ -31,7 +31,7 @@ Add a company in `companies.json`. The first read records what already exists an
 
 `bun run site` writes the timeline to `dist/index.html`. Vercel does the same after every push to `main`. Anyone can open it at https://unreleased.fyi. Preview builds need a Vercel sign-in.
 
-Today is open and every earlier day is one line that opens. When today has nothing, the newest day is open instead. Each finding is on the day it first appeared, under its own address. The page shows only what was recorded: addresses, dates, the company's own description of a single endpoint, and the changelog words that matched. It never says that something was announced, because a match only compares names.
+Today is open and every earlier day is one line that opens. When today has nothing, the newest day is open instead. Each finding is on the day it first appeared, under its own address. The page shows only what was recorded: addresses, dates, the company's own description of a single endpoint, and the changelog words that matched. A finding without a match has no label. It never says that something was announced, because a match only compares names.
 
 With a page served locally, `bun run check:ui` checks its layout. It stops at 5,000 elements, which the full page exceeds. Check smaller pages, each built from part of `findings.json`: `bun site/build.ts <output folder> <folder with findings.json>`.
 
