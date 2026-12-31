@@ -12,5 +12,9 @@
   {"id": "mistral", "name": "Mistral", "specs": [{"id": "api", "url": "https://docs.mistral.ai/openapi.yaml", "format": "openapi"}], "sitemaps": ["https://mistral.ai/sitemap.xml"], "announcements": ["https://docs.mistral.ai/getting-started/changelog"]},
   {"id": "openrouter", "name": "OpenRouter", "specs": [{"id": "api", "url": "https://openrouter.ai/openapi.json", "format": "openapi"}], "sitemaps": [], "announcements": ["https://openrouter.ai/changelog"]},
   {"id": "linear", "name": "Linear", "specs": [], "sitemaps": ["https://linear.app/sitemap.xml"], "announcements": ["https://linear.app/changelog"]},
-  {"id": "cursor", "name": "Cursor", "specs": [], "sitemaps": ["https://cursor.com/sitemap_index.xml"], "announcements": ["https://cursor.com/changelog"], "ignorePages": ["/marketplace/"]}
+  {"id": "cursor", "name": "Cursor", "specs": [], "sitemaps": ["https://cursor.com/sitemap_index.xml"], "announcements": ["https://cursor.com/changelog"], "ignorePages": ["/marketplace/"]},
+  {"id": "chatgpt", "name": "ChatGPT", "specs": [], "sitemaps": [], "scripts": ["https://chatgpt.com/"], "announcements": ["https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-edu-release-notes", "https://developers.openai.com/codex/changelog/rss.xml", "https://openai.com/news/rss.xml", "https://developers.openai.com/api/docs/changelog.md"]},
+  {"id": "openai-platform", "name": "OpenAI Platform", "specs": [], "sitemaps": [], "scripts": ["https://platform.openai.com/"], "announcements": ["https://developers.openai.com/api/docs/changelog.md", "https://openai.com/news/rss.xml"]},
+  {"id": "claude-platform", "name": "Claude Platform", "specs": [], "sitemaps": [], "scripts": ["https://platform.claude.com/login"], "announcements": ["https://platform.claude.com/docs/en/release-notes/overview.md", "https://claude.com/changelog", "https://www.anthropic.com/news"]},
+  {"id": "cursor-app", "name": "Cursor site", "specs": [], "sitemaps": [], "scripts": ["https://cursor.com/"], "announcements": ["https://cursor.com/changelog"]}
 ]

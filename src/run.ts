@@ -1,15 +1,17 @@
+import { join } from "node:path";
 import { type Entry, readAnnouncements } from "./announcements";
 import { type Company, specUrl } from "./config";
 import { advance, type Change, type Finding } from "./findings";
 import { getText } from "./http";
 import { type Item, type Kind, parseSpec, readSitemap } from "./sources";
+import { readScripts } from "./scripts";
 import type { Store } from "./store";
 
 export type Read = { source: string; kind: Kind; items: Item[] };
 
 const sitemapId = (url: string) => `pages-${URL.parse(url)!.host.replace(/^www\./, "")}${URL.parse(url)!.pathname}`.replace(/[^\w.-]+/g, "-");
 
-async function readCompany(company: Company): Promise<{ reads: Read[]; entries: Entry[] }> {
+async function readCompany(company: Company, cacheDir: string): Promise<{ reads: Read[]; entries: Entry[] }> {
   const [entries, ...reads] = await Promise.all([
     readAnnouncements(company.announcements),
     ...company.specs.map(async (spec): Promise<Read> => {
@@ -25,19 +27,26 @@ async function readCompany(company: Company): Promise<{ reads: Read[]; entries: 
       const pages = await readSitemap(url);
       return { source: sitemapId(url), kind: "page", items: pages.filter((p) => !company.ignorePages?.some((part) => `${p.id}/`.includes(part))) };
     }),
+    ...(company.scripts?.length
+      ? [readScripts(company.scripts, join(cacheDir, `${company.id}.json`)).then((items): Read => ({ source: "scripts", kind: "code", items }))]
+      : []),
   ]);
   return { entries, reads };
 }
+
+/** What is stored for an item. Text is stored by name and by its words. */
+const knownIds = (i: Item) => (i.copy ? [i.id, `COPY ${i.copy}`] : [i.id]);
 
 /** Compares one complete reading of a company with what is stored, then saves the result. */
 export async function record(store: Store, company: Company, day: string, reads: Read[], entries: Entry[], findings: Finding[]) {
   const stored = await Promise.all(reads.map((r) => store.known(company.id, r.source)));
   const pages = reads.filter((r) => r.kind === "page").flatMap((r) => r.items.map((i) => i.id));
   const changes: Change[] = [];
-  for (const kind of ["endpoint", "page"] as const) {
+  const waiting = new Set<string>();
+  for (const kind of ["endpoint", "page", "code"] as const) {
     const mine = reads.map((read, i) => ({ read, old: stored[i]! })).filter(({ read }) => read.kind === kind);
     if (!mine.length) continue;
-    const known = new Set(mine.flatMap(({ read, old }) => [...(old ?? read.items.map((i) => i.id))]));
+    const known = new Set(mine.flatMap(({ read, old }) => [...(old ?? read.items.flatMap(knownIds))]));
     const added = new Map(
       mine.filter(({ old }) => old).flatMap(({ read }) => read.items).filter((i) => !known.has(i.id)).map((i) => [i.id, i]),
     );
@@ -48,14 +57,15 @@ export async function record(store: Store, company: Company, day: string, reads:
     });
     findings = result.findings;
     changes.push(...result.changes);
+    for (const id of result.waiting) waiting.add(id);
   }
   // Findings are saved first. If the run stops here, the next one sees the same items and merges them.
   await store.saveFindings(findings);
-  await Promise.all(reads.map((r, i) => store.saveKnown(company.id, r.source, [...(stored[i] ?? []), ...r.items.map((x) => x.id)])));
+  await Promise.all(reads.map((r, i) => store.saveKnown(company.id, r.source, [...(stored[i] ?? []), ...r.items.filter((x) => !waiting.has(x.id)).flatMap(knownIds)])));
   return { findings, changes };
 }
 
-export async function check(store: Store, companies: Company[], day: string) {
+export async function check(store: Store, companies: Company[], day: string, cacheDir: string) {
   let findings = await store.findings();
   const failures = await store.failures();
   const changes: Change[] = [];
@@ -63,7 +73,7 @@ export async function check(store: Store, companies: Company[], day: string) {
   // Reading waits on the network, so companies are read together and recorded in turn.
   const readings = companies.map((company) => ({
     company,
-    reading: readCompany(company).then((ok) => ({ ok }), (error: Error) => ({ error: error.message })),
+    reading: readCompany(company, cacheDir).then((ok) => ({ ok }), (error: Error) => ({ error: error.message })),
   }));
   for (const { company, reading } of readings) {
     const result = await reading;

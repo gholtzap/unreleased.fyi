@@ -13,6 +13,8 @@ export type Company = {
   sitemaps: string[];
   /** Address parts for pages made by users or in bulk, such as "/marketplace/". */
   ignorePages?: string[];
+  /** Public pages whose scripts are read, as a visitor who is not signed in. */
+  scripts?: string[];
   /** Dated pages or feeds. An item that none of them mention is unannounced. */
   announcements: string[];
 };

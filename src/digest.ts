@@ -4,7 +4,14 @@ import type { Change, Finding } from "./findings";
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 const LIMIT = 25;
 
+const NAMES: Record<string, string> = { TEXT: "Interface text", PATH: "Page path", MODEL: "Model name", FLAG: "Flag" };
+
 export function describe(f: Finding): string {
+  if (f.kind === "code") {
+    const [, tag = "", name = ""] = f.key.match(/^([A-Z]+) (.*)/) ?? [];
+    const count = f.items.length > 1 ? ` (${plural(f.items.length, tag === "TEXT" ? "string" : "path")})` : "";
+    return `- ${NAMES[tag]} \`${name}\`${count}${f.summary ? `: ${f.summary}` : ""}`.replace(/([^.!?])$/, "$1.");
+  }
   const what = f.items.length === 1 ? `\`${f.items[0]}\`` : `\`${f.key}\` (${plural(f.items.length, f.kind)})`;
   const notes = [
     f.summary,
