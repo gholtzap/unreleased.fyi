@@ -46,7 +46,7 @@ test("days run from newest to oldest, and days without findings are left out", (
 });
 
 test("companies are listed by name, in the menu and within a day", () => {
-  expect([...html.matchAll(/<option value="([^"]+)"/g)].map(([, id]) => id)).toEqual(["acme", "globex"]);
+  expect([...html.matchAll(/<a href="#([^"]*)"/g)].map(([, id]) => id)).toEqual(["", "acme", "globex"]);
   expect(on("2026-12-29")).toMatch(/Acme.*Globex/);
 });
 
