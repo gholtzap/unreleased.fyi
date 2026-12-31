@@ -21,6 +21,14 @@ The schedule runs on this Mac: `scripts/install.sh` sets it up, and `~/Library/L
 
 Add a company in `companies.json`. The first read records what already exists and reports nothing.
 
+## The timeline
+
+`bun run site` writes the timeline to `dist/index.html`. Vercel does the same after every push to `main`. Only people signed in to the Vercel team can open it.
+
+Each finding is on the day it first appeared, under its own address. The page shows only what was recorded: addresses, dates, the company's own description of a single endpoint, and the changelog words that matched. It never says that something was announced, because a match only compares names.
+
+With the page served locally, `bun run check:ui` checks its layout.
+
 ## What it takes from scripts
 
 - **Interface text**, grouped by feature. It takes at least three new strings to make a finding. Reworded labels and text that only moved are left out.

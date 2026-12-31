@@ -1,0 +1,8 @@
+{
+  "fonts": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "SF Pro Display", "system-ui", "sans-serif", "ui-monospace", "SF Mono", "Menlo", "monospace"],
+  "fontSizes": [12, 13, 14, 16, 18, 24],
+  "typeRules": [{ "selector": "h1", "sizes": [18, 24] }],
+  "viewports": [{ "width": 390, "height": 844 }, { "width": 1440, "height": 900 }],
+  "colorSchemes": ["light", "dark"],
+  "exceptions": []
+}

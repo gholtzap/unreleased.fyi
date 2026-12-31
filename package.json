@@ -6,8 +6,10 @@
     "check": "bun src/cli.ts check",
     "backfill": "bun src/cli.ts backfill",
     "report": "bun src/cli.ts report",
-    "types": "tsc -p .",
-    "test": "tsc -p . && bun test"
+    "types": "tsc -p . && tsc -p site",
+    "test": "bun run types && bun test",
+    "site": "bun site/build.ts",
+    "check:ui": "bunx lintapple@0.1.25 \"${APP_URL:-http://127.0.0.1:4173}\" --ready \"[data-ready]\" --json"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
