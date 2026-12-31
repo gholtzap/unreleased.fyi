@@ -69,10 +69,9 @@ test("a changelog match shows its date and exact words, and claims nothing more"
   expect(html).not.toMatch(/\d+ days? early/);
 });
 
-test("a finding without a match says so in the same plain words, and nothing is highlighted", () => {
-  expect(on("2026-12-31")).toContain("Marked not public No changelog match");
-  expect(on("2026-12-29")).toContain("At least one marked not public No changelog match");
-  expect(days.map((d) => d.text).join().match(/No changelog match/g)).toHaveLength(3);
+test("a finding without a match says nothing about it, and nothing is highlighted", () => {
+  expect(html).not.toContain("No changelog match");
+  expect(html).not.toContain('<div class="status"></div>');
   expect(html).not.toContain("Highlighted");
   expect(html).not.toContain("--mark");
 });
@@ -99,8 +98,8 @@ test("days are named from the reader's own date", () => {
 test("the open day shows every address without a click, and folds only a long group", () => {
   expect(open("2026-12-31")).toContain("Acme GET /v1/bulk/0");
   expect(open("2026-12-31")).toContain("GET /v1/bulk/5 14 more endpoints GET /v1/bulk/6");
-  expect(open("2026-12-31")).toContain("DELETE /v1/agents/{} Delete &lt;b&gt;an&lt;/b&gt; agent Marked not public No changelog match");
-  expect(open("2026-12-29")).toContain("GET /v1/zebras POST /v1/zebras At least one marked not public No changelog match");
+  expect(open("2026-12-31")).toContain("DELETE /v1/agents/{} Delete &lt;b&gt;an&lt;/b&gt; agent Marked not public");
+  expect(open("2026-12-29")).toContain("GET /v1/zebras POST /v1/zebras At least one marked not public");
 });
 
 test("each company's newest days can be opened, so a filter always has one to show", () => {

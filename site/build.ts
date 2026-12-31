@@ -39,11 +39,17 @@ function facts(f: Finding): string[] {
   ];
 }
 
+/** Empty for a finding that is still there and has no changelog match. */
 function status({ day, gone, finding: f }: Moment): string {
   return gone ? `Removed, first seen ${shortDate(f.firstSeen, day)}`
     : f.state === "withdrawn" ? `Removed ${shortDate(f.withdrawnOn, day)}`
     : f.state === "announced" ? `<span class="opens">Changelog match ${shortDate(f.announcedOn, day)}</span>`
-    : "No changelog match";
+    : "";
+}
+
+function outcome(moment: Moment): string {
+  const text = status(moment);
+  return text && `<div class="status">${text}</div>`;
 }
 
 /** A finding in an earlier day: one line that opens. */
@@ -55,8 +61,7 @@ function row(moment: Moment): string {
   const opens = !only || match !== undefined;
   const notes = [...(only ? [] : [`<span class="opens">${count(f.items.length, UNIT[f.kind])}</span>`]), ...facts(f)];
   const mark = gone ? "gone" : "";
-  const line = `<div class="what">${opens ? `<code${mark && ` class="${mark}"`}>${breakable(name)}</code>` : address(name, mark)}${notes.length ? `<div class="facts">${notes.join(" ")}</div>` : ""}</div>
-<div class="status">${status(moment)}</div>`;
+  const line = `<div class="what">${opens ? `<code${mark && ` class="${mark}"`}>${breakable(name)}</code>` : address(name, mark)}${notes.length ? `<div class="facts">${notes.join(" ")}</div>` : ""}</div>${outcome(moment)}`;
   if (!opens) return `<li><div class="row">${line}</div></li>`;
 
   const items = !only || f.kind === "page" ? `<ul class="items">${f.items.map((id) => `<li>${address(id)}</li>`).join("\n")}</ul>` : "";
@@ -72,10 +77,10 @@ function full(moment: Moment): string {
   const rest = f.items.slice(shown.length);
   const more = rest.length ? `<details><summary><span class="opens">${count(rest.length, `more ${UNIT[f.kind]}`)}</span></summary>${list(rest)}</details>` : "";
   const notes = facts(f);
-  const outcome = f.state === "announced"
+  const result = f.state === "announced"
     ? `<details><summary>${status(moment)}</summary><blockquote>${escape(f.quote)}</blockquote></details>`
-    : `<div class="status">${status(moment)}</div>`;
-  return `<li>${list(shown)}${more}${notes.length ? `<div class="facts">${notes.join(" ")}</div>` : ""}${outcome}</li>`;
+    : outcome(moment);
+  return `<li>${list(shown)}${more}${notes.length ? `<div class="facts">${notes.join(" ")}</div>` : ""}${result}</li>`;
 }
 
 /** The findings of one day under their company's name. */
