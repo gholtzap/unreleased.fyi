@@ -2,16 +2,20 @@ import { join } from "node:path";
 import { type Entry, readAnnouncements } from "./announcements";
 import { type Company, specUrl } from "./config";
 import { advance, type Change, type Finding } from "./findings";
-import { getText } from "./http";
+import { getText, messageOf } from "./http";
 import { type Item, type Kind, parseSpec, readSitemap } from "./sources";
 import { readScripts } from "./scripts";
 import type { Store } from "./store";
 
 export type Read = { source: string; kind: Kind; items: Item[] };
+type Reading = { reads: Read[]; entries: Entry[] };
 
-const sitemapId = (url: string) => `pages-${URL.parse(url)!.host.replace(/^www\./, "")}${URL.parse(url)!.pathname}`.replace(/[^\w.-]+/g, "-");
+const sitemapId = (url: string) => {
+  const { host, pathname } = new URL(url);
+  return `pages-${host.replace(/^www\./, "")}${pathname}`.replace(/[^\w.-]+/g, "-");
+};
 
-async function readCompany(company: Company, cacheDir: string): Promise<{ reads: Read[]; entries: Entry[] }> {
+async function readCompany(company: Company, cacheDir: string): Promise<Reading> {
   const [entries, ...reads] = await Promise.all([
     readAnnouncements(company.announcements),
     ...company.specs.map(async (spec): Promise<Read> => {
@@ -20,7 +24,7 @@ async function readCompany(company: Company, cacheDir: string): Promise<{ reads:
       try {
         return { source: spec.id, kind: "endpoint", items: parseSpec(text, spec.format) };
       } catch (error) {
-        throw new Error(`${url}: ${(error as Error).message.slice(0, 200)}`);
+        throw new Error(`${url}: ${messageOf(error).slice(0, 200)}`);
       }
     }),
     ...company.sitemaps.map(async (url): Promise<Read> => {
@@ -34,6 +38,14 @@ async function readCompany(company: Company, cacheDir: string): Promise<{ reads:
   return { entries, reads };
 }
 
+async function tryReading(company: Company, cacheDir: string): Promise<{ ok: Reading } | { error: string }> {
+  try {
+    return { ok: await readCompany(company, cacheDir) };
+  } catch (error) {
+    return { error: messageOf(error) };
+  }
+}
+
 /** What is stored for an item. Text is stored by name and by its words. */
 const knownIds = (i: Item) => (i.copy ? [i.id, `COPY ${i.copy}`] : [i.id]);
 
@@ -44,7 +56,7 @@ export async function record(store: Store, company: Company, day: string, reads:
   const changes: Change[] = [];
   const waiting = new Set<string>();
   for (const kind of ["endpoint", "page", "code"] as const) {
-    const mine = reads.map((read, i) => ({ read, old: stored[i]! })).filter(({ read }) => read.kind === kind);
+    const mine = reads.map((read, i) => ({ read, old: stored[i] ?? null })).filter(({ read }) => read.kind === kind);
     if (!mine.length) continue;
     const known = new Set(mine.flatMap(({ read, old }) => [...(old ?? read.items.flatMap(knownIds))]));
     const added = new Map(
@@ -73,13 +85,14 @@ export async function check(store: Store, companies: Company[], day: string, cac
   // Reading waits on the network, so companies are read together and recorded in turn.
   const readings = companies.map((company) => ({
     company,
-    reading: readCompany(company, cacheDir).then((ok) => ({ ok }), (error: Error) => ({ error: error.message })),
+    reading: tryReading(company, cacheDir),
   }));
   for (const { company, reading } of readings) {
     const result = await reading;
     if ("error" in result) {
-      failures[company.id] = (failures[company.id] ?? 0) + 1;
-      problems.push({ company, message: result.error, inARow: failures[company.id]! });
+      const inARow = (failures[company.id] ?? 0) + 1;
+      failures[company.id] = inARow;
+      problems.push({ company, message: result.error, inARow });
       continue;
     }
     delete failures[company.id];

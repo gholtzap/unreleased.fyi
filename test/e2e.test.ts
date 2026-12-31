@@ -3,6 +3,10 @@ import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { type Finding, isFinding } from "../src/findings";
+import { listOf, parseJson } from "../src/json";
+
+const areFindings = listOf(isFinding);
 
 type Reply = string | number;
 let site: Record<string, Reply> = {};
@@ -72,7 +76,16 @@ async function check(day: string) {
   const [out, err, code] = await Promise.all([new Response(proc.stdout).text(), new Response(proc.stderr).text(), proc.exited]);
   return { code, log: out + err, digest: existsSync(digest) ? readFileSync(digest, "utf8") : "" };
 }
-const findings = () => JSON.parse(readFileSync(join(dir, "state/findings.json"), "utf8")) as any[];
+function findings(): Finding[] {
+  const saved = parseJson(readFileSync(join(dir, "state/findings.json"), "utf8"));
+  if (!areFindings(saved)) throw new Error("findings.json holds something that is not a finding");
+  return saved;
+}
+function firstFinding(): Finding {
+  const [first] = findings();
+  if (!first) throw new Error("There are no findings");
+  return first;
+}
 
 test("the first run records what exists and reports nothing", async () => {
   const run = await check("2026-06-01");
@@ -92,14 +105,14 @@ test("a new endpoint is reported once, then closed with its lead time when the c
   expect(found.digest).toContain("Acme");
   expect(found.digest).toContain("/v1/agents/memory_stores");
   expect(findings()).toHaveLength(1);
-  expect(findings()[0]).toMatchObject({ state: "unannounced", firstSeen: "2026-06-02" });
-  expect(findings()[0].items).toHaveLength(3);
+  expect(firstFinding()).toMatchObject({ state: "unannounced", firstSeen: "2026-06-02" });
+  expect(firstFinding().items).toHaveLength(3);
 
   expect((await check("2026-06-03")).digest).toBe("");
 
   site["changelog.md"] = `### June 20, 2026\n\nMemory stores let agents keep notes.\n\n${OLD_NEWS}`;
   const closed = await check("2026-06-21");
-  expect(findings()[0]).toMatchObject({ state: "announced", announcedOn: "2026-06-20", leadDays: 18 });
+  expect(firstFinding()).toMatchObject({ state: "announced", announcedOn: "2026-06-20", leadDays: 18 });
   expect(closed.digest).toContain("18 days");
 });
 
@@ -108,14 +121,14 @@ test("something announced the same day is not reported", async () => {
   site["openapi.json"] = spec({ ...BASE_SPEC, "/v1/exports": { get: op("List exports") } });
   site["changelog.md"] = `### June 2, 2026\n\nThe Exports API is available.\n\n${OLD_NEWS}`;
   expect((await check("2026-06-02")).digest).toBe("");
-  expect(findings()[0]).toMatchObject({ state: "announced", leadDays: 0 });
+  expect(firstFinding()).toMatchObject({ state: "announced", leadDays: 0 });
 });
 
 test("an old changelog entry does not hide a new endpoint with the same word", async () => {
   await check("2026-06-01");
   site["openapi.json"] = spec({ ...BASE_SPEC, "/v1/memory": { get: op("Read memory") } });
   await check("2026-06-02");
-  expect(findings()[0].state).toBe("unannounced");
+  expect(firstFinding().state).toBe("unannounced");
 });
 
 test("a new page is reported, while blog posts, translations and renamed parameters are not", async () => {
@@ -163,11 +176,11 @@ test("an endpoint that disappears is withdrawn, and reopens if it returns", asyn
   expect((await check("2026-06-02")).digest).toContain("marked not public");
   site["openapi.json"] = spec(BASE_SPEC);
   expect((await check("2026-06-03")).digest).toContain("removed");
-  expect(findings()[0].state).toBe("withdrawn");
+  expect(firstFinding().state).toBe("withdrawn");
   site["openapi.json"] = more;
   await check("2026-06-04");
   expect(findings()).toHaveLength(1);
-  expect(findings()[0]).toMatchObject({ state: "unannounced", firstSeen: "2026-06-02" });
+  expect(firstFinding()).toMatchObject({ state: "unannounced", firstSeen: "2026-06-02" });
 });
 
 test("a common word used for something else does not close a finding", async () => {
@@ -196,10 +209,10 @@ test("a docs page that appears later is attached to the open finding", async () 
   await check("2026-06-01");
   site["openapi.json"] = spec({ ...BASE_SPEC, "/v1/gift_cards": { get: op("List gift cards") } });
   await check("2026-06-02");
-  expect(findings()[0].docs).toBeUndefined();
+  expect(firstFinding().docs).toBeUndefined();
   site["docs.xml"] = urls("/docs/agents", "/docs/payments/gift-cards");
   await check("2026-06-03");
-  expect(findings()[0]).toMatchObject({ state: "unannounced", docs: "https://acme.test/docs/payments/gift-cards" });
+  expect(firstFinding()).toMatchObject({ state: "unannounced", docs: "https://acme.test/docs/payments/gift-cards" });
 });
 
 test("a top-level resource closes on its own name", async () => {
@@ -283,7 +296,7 @@ test("text that leaves the scripts does not count as withdrawn, because sites se
   await check("2026-06-02");
   app("x=2", "c7.efef9999");
   expect((await check("2026-06-03")).digest).toBe("");
-  expect(findings()[0].state).toBe("unannounced");
+  expect(firstFinding().state).toBe("unannounced");
 });
 
 test("a script that fails to load records nothing for that site", async () => {
@@ -317,20 +330,30 @@ test("many new strings directly inside an existing group are reported together",
 test("a site that refuses the reader is left alone, and the next run continues from what was read", async () => {
   await appCompany();
   app(`[${VAULT.join()}]`, "e1.aaaa8765");
-  const chunk = site["build/assets/e1.aaaa8765.js"] as string;
-  const later = Array.from({ length: 40 }, (_, i) => `part${i}.abcd${1000 + i}.js`);
-  site["build/assets/e1.aaaa8765.js"] = chunk + later.map((f) => `;import("./${f}")`).join("");
+  const part = (i: number) => `part${i}.abcd${1000 + i}.js`;
+  const later = Array.from({ length: 40 }, (_, i) => part(i));
+  site["build/assets/e1.aaaa8765.js"] += later.map((f) => `;import("./${f}")`).join("");
   for (const f of later) site[`build/assets/${f}`] = "x=1";
-  site[`build/assets/${later[10]}`] = "challenge";
+  site[`build/assets/${part(10)}`] = "challenge";
   const refused = await check("2026-06-02");
   expect(refused.log).toContain("refuses automated visitors");
   expect(findings()).toEqual([]);
-  expect(requests.filter((r) => r.endsWith(later[10]!)).length).toBe(1);
-  expect(requests.some((r) => r.endsWith(later[20]!))).toBe(false);
+  expect(requests.filter((r) => r.endsWith(part(10))).length).toBe(1);
+  expect(requests.some((r) => r.endsWith(part(20)))).toBe(false);
 
-  site[`build/assets/${later[10]}`] = "x=1";
+  site[`build/assets/${part(10)}`] = "x=1";
   await check("2026-06-03");
-  expect(requests.some((r) => r.endsWith(later[2]!))).toBe(false);
-  expect(requests.some((r) => r.endsWith(later[20]!))).toBe(true);
+  expect(requests.some((r) => r.endsWith(part(2)))).toBe(false);
+  expect(requests.some((r) => r.endsWith(part(20)))).toBe(true);
   expect(findings().map((f) => f.key)).toEqual(["TEXT settings.vault"]);
+});
+
+test("saved findings with the wrong shape stop the run and are left as they were", async () => {
+  await check("2026-06-01");
+  const damaged = JSON.stringify([{ company: "acme", kind: "endpoint", key: "/v1/exports", firstSeen: "2026-06-01", items: ["GET /v1/exports"], state: "announced" }]);
+  writeFileSync(join(dir, "state/findings.json"), damaged);
+  const run = await check("2026-06-02");
+  expect(run.code).not.toBe(0);
+  expect(run.log).toContain("findings.json");
+  expect(readFileSync(join(dir, "state/findings.json"), "utf8")).toBe(damaged);
 });
