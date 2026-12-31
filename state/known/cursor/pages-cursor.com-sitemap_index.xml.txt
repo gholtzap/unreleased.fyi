@@ -548,6 +548,7 @@ https://docs.grok.com/developers/files/collections/metadata
 https://docs.grok.com/developers/files/managing-files
 https://docs.grok.com/developers/files/public-urls
 https://docs.grok.com/developers/grok-4-7
+https://docs.grok.com/developers/grok-5-beta
 https://docs.grok.com/developers/management-api-guide
 https://docs.grok.com/developers/migration/imagine-image-quality-nov-2
 https://docs.grok.com/developers/migration/may-15-retirement
@@ -585,6 +586,7 @@ https://docs.grok.com/developers/model-capabilities/video/overview
 https://docs.grok.com/developers/model-capabilities/video/reference-to-video
 https://docs.grok.com/developers/models
 https://docs.grok.com/developers/models/grok-4.7
+https://docs.grok.com/developers/models/grok-5-beta
 https://docs.grok.com/developers/models/speech-to-speech
 https://docs.grok.com/developers/models/speech-to-text
 https://docs.grok.com/developers/models/text-to-speech

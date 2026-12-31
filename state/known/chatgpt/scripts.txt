@@ -10910,6 +10910,7 @@ TEXT composer.localCwdDropdown.newChat
 TEXT composer.localCwdDropdown.newProject
 TEXT composer.localCwdDropdown.newRemoteProject
 TEXT composer.localCwdDropdown.noActiveRoot
+TEXT composer.localCwdDropdown.noProject
 TEXT composer.localCwdDropdown.noProjectsFound
 TEXT composer.localCwdDropdown.searchPlaceholder
 TEXT composer.localCwdDropdown.selectProjectTooltip
