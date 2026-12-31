@@ -22,6 +22,14 @@ const UNIT = { endpoint: "endpoint", page: "page", code: "item" } as const;
 /** A group in the open day lists this many addresses before folding the rest. */
 const LISTED = 8;
 
+/** Shapes from nucleo-ui-essential-outline-18, drawn with a 1px stroke. */
+const icon = (points: string) => `<svg viewBox="0 0 18 18" aria-hidden="true"><polyline points="${points}"/></svg>`;
+const CHECK = icon("2.75 9.25 6.75 14.25 15.25 3.75");
+const CHEVRON = icon("15.25 6.5 9 12.75 2.75 6.5");
+
+/** A line in the company menu. The page script marks the chosen one and writes when each company last had a finding. */
+const choice = (id: string, name: string) => `<a href="#${id}">${CHECK}<span>${escape(name)}</span><span class="when"></span></a>`;
+
 /** Pages can be opened. Endpoints cannot. */
 function address(id: string, className = ""): string {
   const code = `<code${className && ` class="${className}"`}>${breakable(id)}</code>`;
@@ -130,12 +138,13 @@ if (!built.success || !script) throw new AggregateError(built.logs, "The page sc
 
 const parts: Record<string, string> = {
   STYLE: await Bun.file(join(import.meta.dir, "style.css")).text(),
-  COMPANIES: withFindings.map((c) => `<option value="${c.id}">${escape(c.name)}</option>`).join(""),
+  COMPANIES: [choice("", "All companies"), "<hr>", ...withFindings.map((c) => choice(c.id, c.name))].join("\n"),
+  CHEVRON,
   LEADS: leads.join("\n"),
   DAYS: days.map(([day, found]) => folded(day, found, companies)).join("\n"),
   SCRIPT: await script.text(),
 };
 const template = await Bun.file(join(import.meta.dir, "index.html")).text();
 await mkdir(out, { recursive: true });
-await Bun.write(join(out, "index.html"), template.replace(/%(STYLE|COMPANIES|LEADS|DAYS|SCRIPT)%/g, (_: string, name: string) => parts[name] ?? ""));
+await Bun.write(join(out, "index.html"), template.replace(/%(STYLE|COMPANIES|CHEVRON|LEADS|DAYS|SCRIPT)%/g, (_: string, name: string) => parts[name] ?? ""));
 console.log(`${findings.length} findings on ${days.length} days written to ${join(out, "index.html")}`);

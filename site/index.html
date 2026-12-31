@@ -11,7 +11,10 @@
 <body>
 <header>
   <h1>unreleased.fyi</h1>
-  <select id="company" aria-label="Company"><option value="">All companies</option>%COMPANIES%</select>
+  <button id="company" type="button" popovertarget="companies"><span>All companies</span>%CHEVRON%</button>
+  <nav id="companies" popover aria-label="Company">
+%COMPANIES%
+  </nav>
 </header>
 <main>
 <section id="nothing" hidden><h2>Today</h2><p>Nothing found</p></section>
