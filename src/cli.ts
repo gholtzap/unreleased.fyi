@@ -11,7 +11,7 @@ const USAGE = `Usage:
   bun run check    [--company id]                       Look for new endpoints and pages
   bun run report   [--company id]                       List everything still unannounced
   bun run backfill --company id --since 2026-09-01      Replay a spec's Git history
-Options: --config file  --state folder  --digest file  --now time`;
+Options: --config file  --state folder  --digest file  --cache folder  --now time`;
 /** At four runs a day, this is one full day without a reading. */
 const RED_AFTER = 4;
 
@@ -21,6 +21,7 @@ const { positionals, values } = parseArgs({
   options: {
     company: { type: "string" }, since: { type: "string" }, digest: { type: "string" }, now: { type: "string" },
     config: { type: "string", default: join(root, "companies.json") },
+    cache: { type: "string", default: join(root, ".cache") },
     state: { type: "string", default: join(root, "state") },
   },
 });
@@ -33,7 +34,7 @@ const day = new Date(values.now ?? Date.now()).toISOString().slice(0, 10);
 
 switch (positionals[0]) {
   case "check": {
-    const { changes, problems } = await check(store, companies, day);
+    const { changes, problems } = await check(store, companies, day, values.cache);
     const text = digest(changes, companies);
     if (text && values.digest) {
       await mkdir(dirname(values.digest), { recursive: true });

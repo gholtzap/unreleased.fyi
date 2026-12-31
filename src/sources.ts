@@ -1,9 +1,13 @@
 import type { SpecFormat } from "./config";
 import { getText, mapLimit } from "./http";
 
-export type Kind = "endpoint" | "page";
-/** `id` is what we compare between runs: "GET /v1/things/{}" or a page address. */
-export type Item = { id: string; summary?: string; notPublic?: boolean };
+/** "code" is what a site's scripts mention: interface text, page paths, models and flags. */
+export type Kind = "endpoint" | "page" | "code";
+/**
+ * `id` is what we compare between runs: "GET /v1/things/{}", a page address, or "TEXT settings.title".
+ * `copy` identifies interface text by its words, so text that only moved can be recognised.
+ */
+export type Item = { id: string; summary?: string; notPublic?: boolean; copy?: string };
 
 const METHODS = new Set(["get", "post", "put", "patch", "delete"]);
 const NOT_PUBLIC = /^x-.*(not-?public|internal|private|hidden|unreleased)/i;

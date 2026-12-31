@@ -8,6 +8,7 @@ type Reply = string | number;
 let site: Record<string, Reply> = {};
 let server: ReturnType<typeof Bun.serve>;
 let dir = "";
+let requests: string[] = [];
 
 const spec = (paths: Record<string, object>) => JSON.stringify({ openapi: "3.1.0", paths });
 const op = (summary: string, extra = {}) => ({ summary, ...extra });
@@ -23,7 +24,9 @@ beforeAll(() => {
   server = Bun.serve({
     port: 0,
     fetch(req) {
-      const reply = site[new URL(req.url).pathname.slice(1)];
+      const name = new URL(req.url).pathname.slice(1);
+      requests.push(name);
+      const reply = site[name];
       if (typeof reply === "string") return new Response(reply);
       return new Response("no", { status: reply ?? 404 });
     },
@@ -59,9 +62,10 @@ beforeEach(() => {
 async function check(day: string) {
   const digest = join(dir, "digest.md");
   rmSync(digest, { force: true });
+  requests = [];
   const proc = Bun.spawn(
     ["bun", join(import.meta.dir, "../src/cli.ts"), "check", "--config", join(dir, "companies.json"),
-      "--state", join(dir, "state"), "--digest", digest, "--now", `${day}T12:00:00Z`],
+      "--state", join(dir, "state"), "--digest", digest, "--cache", join(dir, "cache"), "--now", `${day}T12:00:00Z`],
     { stdout: "pipe", stderr: "pipe", env: { ...process.env, UNANNOUNCED_RETRY_MS: "1" } },
   );
   const [out, err, code] = await Promise.all([new Response(proc.stdout).text(), new Response(proc.stderr).text(), proc.exited]);
@@ -207,4 +211,104 @@ test("a top-level resource closes on its own name", async () => {
   site["changelog.md"] = `### June 28, 2026\n\nManage email suppressions. Read limits with the Account Usage API.\n\n${OLD_NEWS}`;
   await check("2026-06-28");
   expect(findings().map((f) => f.state)).toEqual(["announced", "announced"]);
+});
+
+// An app page that loads one script, which loads others from the same folder in the ways real bundlers write it.
+const message = (id: string, text: string) => `{id:"${id}",defaultMessage:"${text}"}`;
+const BASE_TEXT = [message("settings.profile.title", "Your profile"), message("settings.profile.save", "Save")];
+function app(chunk: string, name = "c1.aaaa1111") {
+  site["app"] = `<html><script src="/build/assets/main.${Bun.hash(name).toString(36)}.js"></script><script src="https://other.test/x.js"></script></html>`;
+  for (const key of Object.keys(site)) if (key.startsWith("build/")) delete site[key];
+  site[`build/assets/main.${Bun.hash(name).toString(36)}.js`] =
+    `import("./${name}.js");n=e=>77===e?\`assets/\${e}.bbbb2222.js\`:0;x="assets/style.dddd4444.js";s="punctuation.definition.block.js"`;
+  site[`build/assets/${name}.js`] = chunk;
+  site["build/assets/77.bbbb2222.js"] = `r="/settings/profile";m="gpt-5-mini"`;
+  site["build/assets/style.dddd4444.js"] = `[${BASE_TEXT.join()}]`;
+}
+async function appCompany() {
+  app("x=1");
+  writeFileSync(
+    join(dir, "companies.json"),
+    JSON.stringify([{ id: "acme-app", name: "Acme app", specs: [], sitemaps: [], scripts: [`${server.url}app`], announcements: [`${server.url}changelog.md`] }]),
+  );
+  const first = await check("2026-06-01");
+  expect(first.log).toContain("Nothing new");
+  expect(first.code).toBe(0);
+  expect(findings()).toEqual([]);
+  expect(requests.some((r) => r.includes("punctuation"))).toBe(false);
+}
+const VAULT = [message("settings.vault.title", "Secret vault"), message("settings.vault.add", "Add a \\u201csecret\\u201d"), message("settings.vault.empty", "No secrets yet")];
+
+test("new interface text, page paths, models and flags in scripts are reported", async () => {
+  await appCompany();
+  app(`[${VAULT.join()}];p="/settings/vault/\${encodeURIComponent(e.id)}";m="gpt-9-zebra";d="gpt-9-zebra-2026-06-01";k="gpt-5-mini-2026-06-01";f("vault_sharing_enabled")`, "c2.cccc3333");
+  const run = await check("2026-06-02");
+  expect(findings().map((f) => f.key).sort()).toEqual([
+    "FLAG vault_sharing_enabled", "MODEL gpt-9-zebra", "PATH /settings/vault", "TEXT settings.vault",
+  ]);
+  expect(run.digest).toContain("Secret vault");
+  expect(run.digest).toContain("Add a \u201csecret\u201d");
+  // Files already read keep their names, so they are not downloaded again.
+  expect(requests).not.toContain("build/assets/77.bbbb2222.js");
+  expect((await check("2026-06-03")).digest).toBe("");
+
+  site["changelog.md"] = `### June 9, 2026\n\nMeet GPT-9 Zebra. Share a vault from Settings.\n\n${OLD_NEWS}`;
+  await check("2026-06-09");
+  const state = Object.fromEntries(findings().map((f) => [f.key, f.state]));
+  expect(state["MODEL gpt-9-zebra"]).toBe("announced");
+  expect(state["FLAG vault_sharing_enabled"]).toBe("unannounced");
+});
+
+test("reworded labels and text that only moved are not reported", async () => {
+  await appCompany();
+  app(`[${message("settings.profile.hint", "Shown to your team")},${message("account.card.a", "Your profile")},${message("account.card.b", "Save")}]`, "c3.eeee5555");
+  await check("2026-06-02");
+  expect(findings()).toEqual([]);
+});
+
+test("a feature that arrives a few strings at a time is reported once there is enough of it", async () => {
+  await appCompany();
+  app(`[${VAULT.slice(0, 2).join()}]`, "c4.ffff6666");
+  await check("2026-06-02");
+  expect(findings()).toEqual([]);
+  app(`[${VAULT.join()}]`, "c5.abab7777");
+  await check("2026-06-03");
+  expect(findings().map((f) => f.key)).toEqual(["TEXT settings.vault"]);
+});
+
+test("text that leaves the scripts does not count as withdrawn, because sites serve several builds at once", async () => {
+  await appCompany();
+  app(`[${VAULT.join()}]`, "c6.cdcd8888");
+  await check("2026-06-02");
+  app("x=2", "c7.efef9999");
+  expect((await check("2026-06-03")).digest).toBe("");
+  expect(findings()[0].state).toBe("unannounced");
+});
+
+test("a script that fails to load records nothing for that site", async () => {
+  await appCompany();
+  app(`[${VAULT.join()}]`, "c8.adad1234");
+  site["build/assets/style.dddd4444.js"] = `[${BASE_TEXT.join()}]`;
+  site["build/assets/c8.adad1234.js"] = 503;
+  const bad = await check("2026-06-02");
+  expect(bad.log).toContain("c8.adad1234.js");
+  expect(findings()).toEqual([]);
+});
+
+test("ordinary words from interface text ids do not close a finding, but a product name does", async () => {
+  await appCompany();
+  const group = (id: string) => ["a", "b", "c"].map((k) => message(`${id}.${k}`, `${id} ${k}`)).join();
+  app(`[${group("taxPrep.header")},${group("settings.calculator")},${group("settings.moonrise")}]`, "d1.aaaa4321");
+  site["changelog.md"] = `### June 2, 2026\n\nAdded refreshed authentication headers. The chat now opens a calculator faster. Try Moonrise today.\n\n${OLD_NEWS}`;
+  await check("2026-06-02");
+  expect(Object.fromEntries(findings().map((f) => [f.key, f.state]))).toEqual({
+    "TEXT taxPrep.header": "unannounced", "TEXT settings.calculator": "unannounced", "TEXT settings.moonrise": "announced",
+  });
+});
+
+test("many new strings directly inside an existing group are reported together", async () => {
+  await appCompany();
+  app(`[${Array.from({ length: 12 }, (_, i) => message(`settings.profile.badge${i}`, `Badge number ${i}`)).join()}]`, "d2.bbbb4321");
+  await check("2026-06-02");
+  expect(findings().map((f) => [f.key, f.items.length])).toEqual([["TEXT settings.profile.*", 12]]);
 });

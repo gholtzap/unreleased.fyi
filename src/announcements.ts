@@ -108,6 +108,8 @@ const VAGUE = new Set(
 /** Where something lives, not what it is. */
 const SCOPES = new Set("organization organizations project projects workspace workspaces account accounts".split(" "));
 export const isVague = (word: string) => VAGUE.has(word) || word.length < 4;
+/** Parts of a screen. Interface text ids often end with one: "taxPrep.header". */
+const UI_PARTS = new Set("header footer title subtitle body modal dialog banner card button menu panel page section row label tooltip toast form list table tab tabs sidebar nav".split(" "));
 const SKIP = new Set("the a an and or of for to in on with your how from by is new".split(" "));
 
 /** What a new method on an existing path would be called in a sentence. */
@@ -115,6 +117,9 @@ const VERBS: Record<string, string> = {
   GET: "get|retrieve|list|read|view", POST: "create|add|update|edit|change", PUT: "update|replace|set|change",
   PATCH: "update|edit|rename|change|modify", DELETE: "delete|remove|revoke",
 };
+const quoteAt = (text: string, m: RegExpMatchArray) =>
+  text.slice(Math.max(0, m.index! - 60), m.index! + m[0].length + 60)
+    .replace(/\]\([^)\s]*\)?/g, "]").replace(/[\[\]*|`#]/g, "").replace(/\s+/g, " ").trim();
 /** This close to the first sighting, one shared word is enough. Later, it is usually a coincidence. */
 const NEAR_DAYS = 3;
 
@@ -124,11 +129,18 @@ const NEAR_DAYS = 3;
  * match hides a real finding while a missed one only leaves it on the list.
  */
 export function findMention(key: string, firstSeen: string, entries: Entry[]): { date: string; quote: string } | null {
-  const method = key.match(/^([A-Z]+) /)?.[1];
-  const isPage = key.startsWith("http");
-  const path = key.replace(/^[A-Z]+ /, "").replace(/^https?:\/\/[^/]+/, "");
+  const [, tag] = key.match(/^([A-Z]+) /) ?? [];
+  const method = tag && tag in VERBS ? tag : undefined;
+  const isPage = key.startsWith("http") || tag === "PATH" || tag === "TEXT";
+  let path = key.replace(/^[A-Z]+ /, "");
+  if (tag === "TEXT") path = `/${path.replace(/\.\*?/g, "/")}`;
+  if (tag === "FLAG") path = `/${path.replace(/(_ui)?_[a-z]+$/, "")}`;
+  path = path.replace(/^https?:\/\/[^/]+/, "");
   const segments = path.split("/").filter((s) => s && s !== "{}" && s !== "*" && !/^v\d/.test(s));
   while (segments.length > 1 && /^(get|list|create|update|delete)$/.test(segments.at(-1)!)) segments.pop();
+  if (tag === "TEXT") while (segments.length > 1 && words(segments.at(-1)!).every((w) => UI_PARTS.has(w))) segments.pop();
+  // Names in code are everyday words more often than names in an address, so they need better evidence.
+  const isCode = tag === "PATH" || tag === "TEXT" || tag === "FLAG";
   const last = segments.at(-1);
   if (!last) return null;
   const useful = (s: string | undefined) => words(s ?? "").filter((w) => !SKIP.has(w));
@@ -136,6 +148,12 @@ export function findMention(key: string, firstSeen: string, entries: Entry[]): {
   const near = "(?:(?![.!?]\\s|\\n).){1,60}?";
   const phrase = (parts: string[], gap: string) => new RegExp(`(?<![a-z0-9])${parts.join(gap)}(?![a-z0-9])`, "i");
 
+  if (tag === "MODEL") {
+    // "gpt-9-zebra" is written "GPT-9 Zebra" in prose. A longer version number is a different model.
+    const name = new RegExp(`(?<![\\w.-])${last.split(/[-.]/).map(escape).join("[\\s.-]")}(?![\\w]|[.-]\\d)`, "i");
+    const entry = entries.find((e) => name.test(e.text));
+    return entry ? { date: entry.date, quote: quoteAt(entry.text, entry.text.match(name)!) } : null;
+  }
   const strong: RegExp[] = [];
   const weak: RegExp[] = [];
   const tail = segments.slice(segments.slice(-2).some((s) => words(s).every(isVague)) ? -3 : -2);
@@ -145,22 +163,24 @@ export function findMention(key: string, firstSeen: string, entries: Entry[]): {
     if (name.length) strong.push(phrase([`(?:${VERBS[method] ?? method})(?:s|d|ed|ing)?`, noun], "\\W+(?:\\w+\\W+){0,2}?"));
   } else {
     if (tail.length > 1) strong.push(new RegExp(`${tail.map(escape).join("(?:/[^/\\s]*)?/")}(?![\\w-])`, "i"));
-    const parent = useful(segments.at(-2)).filter((w) => !VAGUE.has(w) && !SCOPES.has(w)).map(wordPattern);
+    // "chatgpt.tasks": the first part is an area of the app, which nearly every entry mentions.
+    const parent = (tag === "TEXT" && segments.length === 2 ? [] : useful(segments.at(-2))).filter((w) => !VAGUE.has(w) && !SCOPES.has(w)).map(wordPattern);
     const topLevel = segments.length === 1;
     const distinctive = name.filter((w) => !isVague(w)).length;
-    if (name.length > 1 && distinctive) strong.push(phrase(name.map(wordPattern), isPage ? "\\W+(?:\\w+\\W+){0,4}?" : "[\\s_-]+"));
+    if (name.length > 1 && distinctive) strong.push(phrase(name.map(wordPattern), isPage && !isCode ? "\\W+(?:\\w+\\W+){0,4}?" : "[\\s_-]+"));
     if (name.length && parent.length) strong.push(phrase([noun, ...parent], near), phrase([...parent, noun], near));
     if (distinctive || (topLevel && name.length)) strong.push(phrase([noun, "(?:api|endpoint)s?"], "\\s+"));
-    if (distinctive && noun) ((isPage || topLevel) && name[0]!.length > 5 ? strong : weak).push(phrase([noun], ""));
+    if (isCode) {
+      // "Daybreak" is a product. "headers" is a word.
+      if (distinctive && name.length === 1) strong.push(new RegExp(`(?<![A-Za-z0-9])${name[0]![0]!.toUpperCase()}${noun.slice(1)}(?![A-Za-z0-9])`));
+    } else if (distinctive && noun) ((isPage || topLevel) && name[0]!.length > 5 ? strong : weak).push(phrase([noun], ""));
   }
   for (const entry of entries) {
     const isNear = Math.abs(Date.parse(entry.date) - Date.parse(firstSeen)) <= NEAR_DAYS * 86_400_000;
     for (const pattern of isNear ? [...strong, ...weak] : strong) {
       const m = entry.text.match(pattern);
       if (!m) continue;
-      const quote = entry.text.slice(Math.max(0, m.index! - 60), m.index! + m[0].length + 60)
-        .replace(/\]\([^)\s]*\)?/g, "]").replace(/[\[\]*|`#]/g, "").replace(/\s+/g, " ").trim();
-      return { date: entry.date, quote };
+      return { date: entry.date, quote: quoteAt(entry.text, m) };
     }
   }
   return null;

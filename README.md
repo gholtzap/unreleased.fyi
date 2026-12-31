@@ -1,8 +1,8 @@
 # Unannounced
 
-Finds endpoints and pages that companies have published but not announced.
+Finds endpoints, pages and features that companies have published but not announced.
 
-Every six hours it reads each company's API spec and sitemap. If something new appears and the changelog does not mention it, it opens an issue. When the changelog does mention it, the finding closes with the number of days it was early.
+Every six hours it reads each company's API spec and sitemap. For ChatGPT, the OpenAI Platform, the Claude Platform and Cursor it also reads the scripts their sites send to a visitor who is not signed in. If something new appears and the changelog does not mention it, it opens an issue. When the changelog does mention it, the finding closes with the number of days it was early.
 
 Example: Stripe's `/v2/billing/contracts` appeared in its public spec on 25 June 2026. The changelog announced the Contracts API on 16 December, 174 days later.
 
@@ -20,6 +20,15 @@ The schedule runs on this Mac: `scripts/install.sh` sets it up, and `~/Library/L
 
 Add a company in `companies.json`. The first read records what already exists and reports nothing.
 
+## What it takes from scripts
+
+- **Interface text**, grouped by feature. It takes at least three new strings to make a finding. Reworded labels and text that only moved are left out.
+- **Page paths**, **model names** and **flags** with readable names.
+
+Script findings are weaker evidence than a spec. Text can belong to a test, an old feature or something that never ships. They are never marked withdrawn, because sites serve several builds at once.
+
+Scripts are remembered in `.cache/`, so only new files are downloaded. Raise `VERSION` in `src/scripts.ts` after changing what is extracted.
+
 ## What the results mean
 
 - **Unannounced** means the changelog does not name it. It may still have a public docs page, and the report says so when it finds one.
@@ -29,8 +38,8 @@ Add a company in `companies.json`. The first read records what already exists an
 
 ## Rules
 
-- It reads public files only. It never calls the endpoints it finds and never sends credentials.
-- If any part of a company's sitemap, spec or changelog cannot be read, nothing is recorded for that company until the next run.
+- It reads public files only, and leaves out sites that refuse automated visitors, such as `claude.ai`. It never calls the endpoints it finds and never sends credentials.
+- If any part of a company's sitemap, spec, scripts or changelog cannot be read, nothing is recorded for that company until the next run.
 - After four unreadable checks in a row, about a day, it opens an issue saying so.
 
 State lives in `state/`, so Git history shows when each item appeared. The rules for how a finding changes are at the top of `src/findings.ts`.

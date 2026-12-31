@@ -13,6 +13,7 @@ import type { Item, Kind } from "./sources";
  * | withdrawn   | an item returns                | unannounced |
  * | withdrawn   | changelog names it             | announced   |
  *
+ * Items in scripts are never withdrawn, because sites serve several builds at once.
  * "announced" is final. All changes go through `advance`.
  */
 type Base = {
@@ -39,6 +40,8 @@ const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - D
 const shiftDays = (day: string, n: number) => new Date(Date.parse(day) + n * DAY).toISOString().slice(0, 10);
 /** Changelogs sometimes run a little ahead of the spec. Older mentions are about something else. */
 const LOOK_BACK_DAYS = 45;
+/** Fewer new strings than this is a small wording change. They wait until there are enough. */
+const MIN_STRINGS = 3;
 /** More new siblings than this is one bulk change, not many features. */
 const MAX_SIBLINGS = 6;
 
@@ -65,7 +68,7 @@ function sharedPrefix(items: Item[]): string {
 }
 
 /** Groups new items under the shortest address that did not exist before. */
-export function groupNew(added: Item[], known: Iterable<string>): Map<string, Item[]> {
+export function groupNew(added: Item[], known: Iterable<string>, collapse = false): Map<string, Item[]> {
   const old = new Set<string>();
   const oldPaths = new Set<string>();
   for (const id of known) {
@@ -89,12 +92,59 @@ export function groupNew(added: Item[], known: Iterable<string>): Map<string, It
   }
   const siblings = Map.groupBy(groups.keys(), (key) => key.slice(0, key.lastIndexOf("/")));
   for (const [parent, keys] of siblings) {
-    if (keys.length <= MAX_SIBLINGS || !keys.every((k) => k.startsWith("http"))) continue;
+    if (keys.length <= MAX_SIBLINGS || !(collapse || keys.every((k) => k.startsWith("http")))) continue;
     const items = keys.flatMap((k) => groups.get(k)!);
     for (const k of keys) groups.delete(k);
     groups.set(`${parent}/*`, items);
   }
   return groups;
+}
+
+/** Picks the strings that say most: plain sentences first, without placeholders, and short enough to scan. */
+function quoteTexts(texts: string[]): string {
+  const plain = texts.filter((t) => !/[{}<>]/.test(t));
+  return (plain.length ? plain : texts)
+    .sort((a, b) => b.length - a.length)
+    .slice(0, 4)
+    .map((t) => `"${t.length > 110 ? `${t.slice(0, 107).trimEnd()}...` : t}"`)
+    .join(", ");
+}
+
+const asPath = (id: string) => `/${id.slice(5).replaceAll(".", "/")}`;
+
+/** Groups what is new in a site's scripts. `waiting` holds text that is too little to report yet. */
+function groupCode(added: Item[], known: Set<string>): { groups: Map<string, Item[]>; waiting: Set<string> } {
+  const groups = new Map<string, Item[]>();
+  const waiting = new Set<string>();
+  for (const item of added) if (item.id.startsWith("FLAG ")) groups.set(item.id, [item]);
+  // "gpt-9-zebra-2027-01-01" is a copy of "gpt-9-zebra", not another model.
+  for (const item of added.filter((i) => i.id.startsWith("MODEL "))) {
+    const key = item.id.replace(/(-20\d\d-\d\d-\d\d|-shared|-long-context|-latest)+$/, "");
+    if (key === item.id || !known.has(key)) groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+
+  const ofType = (type: string) => [...known].filter((id) => id.startsWith(`${type} `));
+  const paths = added.filter((i) => i.id.startsWith("PATH "));
+  for (const [key, items] of groupNew(paths, ofType("PATH"), true)) {
+    // "/settings" is not new when "/settings/profile" was already there.
+    if (!key.startsWith("PATH ") && !ofType("PATH").some((id) => id.startsWith(`PATH ${key}/`))) groups.set(`PATH ${key}`, items);
+  }
+
+  const texts = added.filter((i) => i.id.startsWith("TEXT ") && !known.has(`COPY ${i.copy}`));
+  const byPath = new Map(texts.map((i) => [asPath(i.id), i]));
+  const asItems = [...byPath.keys()].map((id) => ({ id }));
+  const oldPaths = new Set(ofType("TEXT").map(asPath));
+  for (const [key, found] of groupNew(asItems, oldPaths, true)) {
+    // One new string in an existing group is an edit, not a feature.
+    if (byPath.has(key)) {
+      if (![...oldPaths].some((p) => p.startsWith(`${key.slice(0, key.lastIndexOf("/"))}/`))) waiting.add(byPath.get(key)!.id);
+      continue;
+    }
+    const items = found.map((i) => byPath.get(i.id)!);
+    if (items.length < MIN_STRINGS) for (const i of items) waiting.add(i.id);
+    else groups.set(`TEXT ${key.slice(1).replaceAll("/", ".")}`, items);
+  }
+  return { groups, waiting };
 }
 
 /** Finds a page with the feature's name as one part of its address, so readers can tell "quiet" from "secret". */
@@ -127,14 +177,14 @@ export type Observation = {
 };
 
 /** The only place a finding is created or changes state. Running it twice on the same input changes nothing. */
-export function advance(findings: Finding[], seen: Observation): { findings: Finding[]; changes: Change[] } {
+export function advance(findings: Finding[], seen: Observation): { findings: Finding[]; changes: Change[]; waiting: Set<string> } {
   const { company, kind, day } = seen;
   const visible = seen.entries.filter((e) => e.date <= day);
   const changes: Change[] = [];
   const present = new Set(seen.present.map((i) => i.id));
   const recent = (firstSeen: string) => visible.filter((e) => e.date >= shiftDays(firstSeen, -LOOK_BACK_DAYS));
   const announce = (base: Base) => {
-    const mention = findMention(base.key, base.firstSeen, recent(base.firstSeen));
+    const mention = findMention(base.key, base.firstSeen, base.key.startsWith("MODEL ") ? visible : recent(base.firstSeen));
     return mention && {
       ...base,
       state: "announced" as const,
@@ -155,7 +205,7 @@ export function advance(findings: Finding[], seen: Observation): { findings: Fin
       return announced;
     }
     const here = base.items.some((id) => present.has(id));
-    if (state === "unannounced" && !here) {
+    if (state === "unannounced" && !here && kind !== "code") {
       const withdrawn: Finding = { ...base, state: "withdrawn", withdrawnOn: day };
       changes.push({ type: "withdrawn", finding: withdrawn });
       return withdrawn;
@@ -168,16 +218,18 @@ export function advance(findings: Finding[], seen: Observation): { findings: Fin
     return docs === stored.docs ? finding : { ...finding, docs };
   });
 
-  for (const [key, items] of groupNew(seen.added, seen.known)) {
+  const { groups, waiting } = kind === "code" ? groupCode(seen.added, seen.known) : { groups: groupNew(seen.added, seen.known), waiting: new Set<string>() };
+  for (const [key, items] of groups) {
     const open = next.findIndex(
-      (f) => f.company === company && f.kind === kind && f.state !== "announced" && (key === f.key || key.startsWith(`${f.key}/`) || items.every((i) => f.items.includes(i.id))),
+      (f) => f.company === company && f.kind === kind && f.state !== "announced" && (key === f.key || key.startsWith(`${f.key}/`) || key.startsWith(`${f.key}.`) || items.every((i) => f.items.includes(i.id))),
     );
     if (open >= 0) {
       const f = next[open]!;
       next[open] = { ...f, items: [...new Set([...f.items, ...items.map((i) => i.id)])].sort() };
       continue;
     }
-    const summary = items.find((i) => i.summary)?.summary;
+    const texts = [...new Set(items.flatMap((i) => i.summary ?? []))];
+    const summary = kind === "code" ? quoteTexts(texts) : texts[0];
     const docs = kind === "endpoint" ? findDocs(key, seen.pages) : undefined;
     const base: Base = {
       company, kind, key, firstSeen: day, items: items.map((i) => i.id).sort(),
@@ -193,5 +245,5 @@ export function advance(findings: Finding[], seen: Observation): { findings: Fin
       changes.push({ type: "found", finding: found });
     }
   }
-  return { findings: next, changes };
+  return { findings: next, changes, waiting };
 }
