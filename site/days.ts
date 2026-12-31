@@ -12,3 +12,12 @@ export function dayLabel(day: string, today: string): string {
   if (Date.parse(today) - Date.parse(day) === DAY) return "Yesterday";
   return shortDate(day, today);
 }
+
+/** Two days can both be "Today", for the reason above. */
+export const LEADING = 2;
+
+/** The days shown open: today's, or the newest one when today has none. Takes days from newest to oldest. */
+export function leadingDays(days: string[], today: string): string[] {
+  const current = days.filter((day) => dayLabel(day, today) === "Today");
+  return current.length ? current.slice(0, LEADING) : days.slice(0, 1);
+}
