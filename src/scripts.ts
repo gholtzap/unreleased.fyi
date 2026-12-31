@@ -1,11 +1,13 @@
 import { mkdir, rename } from "node:fs/promises";
 import { dirname } from "node:path";
-import { getText, mapLimit } from "./http";
+import { getText, mapLimit, PAUSE_MS } from "./http";
 import type { Item } from "./sources";
 
 /** Raise this when `extract` changes, so remembered files are read again. */
 const VERSION = 1;
 const MAX_FILES = 5000;
+/** Kept low on purpose. The first read of a large site takes a few minutes, and later reads only fetch new files. */
+const AT_ONCE = 2;
 type Script = { refs: string[]; items: Item[] };
 
 const unescape = (s: string) =>
@@ -81,6 +83,7 @@ export function scriptRefs(text: string, from: string): string[] {
 /**
  * Reads the scripts that a page gives to a visitor who is not signed in, and everything they load.
  * File names change when their content does, so a file that was read once is not downloaded again.
+ * After a failure, the next run continues from the files that were read.
  */
 export async function readScripts(pages: string[], cachePath: string): Promise<Item[]> {
   const saved = Bun.file(cachePath);
@@ -88,6 +91,11 @@ export async function readScripts(pages: string[], cachePath: string): Promise<I
   const old = cache?.version === VERSION ? cache.scripts : {};
   const scripts: Record<string, Script> = {};
   let missing = 0;
+  const save = async (all: Record<string, Script>) => {
+    await mkdir(dirname(cachePath), { recursive: true });
+    await Bun.write(`${cachePath}.tmp`, JSON.stringify({ version: VERSION, scripts: all }));
+    await rename(`${cachePath}.tmp`, cachePath);
+  };
 
   let next = new Set<string>();
   for (const page of pages) {
@@ -101,13 +109,17 @@ export async function readScripts(pages: string[], cachePath: string): Promise<I
   while (next.size) {
     const batch = [...next];
     if (Object.keys(scripts).length + batch.length > MAX_FILES) throw new Error(`${pages[0]}: more than ${MAX_FILES} scripts`);
-    const read = await mapLimit(batch, 12, async (url): Promise<Script | null> => {
+    const read = await mapLimit(batch, AT_ONCE, async (url): Promise<Script | null> => {
       if (old[url]) return old[url];
+      await Bun.sleep(PAUSE_MS);
       const text = await getText(url).catch((error: Error) => {
         if (error.message.endsWith("HTTP 404")) return null;
         throw error;
       });
-      return text === null ? null : { refs: scriptRefs(text, url), items: extract(text) };
+      return text === null ? null : (old[url] = { refs: scriptRefs(text, url), items: extract(text) });
+    }).catch(async (error) => {
+      await save(old);
+      throw error;
     });
     next = new Set();
     read.forEach((script, i) => {
@@ -120,9 +132,7 @@ export async function readScripts(pages: string[], cachePath: string): Promise<I
   // A few names in the code are not real files. Many missing files means a new version went out while we were reading.
   if (!count || missing > 5 + count * 0.03) throw new Error(`${pages[0]}: ${missing} of ${count + missing} scripts are missing`);
 
-  await mkdir(dirname(cachePath), { recursive: true });
-  await Bun.write(`${cachePath}.tmp`, JSON.stringify({ version: VERSION, scripts }));
-  await rename(`${cachePath}.tmp`, cachePath);
+  await save(scripts);
   const items = new Map<string, Item>();
   for (const script of Object.values(scripts)) for (const item of script.items) items.set(item.id, item);
   if (!items.size) throw new Error(`${pages[0]}: nothing readable in ${count} scripts`);

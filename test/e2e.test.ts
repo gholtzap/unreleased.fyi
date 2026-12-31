@@ -27,6 +27,7 @@ beforeAll(() => {
       const name = new URL(req.url).pathname.slice(1);
       requests.push(name);
       const reply = site[name];
+      if (reply === "challenge") return new Response("Just a moment...", { status: 429, headers: { "cf-mitigated": "challenge" } });
       if (typeof reply === "string") return new Response(reply);
       return new Response("no", { status: reply ?? 404 });
     },
@@ -311,4 +312,25 @@ test("many new strings directly inside an existing group are reported together",
   app(`[${Array.from({ length: 12 }, (_, i) => message(`settings.profile.badge${i}`, `Badge number ${i}`)).join()}]`, "d2.bbbb4321");
   await check("2026-06-02");
   expect(findings().map((f) => [f.key, f.items.length])).toEqual([["TEXT settings.profile.*", 12]]);
+});
+
+test("a site that refuses the reader is left alone, and the next run continues from what was read", async () => {
+  await appCompany();
+  app(`[${VAULT.join()}]`, "e1.aaaa8765");
+  const chunk = site["build/assets/e1.aaaa8765.js"] as string;
+  const later = Array.from({ length: 40 }, (_, i) => `part${i}.abcd${1000 + i}.js`);
+  site["build/assets/e1.aaaa8765.js"] = chunk + later.map((f) => `;import("./${f}")`).join("");
+  for (const f of later) site[`build/assets/${f}`] = "x=1";
+  site[`build/assets/${later[10]}`] = "challenge";
+  const refused = await check("2026-06-02");
+  expect(refused.log).toContain("refuses automated visitors");
+  expect(findings()).toEqual([]);
+  expect(requests.filter((r) => r.endsWith(later[10]!)).length).toBe(1);
+  expect(requests.some((r) => r.endsWith(later[20]!))).toBe(false);
+
+  site[`build/assets/${later[10]}`] = "x=1";
+  await check("2026-06-03");
+  expect(requests.some((r) => r.endsWith(later[2]!))).toBe(false);
+  expect(requests.some((r) => r.endsWith(later[20]!))).toBe(true);
+  expect(findings().map((f) => f.key)).toEqual(["TEXT settings.vault"]);
 });
