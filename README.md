@@ -33,7 +33,9 @@ Add a company in `companies.json`. The first read records what already exists an
 
 Today is open and every earlier day is one line that opens. When today has nothing, the newest day is open instead. The company menu can narrow the page to one or more companies. The chosen ones are part of the address, such as https://unreleased.fyi/#openai,stripe, so a view can be shared. Each finding is on the day it first appeared, under its own address. The page shows only what was recorded: addresses, dates, the company's own description of a single endpoint, and the changelog words that matched. A finding without a match has no label. It never says that something was announced, because a match only compares names.
 
-With a page served locally, `bun run check:ui` checks its layout. It stops at 5,000 elements, which the full page exceeds. Check smaller pages, each built from part of `findings.json`: `bun site/build.ts <output folder> <folder with findings.json>`.
+The page carries its findings as data and draws a day when someone opens it. The newest days come before the script and the older ones after it, so the page is ready before the whole file has arrived. Folded days hold their words as plain text, so searching the page still finds them.
+
+With a page served locally, `bun run check:ui` checks its layout.
 
 ## What it takes from scripts
 

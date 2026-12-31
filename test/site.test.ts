@@ -3,7 +3,8 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { dayLabel, leadingDays } from "../site/days";
+import { dayLabel, leadingDays, shortDate } from "../site/days";
+import { type Day, type Entry, full, row, words } from "../site/draw";
 import type { Finding } from "../src/findings";
 
 const findings: Finding[] = [
@@ -16,14 +17,20 @@ const findings: Finding[] = [
 
 let dir = "";
 let html = "";
-type Day = { day: string; text: string };
-let days: Day[] = [];
-let leads: Day[] = [];
-/** Each element of a class as its day and its text. */
-const read = (tag: string, name: string): Day[] => html.split(`<${tag} class="${name}" data-day="`).slice(1).map((part) => ({
-  day: part.slice(0, 10),
-  text: part.slice(part.indexOf(">") + 1).split(/<section|<div id="earlier"|<details class="day"|<script/)[0]!.replaceAll("<wbr>", "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
-}));
+type Shown = { day: string; text: string; html: string };
+let days: Shown[] = [];
+let leads: Shown[] = [];
+const part = (id: string) => html.match(new RegExp(`<script type="[^"]+" id="${id}">(.*?)</script>`, "s"))?.[1] ?? "";
+const visible = (drawn: string) => drawn.replaceAll("<wbr>", "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+/** Draws each day the way the page does, from what the page was sent. */
+function shown(draw: (entry: Entry) => string): Shown[] {
+  const names = [...html.matchAll(/<label>.*?<span>(.*?)<\/span>/g)].map(([, name]) => name);
+  const sent = `${part("newest")}\n${part("rest")}`.split("\n").filter(Boolean).map((line): Day => JSON.parse(line));
+  return (JSON.parse(part("days")) as [string][]).map(([day], i) => {
+    const drawn = (sent[i] ?? []).map(([company, entries]) => `${names[company]} ${entries.map(draw).join("")}`).join(" ");
+    return { day, text: visible(drawn), html: drawn };
+  });
+}
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "unannounced-site-"));
   writeFileSync(join(dir, "findings.json"), JSON.stringify(findings));
@@ -34,8 +41,8 @@ beforeAll(async () => {
   const run = Bun.spawn(["bun", join(import.meta.dir, "../site/build.ts"), join(dir, "out"), dir, join(dir, "companies.json")], { stderr: "pipe" });
   if (await run.exited) throw new Error(await new Response(run.stderr).text());
   html = readFileSync(join(dir, "out/index.html"), "utf8");
-  days = read("details", "day");
-  leads = read("section", "lead");
+  days = shown(row);
+  leads = shown(full);
 });
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 const on = (day: string) => days.find((d) => d.day === day)?.text ?? "";
@@ -60,7 +67,9 @@ test("a finding is named by its address, never by a description of one of its en
 
 test("a single endpoint keeps the company's own description, as plain text", () => {
   expect(on("2026-12-31")).toContain("DELETE /v1/agents/{} Delete &lt;b&gt;an&lt;/b&gt; agent Marked not public");
-  expect(html).not.toContain("<b>an</b>");
+  expect(days.map((d) => d.html).join()).not.toContain("<b>an</b>");
+  // The data is inside a script, which text from another site must not be able to end.
+  expect(part("newest")).not.toContain("<");
 });
 
 test("a changelog match shows its date and exact words, and claims nothing more", () => {
@@ -71,7 +80,7 @@ test("a changelog match shows its date and exact words, and claims nothing more"
 
 test("a finding without a match says nothing about it, and nothing is highlighted", () => {
   expect(html).not.toContain("No changelog match");
-  expect(html).not.toContain('<div class="status"></div>');
+  expect(days.map((d) => d.html).join()).not.toContain('<div class="status"></div>');
   expect(html).not.toContain("Highlighted");
   expect(html).not.toContain("--mark");
 });
@@ -102,9 +111,29 @@ test("the open day shows every address without a click, and folds only a long gr
   expect(open("2026-12-29")).toContain("GET /v1/zebras POST /v1/zebras At least one marked not public");
 });
 
-test("each company's newest days can be opened, so a filter always has one to show", () => {
-  expect(leads.map((d) => d.day)).toEqual(["2026-12-31", "2026-12-29", "2026-12-01"]);
-  expect(open("2026-12-01")).toContain("Globex GET /v1/lasers Removed Dec 29");
+test("the page is told how many findings each company has on each day", () => {
+  expect(JSON.parse(part("days"))).toEqual([["2026-12-31", 0, 2], ["2026-12-29", 0, 1, 1, 2], ["2026-12-01", 1, 1]]);
+});
+
+test("the newest days are sent before the script, and the others after it", () => {
+  expect(part("newest").split("\n")).toHaveLength(2);
+  expect(part("rest").split("\n")).toHaveLength(1);
+  expect(html.indexOf('id="newest"')).toBeLessThan(html.indexOf("<script>"));
+  expect(html.indexOf('id="rest"')).toBeGreaterThan(html.indexOf("<script>"));
+});
+
+test("a folded day can be searched for anything it shows", () => {
+  const searched = shown((entry) => ` ${words(entry)} `);
+  expect(searched[1]?.text).toContain("/v1/zebras GET /v1/zebras POST /v1/zebras At least one marked not public");
+  expect(searched[1]?.text).toContain("globex.test/moon Changelog match Dec 30 we went to the moon");
+});
+
+test("dates read as the browser would write them", () => {
+  for (let i = 0; i < 800; i++) {
+    const day = new Date(Date.UTC(2025, 0, 1) + i * 86_400_000).toISOString().slice(0, 10);
+    const options = { month: "short", day: "numeric", timeZone: "UTC" } as const;
+    expect([new Date(day).toLocaleDateString("en-US", options), new Date(day).toLocaleDateString("en-US", { ...options, year: "numeric" })]).toContain(shortDate(day, "2026-12-31"));
+  }
 });
 
 test("the open day is today's, or the newest one when today has nothing", () => {
