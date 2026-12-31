@@ -8974,5 +8974,15 @@
   "announcedOn": "2026-11-03",
   "leadDays": 0,
   "quote": "select Cloud from the environment selector. Where Copilot cloud tasks run When you run a GitHub Copilot cloud task thr"
+ },
+ {
+  "company": "cursor",
+  "kind": "page",
+  "key": "https://docs.grok.com/build/agents-window/models/grok-5-beta",
+  "firstSeen": "2026-12-31",
+  "items": [
+   "https://docs.grok.com/build/agents-window/models/grok-5-beta"
+  ],
+  "state": "unannounced"
  }
 ]
