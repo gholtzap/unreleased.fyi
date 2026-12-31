@@ -1,6 +1,7 @@
 import { mkdir, rename } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import type { Finding } from "./findings";
+import { type Finding, isFinding } from "./findings";
+import { type Check, isNumber, type Json, listOf, parseJson, recordOf } from "./json";
 
 /** State is plain files so that Git shows exactly what changed and when. */
 export class Store {
@@ -14,17 +15,21 @@ export class Store {
   saveKnown = (company: string, source: string, ids: Iterable<string>) =>
     this.write(this.knownPath(company, source), [...new Set(ids)].sort().join("\n") + "\n");
 
-  findings = () => this.json<Finding[]>("findings.json", []);
+  findings = () => this.json("findings.json", listOf(isFinding), []);
   saveFindings = (findings: Finding[]) => this.write(join(this.dir, "findings.json"), JSON.stringify(findings, null, 1) + "\n");
 
   /** Failed runs in a row, by company. */
-  failures = () => this.json<Record<string, number>>("failures.json", {});
+  failures = () => this.json("failures.json", recordOf(isNumber), {});
   saveFailures = (f: Record<string, number>) => this.write(join(this.dir, "failures.json"), JSON.stringify(f, null, 1) + "\n");
 
   private knownPath = (company: string, source: string) => join(this.dir, "known", company, `${source}.txt`);
-  private async json<T>(name: string, empty: T): Promise<T> {
-    const file = Bun.file(join(this.dir, name));
-    return (await file.exists()) ? ((await file.json()) as T) : empty;
+  private async json<T extends Json>(name: string, check: Check<T>, empty: T): Promise<T> {
+    const path = join(this.dir, name);
+    const file = Bun.file(path);
+    if (!(await file.exists())) return empty;
+    const saved = parseJson(await file.text());
+    if (!check(saved)) throw new Error(`${path}: the saved data does not have the expected fields`);
+    return saved;
   }
   private async write(path: string, text: string) {
     await mkdir(dirname(path), { recursive: true });

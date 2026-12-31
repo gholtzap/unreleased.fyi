@@ -1,6 +1,7 @@
 import { mkdir, rename } from "node:fs/promises";
 import { dirname } from "node:path";
-import { getText, mapLimit, PAUSE_MS } from "./http";
+import { getText, getTextIfFound, mapLimit, PAUSE_MS } from "./http";
+import { isBoolean, isNumber, isString, listOf, optional, parseJson, recordOf, shape } from "./json";
 import type { Item } from "./sources";
 
 /** Raise this when `extract` changes, so remembered files are read again. */
@@ -9,10 +10,25 @@ const MAX_FILES = 5000;
 /** Kept low on purpose. The first read of a large site takes a few minutes, and later reads only fetch new files. */
 const AT_ONCE = 2;
 type Script = { refs: string[]; items: Item[] };
+type Cache = { version: number; scripts: Record<string, Script> };
+const isCache = shape<Cache>({
+  version: isNumber,
+  scripts: recordOf(shape<Script>({
+    refs: listOf(isString),
+    items: listOf(shape<Item>({ id: isString, summary: optional(isString), notPublic: optional(isBoolean), copy: optional(isString) })),
+  })),
+});
+/** What earlier runs read. Nothing, when the file is from another version. */
+async function readCache(path: string): Promise<Record<string, Script>> {
+  const file = Bun.file(path);
+  if (!(await file.exists())) return {};
+  const cache = parseJson(await file.text());
+  return isCache(cache) && cache.version === VERSION ? cache.scripts : {};
+}
 
 const unescape = (s: string) =>
-  s.replace(/\\u\{?([0-9a-fA-F]{2,6})\}?/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/\\x([0-9a-fA-F]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+  s.replace(/\\u\{?([0-9a-fA-F]{2,6})\}?/g, (_: string, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/\\x([0-9a-fA-F]{2})/g, (_: string, hex: string) => String.fromCharCode(parseInt(hex, 16)))
     .replace(/\\n/g, " ").replace(/\\(.)/g, "$1").replace(/\s+/g, " ").trim();
 
 const TEXT_ID = "[\\w-]+(?:\\.[\\w-]+)+";
@@ -32,9 +48,9 @@ const pathId = (path: string) =>
 function manifestPaths(text: string): string[] {
   if (!/__reactRouterManifest\s*=/.test(text)) return [];
   const value = `(?:["']([^"']*)["']|undefined|null)`;
-  const routes = new Map<string, { parent?: string; path: string }>();
-  for (const m of text.matchAll(new RegExp(`["']?id["']?:["']([^"']+)["'],["']?parentId["']?:${value},["']?path["']?:${value}`, "g"))) {
-    routes.set(m[1]!, { parent: m[2], path: m[3] ?? "" });
+  const routes = new Map<string, { parent: string | undefined; path: string }>();
+  for (const [, id = "", parent, path = ""] of text.matchAll(new RegExp(`["']?id["']?:["']([^"']+)["'],["']?parentId["']?:${value},["']?path["']?:${value}`, "g"))) {
+    routes.set(id, { parent, path });
   }
   const full = (id: string | undefined, depth = 0): string => {
     const route = id === undefined ? undefined : routes.get(id);
@@ -49,12 +65,14 @@ export function extract(text: string): Item[] {
     const copy = unescape(raw);
     if (copy) items.set(`TEXT ${id}`, { id: `TEXT ${id}`, summary: copy.slice(0, 160), copy: Bun.hash(copy.toLowerCase()).toString(36) });
   };
-  for (const m of text.matchAll(MESSAGE)) message(m[1]!, m[2] ?? m[3] ?? m[4] ?? "");
-  for (const m of text.matchAll(MESSAGE_REVERSED)) message(m[4]!, m[1] ?? m[2] ?? m[3] ?? "");
-  const add = (id: string) => items.has(id) || items.set(id, { id });
-  for (const m of text.matchAll(MODEL)) add(`MODEL ${m[1]!.replace(/\.+$/, "")}`);
-  for (const m of text.matchAll(FLAG)) add(`FLAG ${m[1]}`);
-  for (const path of [...[...text.matchAll(PATH)].map((m) => m[1]!), ...manifestPaths(text)]) {
+  for (const [, id = "", a, b, c] of text.matchAll(MESSAGE)) message(id, a ?? b ?? c ?? "");
+  for (const [, a, b, c, id = ""] of text.matchAll(MESSAGE_REVERSED)) message(id, a ?? b ?? c ?? "");
+  const add = (id: string) => {
+    if (!items.has(id)) items.set(id, { id });
+  };
+  for (const [, name = ""] of text.matchAll(MODEL)) add(`MODEL ${name.replace(/\.+$/, "")}`);
+  for (const [, name = ""] of text.matchAll(FLAG)) add(`FLAG ${name}`);
+  for (const path of [...[...text.matchAll(PATH)].flatMap((m) => m[1] ?? []), ...manifestPaths(text)]) {
     if (path.length > 2 && path.length < 140 && !NOT_A_PAGE.test(path)) add(pathId(path));
   }
   return [...items.values()];
@@ -67,16 +85,16 @@ export function scriptRefs(text: string, from: string): string[] {
   const add = (written: string) => {
     const name = written.replace(/^\.?\//, "");
     const parts = name.split("/");
-    const file = parts.pop()!;
+    const file = parts.pop() ?? "";
     // "static/chunks/a.js" belongs to "/_next/static/chunks/". A path that ends elsewhere is something else.
     if (parts.length && !folder.pathname.endsWith(`/${parts.join("/")}/`)) return;
     // Built files carry a hash. "punctuation.definition.block.js" is a name from a code highlighter.
     const pieces = file.slice(0, -3).split(".");
-    const built = pieces.length === 1 ? /^[\w~-]{8,}$/.test(pieces[0]!) : pieces.some((p) => /^[\w~-]{6,}$/.test(p) && /\d/.test(p));
+    const built = pieces.length === 1 ? pieces.every((p) => /^[\w~-]{8,}$/.test(p)) : pieces.some((p) => /^[\w~-]{6,}$/.test(p) && /\d/.test(p));
     if (built) refs.add(new URL(file, folder).href);
   };
-  for (const m of text.matchAll(/["'`]([^"'`()\s<>=,${}]*\.js)["'`]/g)) add(m[1]!);
-  for (const m of text.matchAll(/(\d+)===?\w+\?["'`][^"'`]*?\$\{\w+\}([\w.~-]*\.js)["'`]/g)) add(`${m[1]}${m[2]}`);
+  for (const [, name = ""] of text.matchAll(/["'`]([^"'`()\s<>=,${}]*\.js)["'`]/g)) add(name);
+  for (const [, number = "", rest = ""] of text.matchAll(/(\d+)===?\w+\?["'`][^"'`]*?\$\{\w+\}([\w.~-]*\.js)["'`]/g)) add(`${number}${rest}`);
   return [...refs];
 }
 
@@ -86,9 +104,7 @@ export function scriptRefs(text: string, from: string): string[] {
  * After a failure, the next run continues from the files that were read.
  */
 export async function readScripts(pages: string[], cachePath: string): Promise<Item[]> {
-  const saved = Bun.file(cachePath);
-  const cache = (await saved.exists()) ? ((await saved.json()) as { version: number; scripts: Record<string, Script> }) : null;
-  const old = cache?.version === VERSION ? cache.scripts : {};
+  const old = await readCache(cachePath);
   const scripts: Record<string, Script> = {};
   let missing = 0;
   const save = async (all: Record<string, Script>) => {
@@ -97,11 +113,29 @@ export async function readScripts(pages: string[], cachePath: string): Promise<I
     await rename(`${cachePath}.tmp`, cachePath);
   };
 
+  const readOne = async (url: string): Promise<{ url: string; script: Script | null }> => {
+    if (old[url]) return { url, script: old[url] };
+    await Bun.sleep(PAUSE_MS);
+    const text = await getTextIfFound(url);
+    if (text === null) return { url, script: null };
+    const script = { refs: scriptRefs(text, url), items: extract(text) };
+    old[url] = script;
+    return { url, script };
+  };
+  const readBatch = async (batch: string[]) => {
+    try {
+      return await mapLimit(batch, AT_ONCE, readOne);
+    } catch (error) {
+      await save(old);
+      throw error;
+    }
+  };
+
   let next = new Set<string>();
   for (const page of pages) {
     const html = await getText(page);
     const found = [...html.matchAll(/["'(=]((?:https?:\/\/|\/)[^"'()\s<>\\]*?\.js)(?:\?[^"'\s\\]*)?\\?["')]/g)]
-      .map((m) => new URL(m[1]!, page))
+      .map(([, address = ""]) => new URL(address, page))
       .filter((u) => u.host === new URL(page).host && !/\/(?:cdn-cgi|sentinel|analytics)\//.test(u.pathname));
     if (!found.length) throw new Error(`${page}: no scripts found`);
     for (const u of found) next.add(u.origin + u.pathname);
@@ -109,24 +143,13 @@ export async function readScripts(pages: string[], cachePath: string): Promise<I
   while (next.size) {
     const batch = [...next];
     if (Object.keys(scripts).length + batch.length > MAX_FILES) throw new Error(`${pages[0]}: more than ${MAX_FILES} scripts`);
-    const read = await mapLimit(batch, AT_ONCE, async (url): Promise<Script | null> => {
-      if (old[url]) return old[url];
-      await Bun.sleep(PAUSE_MS);
-      const text = await getText(url).catch((error: Error) => {
-        if (error.message.endsWith("HTTP 404")) return null;
-        throw error;
-      });
-      return text === null ? null : (old[url] = { refs: scriptRefs(text, url), items: extract(text) });
-    }).catch(async (error) => {
-      await save(old);
-      throw error;
-    });
+    const read = await readBatch(batch);
     next = new Set();
-    read.forEach((script, i) => {
-      if (script) scripts[batch[i]!] = script;
+    for (const { url, script } of read) {
+      if (script) scripts[url] = script;
       else missing++;
-    });
-    for (const script of read) for (const ref of script?.refs ?? []) if (!(ref in scripts) && !batch.includes(ref)) next.add(ref);
+    }
+    for (const { script } of read) for (const ref of script?.refs ?? []) if (!(ref in scripts) && !batch.includes(ref)) next.add(ref);
   }
   const count = Object.keys(scripts).length;
   // A few names in the code are not real files. Many missing files means a new version went out while we were reading.

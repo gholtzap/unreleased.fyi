@@ -10,15 +10,14 @@ export function describe(f: Finding): string {
   if (f.kind === "code") {
     const [, tag = "", name = ""] = f.key.match(/^([A-Z]+) (.*)/) ?? [];
     const count = f.items.length > 1 ? ` (${plural(f.items.length, tag === "TEXT" ? "string" : "path")})` : "";
-    return `- ${NAMES[tag]} \`${name}\`${count}${f.summary ? `: ${f.summary}` : ""}`.replace(/([^.!?])$/, "$1.");
+    return `- ${NAMES[tag] ?? "Script"} \`${name}\`${count}${f.summary ? `: ${f.summary}` : ""}`.replace(/([^.!?])$/, "$1.");
   }
   const what = f.items.length === 1 ? `\`${f.items[0]}\`` : `\`${f.key}\` (${plural(f.items.length, f.kind)})`;
-  const notes = [
-    f.summary,
-    f.notPublic && "It is marked not public in the company's own spec.",
-    f.docs && `A public page may cover it: ${f.docs}`,
-  ].filter(Boolean);
-  return `- ${[what, ...notes].map((s) => (/[.!?]$/.test(s as string) ? s : `${s}.`)).join(" ")}`;
+  const parts = [what];
+  if (f.summary) parts.push(f.summary);
+  if (f.notPublic) parts.push("It is marked not public in the company's own spec.");
+  if (f.docs) parts.push(`A public page may cover it: ${f.docs}`);
+  return `- ${parts.map((s) => (/[.!?]$/.test(s) ? s : `${s}.`)).join(" ")}`;
 }
 
 export function digest(changes: Change[], companies: Company[]): string {

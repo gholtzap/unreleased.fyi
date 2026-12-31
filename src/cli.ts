@@ -57,10 +57,12 @@ switch (positionals[0]) {
     }
     break;
   }
-  case "backfill":
-    if (!values.company || !/^\d{4}-\d\d-\d\d$/.test(values.since ?? "")) throw new Error(USAGE);
-    await backfill(store, companies[0]!, values.since!);
+  case "backfill": {
+    const [company] = companies;
+    if (!values.company || !company || !values.since || !/^\d{4}-\d\d-\d\d$/.test(values.since)) throw new Error(USAGE);
+    await backfill(store, company, values.since);
     break;
+  }
   default:
     console.error(USAGE);
     process.exitCode = 1;

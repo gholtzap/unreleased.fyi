@@ -1,4 +1,5 @@
 import { type Entry, findMention, isVague, words } from "./announcements";
+import { either, isBoolean, isNumber, isString, listOf, literal, optional, shape } from "./json";
 import type { Item, Kind } from "./sources";
 
 /**
@@ -27,12 +28,31 @@ type Base = {
   /** A public page about the feature, when one exists. */
   docs?: string;
 };
-export type Finding = Base &
-  (
-    | { state: "unannounced" }
-    | { state: "withdrawn"; withdrawnOn: string }
-    | { state: "announced"; announcedOn: string; leadDays: number; quote: string }
-  );
+type Unannounced = Base & { state: "unannounced" };
+type Withdrawn = Base & { state: "withdrawn"; withdrawnOn: string };
+type Announced = Base & { state: "announced"; announcedOn: string; leadDays: number; quote: string };
+export type Finding = Unannounced | Withdrawn | Announced;
+
+const baseFields = {
+  company: isString, kind: literal<Kind>("endpoint", "page", "code"), key: isString, firstSeen: isString, items: listOf(isString),
+  summary: optional(isString), notPublic: optional(isBoolean), docs: optional(isString),
+};
+export const isFinding = either(
+  shape<Unannounced>({ ...baseFields, state: literal("unannounced") }),
+  either(
+    shape<Withdrawn>({ ...baseFields, state: literal("withdrawn"), withdrawnOn: isString }),
+    shape<Announced>({ ...baseFields, state: literal("announced"), announcedOn: isString, leadDays: isNumber, quote: isString }),
+  ),
+);
+/** What stays the same when the state changes. */
+function baseOf(finding: Unannounced | Withdrawn): Base {
+  if (finding.state === "withdrawn") {
+    const { state, withdrawnOn, ...rest } = finding;
+    return rest;
+  }
+  const { state, ...rest } = finding;
+  return rest;
+}
 export type Change = { type: "found" | "announced" | "withdrawn"; finding: Finding };
 
 const DAY = 86_400_000;
@@ -57,7 +77,7 @@ function prefixes(id: string): string[] {
   }
   return out;
 }
-const isStructural = (prefix: string) => /^(\{\}|v\d+\w*|api|beta|docs|en)$/i.test(prefix.split("/").at(-1)!);
+const isStructural = (prefix: string) => /^(\{\}|v\d+\w*|api|beta|docs|en)$/i.test(prefix.split("/").at(-1) ?? "");
 
 /** The longest address all items share, without a trailing parameter. */
 function sharedPrefix(items: Item[]): string {
@@ -93,7 +113,7 @@ export function groupNew(added: Item[], known: Iterable<string>, collapse = fals
   const siblings = Map.groupBy(groups.keys(), (key) => key.slice(0, key.lastIndexOf("/")));
   for (const [parent, keys] of siblings) {
     if (keys.length <= MAX_SIBLINGS || !(collapse || keys.every((k) => k.startsWith("http")))) continue;
-    const items = keys.flatMap((k) => groups.get(k)!);
+    const items = keys.flatMap((k) => groups.get(k) ?? []);
     for (const k of keys) groups.delete(k);
     groups.set(`${parent}/*`, items);
   }
@@ -136,11 +156,12 @@ function groupCode(added: Item[], known: Set<string>): { groups: Map<string, Ite
   const oldPaths = new Set(ofType("TEXT").map(asPath));
   for (const [key, found] of groupNew(asItems, oldPaths, true)) {
     // One new string in an existing group is an edit, not a feature.
-    if (byPath.has(key)) {
-      if (![...oldPaths].some((p) => p.startsWith(`${key.slice(0, key.lastIndexOf("/"))}/`))) waiting.add(byPath.get(key)!.id);
+    const alone = byPath.get(key);
+    if (alone) {
+      if (![...oldPaths].some((p) => p.startsWith(`${key.slice(0, key.lastIndexOf("/"))}/`))) waiting.add(alone.id);
       continue;
     }
-    const items = found.map((i) => byPath.get(i.id)!);
+    const items = found.flatMap((i) => byPath.get(i.id) ?? []);
     if (items.length < MIN_STRINGS) for (const i of items) waiting.add(i.id);
     else groups.set(`TEXT ${key.slice(1).replaceAll("/", ".")}`, items);
   }
@@ -183,11 +204,11 @@ export function advance(findings: Finding[], seen: Observation): { findings: Fin
   const changes: Change[] = [];
   const present = new Set(seen.present.map((i) => i.id));
   const recent = (firstSeen: string) => visible.filter((e) => e.date >= shiftDays(firstSeen, -LOOK_BACK_DAYS));
-  const announce = (base: Base) => {
+  const announce = (base: Base): Announced | null => {
     const mention = findMention(base.key, base.firstSeen, base.key.startsWith("MODEL ") ? visible : recent(base.firstSeen));
     return mention && {
       ...base,
-      state: "announced" as const,
+      state: "announced",
       announcedOn: mention.date,
       leadDays: daysBetween(base.firstSeen, mention.date),
       quote: mention.quote,
@@ -196,7 +217,8 @@ export function advance(findings: Finding[], seen: Observation): { findings: Fin
 
   const next = findings.map((finding): Finding => {
     if (finding.company !== company || finding.kind !== kind || finding.state === "announced") return finding;
-    const { state, withdrawnOn, ...stored } = finding as Base & { state: string; withdrawnOn?: string };
+    const { state } = finding;
+    const stored = baseOf(finding);
     const docs = stored.docs ?? (kind === "endpoint" ? findDocs(stored.key, seen.pages) : undefined);
     const base: Base = { ...stored, ...(docs && { docs }) };
     const announced = announce(base);
@@ -215,17 +237,16 @@ export function advance(findings: Finding[], seen: Observation): { findings: Fin
       changes.push({ type: "found", finding: reopened });
       return reopened;
     }
-    return docs === stored.docs ? finding : { ...finding, docs };
+    return docs === undefined || docs === stored.docs ? finding : { ...finding, docs };
   });
 
   const { groups, waiting } = kind === "code" ? groupCode(seen.added, seen.known) : { groups: groupNew(seen.added, seen.known), waiting: new Set<string>() };
   for (const [key, items] of groups) {
-    const open = next.findIndex(
+    const open = next.find(
       (f) => f.company === company && f.kind === kind && f.state !== "announced" && (key === f.key || key.startsWith(`${f.key}/`) || key.startsWith(`${f.key}.`) || items.every((i) => f.items.includes(i.id))),
     );
-    if (open >= 0) {
-      const f = next[open]!;
-      next[open] = { ...f, items: [...new Set([...f.items, ...items.map((i) => i.id)])].sort() };
+    if (open) {
+      next[next.indexOf(open)] = { ...open, items: [...new Set([...open.items, ...items.map((i) => i.id)])].sort() };
       continue;
     }
     const texts = [...new Set(items.flatMap((i) => i.summary ?? []))];

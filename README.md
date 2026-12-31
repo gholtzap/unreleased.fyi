@@ -13,8 +13,9 @@ bun run check                                        # look for changes now
 bun run report                                       # list everything still unannounced
 bun run report --company stripe
 bun run backfill --company stripe --since 2026-03-01 # replay a spec's Git history
-bun test
 ```
+
+To change the code, run `bun install` once, then `bun run test`. It checks the types and runs the tests. Data from files and other sites is typed by the checks in `src/json.ts`, not by casts. Running the monitor needs nothing installed.
 
 The schedule runs on this Mac: `scripts/install.sh` sets it up, and `~/Library/Logs/unannounced.log` shows what it did.
 
