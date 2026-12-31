@@ -63,5 +63,8 @@
   {"id": "klarna", "name": "Klarna", "specs": [], "sitemaps": ["https://www.klarna.com/us/api/klarna-web-bff/api/sitemap/us/sitemap.xml"], "announcements": ["https://www.klarna.com/international/press/"]},
   {"id": "airbnb", "name": "Airbnb", "specs": [], "sitemaps": [], "scripts": ["https://www.airbnb.com/login"], "scriptHosts": ["a0.muscache.com"], "announcements": ["https://news.airbnb.com/"]},
   {"id": "lyft", "name": "Lyft", "specs": [], "sitemaps": ["https://cdn.lyft.com/static/www/sitemaps/sitemap-lyft.xml"], "announcements": ["https://www.lyft.com/blog"], "ignorePages": ["/driver-application-requirements/", "/scooters/", "/bikes/"]},
-  {"id": "tinder", "name": "Tinder", "specs": [], "sitemaps": [], "scripts": ["https://tinder.com/"], "announcements": ["https://www.tinderpressroom.com/news"]}
+  {"id": "tinder", "name": "Tinder", "specs": [], "sitemaps": [], "scripts": ["https://tinder.com/"], "announcements": ["https://www.tinderpressroom.com/news"]},
+  {"id": "youtube", "name": "YouTube", "specs": [], "sitemaps": [], "scripts": ["https://www.youtube.com/"], "announcements": ["https://developers.google.com/youtube/v3/revision_history"], "blogs": ["https://blog.youtube/rss/"]},
+  {"id": "tiktok", "name": "TikTok", "specs": [], "sitemaps": [], "scripts": ["https://www.tiktok.com/login"], "scriptHosts": ["lf16-tiktok-web.tiktokcdn-us.com"], "announcements": ["https://developers.tiktok.com/doc/changelog"]},
+  {"id": "patreon", "name": "Patreon", "specs": [], "sitemaps": ["https://support.patreon.com/hc/sitemap.xml"], "scripts": ["https://www.patreon.com/login"], "scriptHosts": ["c13.patreon.com"], "announcements": ["https://docs.patreon.com/"], "blogs": ["https://news.patreon.com/feed"]}
 ]
