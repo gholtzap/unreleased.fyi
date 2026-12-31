@@ -2,13 +2,22 @@ import { join } from "node:path";
 import { type Entry, readAnnouncements } from "./announcements";
 import { type Company, specUrl } from "./config";
 import { advance, type Change, type Finding } from "./findings";
-import { getText, messageOf } from "./http";
+import { getText, mapLimit, messageOf } from "./http";
 import { type Item, type Kind, parseSpec, readSitemap } from "./sources";
 import { readScripts } from "./scripts";
 import type { Store } from "./store";
 
 export type Read = { source: string; kind: Kind; items: Item[] };
 type Reading = { reads: Read[]; entries: Entry[] };
+
+/** Specs and sitemaps can be tens of megabytes, so only a few companies are held in memory at once. */
+const COMPANIES_AT_ONCE = 6;
+
+/** Whether a page is one this company's settings ask to follow. */
+function isFollowed(company: Company, page: string): boolean {
+  const has = (part: string) => `${page}/`.includes(part);
+  return (company.onlyPages?.some(has) ?? true) && !company.ignorePages?.some(has);
+}
 
 const sitemapId = (url: string) => {
   const { host, pathname } = new URL(url);
@@ -17,7 +26,7 @@ const sitemapId = (url: string) => {
 
 async function readCompany(company: Company, cacheDir: string): Promise<Reading> {
   const [entries, ...reads] = await Promise.all([
-    readAnnouncements(company.announcements),
+    readAnnouncements(company),
     ...company.specs.map(async (spec): Promise<Read> => {
       const url = specUrl(spec);
       const text = await getText(url);
@@ -29,10 +38,10 @@ async function readCompany(company: Company, cacheDir: string): Promise<Reading>
     }),
     ...company.sitemaps.map(async (url): Promise<Read> => {
       const pages = await readSitemap(url);
-      return { source: sitemapId(url), kind: "page", items: pages.filter((p) => !company.ignorePages?.some((part) => `${p.id}/`.includes(part))) };
+      return { source: sitemapId(url), kind: "page", items: pages.filter((p) => isFollowed(company, p.id)) };
     }),
     ...(company.scripts?.length
-      ? [readScripts(company.scripts, join(cacheDir, `${company.id}.json`)).then((items): Read => ({ source: "scripts", kind: "code", items }))]
+      ? [readScripts(company.scripts, company.scriptHosts ?? [], join(cacheDir, `${company.id}.json`)).then((items): Read => ({ source: "scripts", kind: "code", items }))]
       : []),
   ]);
   return { entries, reads };
@@ -83,12 +92,8 @@ export async function check(store: Store, companies: Company[], day: string, cac
   const changes: Change[] = [];
   const problems: { company: Company; message: string; inARow: number }[] = [];
   // Reading waits on the network, so companies are read together and recorded in turn.
-  const readings = companies.map((company) => ({
-    company,
-    reading: tryReading(company, cacheDir),
-  }));
-  for (const { company, reading } of readings) {
-    const result = await reading;
+  const readings = await mapLimit(companies, COMPANIES_AT_ONCE, async (company) => ({ company, result: await tryReading(company, cacheDir) }));
+  for (const { company, result } of readings) {
     if ("error" in result) {
       const inARow = (failures[company.id] ?? 0) + 1;
       failures[company.id] = inARow;

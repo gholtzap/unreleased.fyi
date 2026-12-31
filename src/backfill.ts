@@ -31,7 +31,7 @@ async function dailyCommits(repo: string, ref: string, path: string, since: stri
 
 /** Replays a spec's Git history through the same rules as a live run. Sitemaps have no history to replay. */
 export async function backfill(store: Store, company: Company, since: string) {
-  const entries = await readAnnouncements(company.announcements);
+  const entries = await readAnnouncements(company);
   let findings: Finding[] = await store.findings();
   if (findings.some((f) => f.company === company.id)) throw new Error(`${company.id} already has findings`);
   for (const spec of company.specs) {

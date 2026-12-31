@@ -20,8 +20,8 @@ beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "unannounced-site-"));
   writeFileSync(join(dir, "findings.json"), JSON.stringify(findings));
   writeFileSync(join(dir, "companies.json"), JSON.stringify([
-    { id: "acme", name: "Acme", specs: [], sitemaps: [], announcements: ["https://acme.test/log"] },
     { id: "globex", name: "Globex", specs: [], sitemaps: [], announcements: ["https://globex.test/log"] },
+    { id: "acme", name: "Acme", specs: [], sitemaps: [], announcements: ["https://acme.test/log"] },
   ]));
   const run = Bun.spawn(["bun", join(import.meta.dir, "../site/build.ts"), join(dir, "out"), dir, join(dir, "companies.json")], { stderr: "pipe" });
   if (await run.exited) throw new Error(await new Response(run.stderr).text());
@@ -35,6 +35,11 @@ const on = (day: string) => days.find((d) => d.day === day)?.text ?? "";
 
 test("days run from newest to oldest, and days without findings are left out", () => {
   expect(days.map((d) => d.day)).toEqual(["2026-12-31", "2026-12-29", "2026-12-01"]);
+});
+
+test("companies are listed by name, in the menu and within a day", () => {
+  expect([...html.matchAll(/<option value="([^"]+)"/g)].map(([, id]) => id)).toEqual(["acme", "globex"]);
+  expect(on("2026-12-29")).toMatch(/Acme.*Globex/);
 });
 
 test("a finding is named by its address, never by a description of one of its endpoints", () => {

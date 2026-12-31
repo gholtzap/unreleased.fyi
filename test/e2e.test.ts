@@ -357,3 +357,91 @@ test("saved findings with the wrong shape stop the run and are left as they were
   expect(run.log).toContain("findings.json");
   expect(readFileSync(join(dir, "state/findings.json"), "utf8")).toBe(damaged);
 });
+
+/** Changes one setting of the test company. */
+function configure(change: object) {
+  const path = join(dir, "companies.json");
+  const listed = parseJson(readFileSync(path, "utf8"));
+  if (!Array.isArray(listed)) throw new Error("companies.json is not a list");
+  writeFileSync(path, JSON.stringify(listed.map((company) => Object.assign({}, company, change))));
+}
+
+test("only pages in the chosen part of a sitemap are followed", async () => {
+  configure({ onlyPages: ["/us/"] });
+  await check("2026-06-01");
+  site["pages.xml"] = urls("/", "/pricing", "/features/agents", "/us/moonrise", "/ca/moonrise");
+  await check("2026-06-02");
+  expect(findings().map((f) => f.key)).toEqual(["https://acme.test/us/moonrise"]);
+});
+
+test("scripts on another host are read only when that host is listed", async () => {
+  await appCompany();
+  // The same server under another name stands in for a site's own file host.
+  const files = `http://127.0.0.1:${server.port}/`;
+  site["app"] += `<script src="${files}cdn/extra.eeee5555.js"></script>`;
+  site["cdn/extra.eeee5555.js"] = `f("moonrise_sharing_enabled")`;
+  await check("2026-06-02");
+  expect(requests).not.toContain("cdn/extra.eeee5555.js");
+  configure({ scriptHosts: [new URL(files).host] });
+  await check("2026-06-03");
+  expect(findings().map((f) => f.key)).toEqual(["FLAG moonrise_sharing_enabled"]);
+});
+
+const DATED = {
+  "a feed that wraps its dates": `<?xml version="1.0"?><feed><entry><updated><![CDATA[2026-06-02T14:59:13.771Z]]></updated><title><![CDATA[Meet Moonrise]]></title></entry></feed>`,
+  "a page that writes dates only for machines": `<html><body><article><time dateTime="2026-06-02T10:00:00Z">2 hours ago</time><h2>Meet Moonrise</h2></article></body></html>`,
+  "a page that writes dates with dots": `<html><body><h2>2026.06.02</h2><p>Meet Moonrise</p></body></html>`,
+  // "bumped_at" is the last reply, not the announcement.
+  "a forum's list of topics": JSON.stringify({ topic_list: { topics: [{ title: "Hello", created_at: "2026-06-03T01:00:00.000Z", bumped_at: "2026-06-08T00:00:00Z", slug: "hello" }, { title: "Meet Moonrise", excerpt: "Hello", created_at: "2026-06-02T21:45:04.119Z", bumped_at: "2026-06-09T00:00:00Z", slug: "meet-moonrise" }] } }),
+};
+for (const [name, text] of Object.entries(DATED)) {
+  test(`announcements are read from ${name}`, async () => {
+    site["changelog.md"] = text;
+    await check("2026-06-01");
+    site["pages.xml"] = urls("/", "/pricing", "/features/agents", "/moonrise");
+    const run = await check("2026-06-03");
+    expect(run.log).not.toContain("Could not read");
+    expect(firstFinding()).toMatchObject({ state: "announced", announcedOn: "2026-06-02" });
+  });
+}
+
+test("a long blog post announces only what its title or summary names", async () => {
+  const post = (title: string, summary: string) =>
+    `<item><title>${title}</title><description>${summary}</description><pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate><content:encoded><![CDATA[Leave no inbox unread, and export your thoughts.]]></content:encoded></item>`;
+  configure({ announcements: [], blogs: [`${server.url}blog.xml`] });
+  site["blog.xml"] = `<rss><channel>${post("Announcing Moonrise", "It is here")}${post("How we work", "Our habits")}</channel></rss>`;
+  await check("2026-06-01");
+  site["openapi.json"] = spec({ ...BASE_SPEC, "/v1/inboxes": { get: op("List inboxes") }, "/v1/moonrise": { get: op("Get Moonrise") } });
+  await check("2026-06-02");
+  expect(Object.fromEntries(findings().map((f) => [f.key, f.state]))).toEqual({ "/v1/inboxes": "unannounced", "/v1/moonrise": "announced" });
+});
+
+test("names in code that are not real files do not stop a site from being read", async () => {
+  await appCompany();
+  app(`[${VAULT.join()}];i={"./sprites-1f3fd-40.js":"700173"};w("service-worker.js")`, "f1.aaaa9876");
+  // Some file hosts answer "forbidden" when a file does not exist.
+  site["build/assets/service-worker.js"] = 403;
+  await check("2026-06-02");
+  expect(requests).not.toContain("build/assets/sprites-1f3fd-40.js");
+  expect(requests).toContain("build/assets/service-worker.js");
+  expect(findings().map((f) => f.key)).toEqual(["TEXT settings.vault"]);
+});
+
+test("a script that the page itself loads must be readable", async () => {
+  await appCompany();
+  app(`[${VAULT.join()}]`, "f2.bbbb9876");
+  site["app"] += `<script src="/build/assets/more.cccc9876.js"></script>`;
+  site["build/assets/more.cccc9876.js"] = 403;
+  const bad = await check("2026-06-02");
+  expect(bad.log).toContain("more.cccc9876.js");
+  expect(findings()).toEqual([]);
+});
+
+test("a script whose name is put together from a number is read under its full name", async () => {
+  await appCompany();
+  app(`if(928873===e)return""+e+".b76a52f6.js"`, "f3.dddd9876");
+  site["build/assets/928873.b76a52f6.js"] = `[${VAULT.join()}]`;
+  await check("2026-06-02");
+  expect(requests).not.toContain("build/assets/.b76a52f6.js");
+  expect(findings().map((f) => f.key)).toEqual(["TEXT settings.vault"]);
+});
