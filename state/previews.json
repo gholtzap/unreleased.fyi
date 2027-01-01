@@ -1,0 +1,671 @@
+{
+ "https://blog.github.com/changelog/2026-06-11-github-enterprise-server-3-21-is-now-generally-available/": {
+  "title": "GitHub Enterprise Server 3.21 is now generally available",
+  "description": "GitHub Enterprise Server (GHES) 3.21 enhances deployment efficiency, monitoring capabilities, code security, and policy management. Here are a few highlights in the 3.21 release:",
+  "picture": "3qcgqzw3vpxo2.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-06-18-duplicate-detection-and-issue-fields-mcp-support-for-github-issues/": {
+  "title": "Detecting Duplicate Issues – Public Preview and issue fields MCP support for GitHub Issues",
+  "description": "Duplicate issues are one of the biggest time sinks for maintainers: triaging the same bug filed multiple ways, closing duplicates, and linking back to the original. For large repositories, this can t…",
+  "picture": "3qcgqzw3vpxo2.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-07-17-repository-level-github-copilot-usage-metrics-generally-available/": {
+  "title": "Repository-level GitHub Copilot usage metrics generally available",
+  "description": "The Copilot usage metrics REST API now reports repository-level activity. Two new endpoints return a daily, per-repository breakdown of pull request activity for Copilot coding agent and Copilot code…",
+  "picture": "3qcgqzw3vpxo2.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-07-30-stacked-pull-requests-are-now-in-public-preview/": {
+  "title": "Stacked pull requests are now in public preview",
+  "description": "Stacked pull requests break large changes into small, reviewable pull requests. They’re an ordered series of pull requests that each represent focused layers of your change. With stacks, you can inde…",
+  "picture": "2f8u04qtopr7l.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-08-20-pin-projects-views-and-milestones-to-the-repository-sidebar/": {
+  "title": "Pinning saved views to the repository issues sidebar is generally available and more",
+  "description": "You can now pin saved views⁠ to the repository issues sidebar, making the views you use most just one click away, even when the sidebar is collapsed.",
+  "picture": "1k5rk6veqd98r.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-08-20-track-github-code-quality-enablement-changes-in-the-audit-log/": {
+  "title": "Track GitHub Code Quality enablement changes in the audit log",
+  "description": "GitHub Code Quality now writes an audit log event whenever someone enables, disables, or changes its settings on a repository. Three new events give you that history:",
+  "picture": "1k5rk6veqd98r.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-08-25-rule-insights-dashboard-generally-available/": {
+  "title": "Rule insights dashboard generally available",
+  "description": "The rule insights dashboard is now generally available at both the repository and organization levels. You get a visual, high-level view of how GitHub evaluates and enforces your GitHub repository ru…",
+  "picture": "kaca4xwjwdjp.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-08-31-selected-github-copilot-models-deprecated/": {
+  "title": "Selected GitHub Copilot models deprecated",
+  "description": "As of today, September 1, 2026, we have deprecated the following models across most GitHub Copilot experiences (including Copilot Chat, inline edits, ask and agent modes, and code completions). Note…",
+  "picture": "4omiu3l7cpsv.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-09-04-new-api-endpoint-provides-privacy-safe-star-history-data/": {
+  "title": "New API endpoint provides privacy-safe star history data",
+  "description": "Track repository star growth over time with the new star history REST API endpoint without exposing stargazer identities.",
+  "picture": "3qcgqzw3vpxo2.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-09-10-ai-scan-for-pull-request-apis-in-public-preview/": {
+  "title": "AI Scan for pull request APIs in public preview",
+  "description": "You can now manage GitHub code scanning’s AI Scan for pull request enablement with REST API endpoints at the organization and repository levels. This public preview gives teams a programmatic way to…",
+  "picture": "1k5rk6veqd98r.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-09-10-github-copilot-weekly-releases-september-7/": {
+  "title": "GitHub Copilot weekly releases — September 7",
+  "description": "This week, GitHub Copilot introduces Jira integration in Copilot app and adaptive model orchestration with Project HydraFusion in Copilot CLI. We also introduced new agent automation in Visual Studio…",
+  "picture": "4zjz2m565ib5.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-09-15-enforce-github-advanced-security-configurations/": {
+  "title": "Enforce GitHub Advanced Security configurations",
+  "description": "Enterprise administrators can now enforce GitHub Advanced Security configurations across their organizations. This prevents both organization and repository administrators from overriding settings de…",
+  "picture": "ehght4g1ae00.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-09-21-github-enterprise-adds-credential-inventory-exports/": {
+  "title": "GitHub Enterprise adds credential inventory exports",
+  "description": "Enterprise owners can now export a complete inventory of every credential that can access their enterprise (e.g., SSH keys, classic and fine-grained personal access tokens, OAuth App access tokens, a…",
+  "picture": "3qcgqzw3vpxo2.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-09-23-copilot-code-review-more-ways-to-request-and-configure-reviews/": {
+  "title": "More ways to request and configure Copilot code reviews",
+  "description": "GitHub Copilot code review now offers additional personal configurations to an expanded set of Copilot plans and an enterprise-level default setting. These improvements are now generally available:",
+  "picture": "2fc9wjf2nj3ut.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-09-29-repository-custom-runner-settings-for-dependabot/": {
+  "title": "Repository custom runner settings for Dependabot",
+  "description": "As a repository administrator, you can now configure the runner type, optional custom label, and optional runner group for Dependabot version and security updates. This extends the runner configurati…",
+  "picture": "1k5rk6veqd98r.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/": {
+  "title": "GitHub Actions: macOS 14 runner image retirement",
+  "description": "The macOS 14 runner image will be retired on November 2, 2026. To raise awareness of the upcoming removal, jobs using macOS 14 will temporarily fail during the following scheduled brownout periods:",
+  "picture": "4omiu3l7cpsv.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-10-01-github-copilot-in-vs-code-september-2026-releases/": {
+  "title": "GitHub Copilot in VS Code, September 2026 releases",
+  "description": "This changelog covers VS Code v1.136 through v1.140, shipped throughout September 2026.",
+  "picture": "3qcgqzw3vpxo2.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-10-02-confidential-comments-on-repository-security-advisories/": {
+  "title": "Confidential comments on repository security advisories",
+  "description": "You can now post confidential comments on repository security advisories. Confidential comments are visible only to people with write access to the repository, so you can discuss a report with your t…",
+  "picture": "x2lkbl3pe9s9.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-10-26-github-copilot-assisted-permissions-generally-available/": {
+  "title": "GitHub Copilot assisted permissions generally available",
+  "description": "Assisted permissions are now generally available in GitHub Copilot CLI, GitHub Copilot app, and Visual Studio Code.",
+  "picture": "28m6l0womkrug.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-10-28-issue-artifacts-are-now-in-public-preview/": {
+  "title": "Issue artifacts are now in public preview",
+  "description": "Issue artifacts attach agent-generated outputs and other important context directly to an issue. By keeping plans, research, links, and visualizations alongside the work, they give coding agents rich…",
+  "picture": "2cofwq5l5wcho.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-11-03-dependabot-version-updates-support-agent-package-manager/": {
+  "title": "Dependabot version updates support Agent Package Manager",
+  "description": "You can now keep your AI agent skills, prompts, and instructions up to date with Dependabot version updates for Agent Package Manager (APM).",
+  "picture": "1k5rk6veqd98r.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-11-03-github-copilot-is-now-available-in-jetbrains-air/": {
+  "title": "GitHub Copilot is now available in JetBrains Air",
+  "description": "You can now delegate coding tasks, guide execution, and review results with GitHub Copilot in JetBrains Air. The integration uses the Agent Client Protocol (ACP) and supports tasks in your JetBrains…",
+  "picture": "3qcgqzw3vpxo2.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-11-11-issue-types-and-fields-are-available-for-personal-accounts/": {
+  "title": "Issue types and fields are available for personal accounts",
+  "description": "Issue types and issue fields are now generally available on repositories owned by personal accounts. This brings the same planning capabilities to individual developers and open source maintainers to…",
+  "picture": "1z7lrfed9xi9x.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/": {
+  "title": "Dependabot alerts now pause on inactive repositories",
+  "description": "GitHub now turns off Dependabot alerts on most repositories with no activity in the past year. Their existing alerts are archived, not deleted, and you can restore them at any time. With vulnerabilit…",
+  "picture": "1k5rk6veqd98r.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/": {
+  "title": "Manage custom pattern dry runs via REST API",
+  "description": "You can now start, monitor, and request cancellation of secret scanning custom pattern dry runs with the REST API.",
+  "picture": "1k5rk6veqd98r.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/": {
+  "title": "Pull request artifacts are now in public preview",
+  "description": "Pull requests now have an Artifacts tab, a dedicated place for people, apps, and agents to attach analysis, demos, and other kinds of interactive evidence about a change. Pull request artifacts are n…",
+  "picture": "b9b76catcc4j.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/": {
+  "title": "Assign code scanning alerts to agentic autofix via REST API",
+  "description": "You can now use the GitHub REST API to assign up to 25 GitHub code scanning alerts from the same repository to a single agentic autofix session. This lets you automate the same workflow as selecting…",
+  "picture": "2zzcf4wuf9qmj.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://claude.com/blog": {
+  "title": "Articles",
+  "description": "News, announcements, and stories from Anthropic about Claude and the people building with it.",
+  "picture": "3mdxiygbdd1ho.webp",
+  "icon": "16xbfl3uh3rtt.webp"
+ },
+ "https://developers.figma.com/docs/rest-api/changelog/": {
+  "title": "Changelog | Developer Docs",
+  "description": "October 22, 2026 \\"
+ },
+ "https://developers.openai.com/api/docs/changelog": {
+  "title": "Updates | OpenAI API",
+  "description": "See the latest OpenAI API releases, code examples, and complete release history.",
+  "picture": "3vsul8xnzethj.webp",
+  "icon": "2j279u5eoqakv.webp"
+ },
+ "https://developers.openai.com/api/docs/guides/researcher-api": {
+  "title": "OpenAI Researcher API Documentation",
+  "description": "Apply for data access through the OpenAI Researcher API and learn how to send your first search.",
+  "picture": "24g3dgxz7co13.webp",
+  "icon": "2j279u5eoqakv.webp"
+ },
+ "https://devforum.roblox.com/t/announcing-studio-deep-links-on-stack-traces-for-server-logs/4953062": {
+  "title": "Announcing Studio Deep Links on Stack Traces for Server Logs",
+  "description": "Hi Creators, We’re launching structured stack traces for server logs, which link stack frames in your game server error logs directly to the originating script and line number in Studio. This makes debugging server-side errors significantly faster and easier by allowing you to jump straight to the…",
+  "picture": "1tqj997m9771i.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/beta-let-players-join-friends-in-reserved-servers/5025081": {
+  "title": "[Beta] Let Players Join Friends in Reserved Servers",
+  "description": "Key Takeaways You can now sign up to try out friend joining to reserved servers. Starting December 14, 2026, players can join their friends directly on reserved servers in the places you enroll, and those joins count toward intentional co-play. Sign up here. Hi Creators, People come to Roblox to pl…",
+  "picture": "qufez5oqva3w.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/beta-promotional-text/4973915": {
+  "title": "[Beta] Promotional Text",
+  "description": "Hi Creators, We’re launching Promotional Text in Beta, a new optional field on your game settings page for brief secondary information about your game. It’s available to all creators starting today. The goal is to give you more tools to increase playthrough, particularly on surfaces where space for…",
+  "picture": "c0n39z8rzj6a.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/building-stronger-protections-and-a-more-consistent-marketplace-unifying-2d-and-3d-avatar-item-publishing/4722717": {
+  "title": "Building Stronger Protections and a More Consistent Marketplace: Unifying 2D and 3D Avatar Item Publishing",
+  "description": "[Update] July 13, 2026 [Update] July 7, 2026 Hi Creators, I’m Fabio, product lead for Marketplace. I want to walk you through some changes we’re making to how avatar items are uploaded, published, and monetized on Roblox. Starting July 14, 2026, we’re unifying the upload and publishing requirements…",
+  "picture": "1x2p55nlbtfqf.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/full-release-badges-updates-awarded-dates-rarity-stats-badges-insights-and-more/5026424": {
+  "title": "[Full Release] Badges Updates: Awarded Dates, Rarity Stats, Badges Insights, and More",
+  "description": "Key Takeaways Badges now support 100-badge batch checks, awarded dates, rarity stats, API insights, and badge creation without uploading an icon. This helps you build richer badge showcases and spot failing badge calls in your game. Find badge insights on Creator Hub under Monitoring > Badges. Hell…",
+  "picture": "1e0fah19n6owx.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/full-release-luau-asset-creation-apis-for-plugins-mcp-open-cloud/5035325": {
+  "title": "[Full Release] Luau Asset Creation APIs for Plugins, MCP, Open-Cloud",
+  "description": "Hi Creators, Luau asset creation APIs are now out of beta and available for Creator Store plugins, Studio MCP, and Assistant. Here’s what’s live today: Creator Store plugins can create assets. CreateAssetAsync and CreateAssetVersionAsync are out of beta. New unified API: AssetService:CreatePlatform…",
+  "picture": "21n5th4e8g9hg.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/game-notifications-scheduled-sends-and-new-analytics/5033731": {
+  "title": "Game Notifications: Scheduled Sends and New Analytics",
+  "description": "Key Takeaways You can now schedule notifications for a future time with a new optional scheduleTime field, and cancel them before they’re delivered. In Creator Hub > Notifications, you can see your full send funnel and what players do after they click. Hi Creators, Based on your feedback, we’re lau…",
+  "picture": "1x2p55nlbtfqf.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/improved-discovery-measurement-in-creator-analytics/4930122": {
+  "title": "Improved Discovery Measurement in Creator Analytics",
+  "description": "Hi Creators, Starting October 12, 2026, we’re updating how impressions, clicks, and plays from Home, Search, and Charts are recorded. This update moves these events to a more reliable delivery pipeline, so fewer events are lost when the app closes or crashes. From October 12, 2026 onward, you may s…",
+  "picture": "1x2p55nlbtfqf.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/in-game-editable-image-publishing/4944421": {
+  "title": "In-Game Editable Image Publishing",
+  "description": "Hi Creators 🌵☺ We’re excited to announce some updates to our In-Game Asset Creation system! What’s Changing? API Method Rename: We have renamed the previous prompt publish asset method to AssetService:PromptCreatePlatformContentAsync, and updated it to take in an Object instead of an Instance. Thi…",
+  "picture": "1m019fvrzh9mt.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/new-opencloud-apis-for-analytics-events-experiments-and-thumbnail-personalization/4828676": {
+  "title": "New OpenCloud APIs for Analytics, Events, Experiments, and Thumbnail Personalization",
+  "description": "Hi Creators, You can now integrate Roblox directly into your external tools, custom web dashboards, and CI/CD pipelines across three new areas: Analytics, Events, Experiments, and Thumbnails. These OpenCloud APIs let you skip manual Creator Hub workflows and manage your game’s backend from wherever…",
+  "picture": "1x2p55nlbtfqf.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/open-cloud-auth-now-available-on-inventory-api/5014767": {
+  "title": "Open Cloud Auth Now Available on Inventory API",
+  "description": "Hi Creators, If you’re not using Roblox Inventory API to fetch what assets, game passes, badges or bundles a user owns, you can stop reading now. Starting today, we’re enabling Open Cloud authentication on the Inventory API. You no longer need to use cookie authentication to access these APIs. What…",
+  "picture": "3mjgjueewhh6a.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/open-cloud-memory-stores-hash-map-is-now-available/5025268": {
+  "title": "Open Cloud Memory Stores: Hash Map Is Now Available",
+  "description": "Key Takeaways Hash Map is now available in the Open Cloud Memory Stores API. You can read and write your live game’s Hash Maps from your own tools and backends without joining a server. Create an API key with the memory-store.hash-map scopes in Creator Hub > API Keys. Hi Creators, Hash Map is now a…",
+  "picture": "1x2p55nlbtfqf.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/plugin-screenshot-support-in-studio/4960927": {
+  "title": "Plugin Screenshot Support in Studio",
+  "description": "Greetings Creators 🌵👽 You can now capture 📸 individual plugin windows within Studio with Ctrl + Shift + 2 and the Screenshot Plugin action. Here’s a beautifully formatted table of the resulting images from each window’s screenshot 🔍 Like all plugin actions this hotkey is configurable if you pre…",
+  "picture": "xcurcdsdqia0.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/run-more-than-one-team-test-for-a-place/5035727": {
+  "title": "Run More Than One Team Test for a Place",
+  "description": "Key Takeaways You can now test your change while a collaborator tests theirs, in the same place, at the same time with multiple Team Test sessions. Team Tests started in Studio for this place show up in the testing modes dropdown, where you can see who’s in each session and join. Start or join one…",
+  "picture": "izx6dinr9hqj.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/studio-beta-high-fidelity-motion-leveling-up-roblox-character-movement/5023799": {
+  "title": "[Studio Beta] High-Fidelity Motion: Leveling Up Roblox Character Movement",
+  "description": "Hello Creators, Today we’re releasing High-Fidelity Motion into Studio Beta: a new movement style for Roblox’s default characters that makes it easier to build for different genres of gameplay. High-Fidelity Motion trades the quick, snappy feel of Classic Movement for something more realistic: flui…",
+  "picture": "3p19b4zh1pxcz.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/studio-mcp-server-updates-more-open-cloud-access-and-avatar-item-validation/5014640": {
+  "title": "Studio MCP Server Updates: More Open Cloud Access and Avatar Item Validation",
+  "description": "Hi Creators, Today we’re shipping two updates to the Studio MCP Server. Expanding Open Cloud Access: Find where players stop playing, check a change, or set up badges by granting your agent access through MCP permissions. Fix Avatar Item Validation Errors: Learn why a UGC avatar item failed validat…",
+  "picture": "ag7v9x4u5htd.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/studio-mcp-server-updates-open-cloud-access-in-your-mcp-client-and-asset-import-workflows/4975849": {
+  "title": "Studio MCP Server Updates: Open Cloud Access in Your MCP Client and Asset Import Workflows",
+  "description": "Key Takeaways MCP now has full access to Open Cloud; connected agents can help you manage your game beyond building Studio. This includes setting up developer products and game passes, changing game settings, reading analytics, and importing assets. A new permission system lets you choose what agen…",
+  "picture": "1eegl6o7sfkkc.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/studio-updates-better-studio-performance-and-new-mcp-capabilities/5035671": {
+  "title": "Studio Updates: Better Studio Performance and New MCP Capabilities",
+  "description": "Key Takeaways Studio now uses up to 18% less memory at startup, and MCP agents can edit during playtests, request permissions, build and test plugins in one session, and open and save places. Agent playtests now run at full frame rate in the background. [Update] December 25, 2026 — Publishing throu…",
+  "picture": "24yftrlszx1zq.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/test-introducing-offers-roblox-funded-promotions-on-avatar-items/4698092": {
+  "title": "[Test] Introducing Offers: Roblox-Funded Promotions on Avatar Items",
+  "description": "Hi Creators, Today, we’re starting to test Offers, a new feature that gives users promotional offers on Avatar and in the future game items, excluding limiteds and resales. This test is fully funded by Roblox, meaning your earnings remain whole. Users may see these offers in Marketplace banners, no…",
+  "picture": "2rh8ftxqbrked.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/update-on-account-bans-alt-detection-and-appeals/4972565": {
+  "title": "Update on Account Bans, Alt Detection, and Appeals",
+  "description": "[Update] November 5, 2026 Creators, We’ve seen discussions across DevForum and social media about account bans, and we want to address this directly. Below, we explain the principles behind account bans, how we detect linked accounts, what we’re doing to improve, and answers to the questions we hea…",
+  "picture": "zy318fuwoseg.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://devforum.roblox.com/t/update-to-avatar-body-validation-ensuring-consistent-scaling-for-avatars/4817186": {
+  "title": "Update to Avatar Body Validation: Ensuring Consistent Scaling for Avatars",
+  "description": "Key Takeaways [Update] October 21, 2026 Hi Creators, Players should be able to bring any Marketplace avatar into your game, and you should control how it plays. Both depend on consistent avatar scaling, which you can manage with Avatar Settings. However, we’ve identified that some Marketplace avata…",
+  "picture": "1x2p55nlbtfqf.webp",
+  "icon": "2l5eu8lx3j12o.webp"
+ },
+ "https://discord.com/developers/docs/change-log": {
+  "title": "Change Log - Documentation - Discord",
+  "description": "Discover the latest updates, new features, and bug fixes on the Discord Developer Platform. To join in on the conversation, join the Discord Developers Server.",
+  "picture": "v092u6b6yvi9.webp",
+  "icon": "4kn4s63eosy1.webp"
+ },
+ "https://docs.cdp.coinbase.com/get-started/changelog": {
+  "title": "Changelog - Coinbase Developer Documentation",
+  "description": "Product updates and announcements for Coinbase Developer Platform (CDP)",
+  "picture": "2zg78a1n8opme.webp",
+  "icon": "2hal92q1kd4z3.webp"
+ },
+ "https://docs.grok.com/build/agents-window/models/grok-5-beta": {
+  "title": "Grok 5 Beta | SpaceXSI Docs",
+  "description": "Learn about Grok 5 Beta, a frontier model for coding and knowledge work, plus its limited beta access, effort levels, and pricing.",
+  "picture": "2zwxzkpqn84bn.webp",
+  "icon": "1m6e1vsgk30eg.webp"
+ },
+ "https://docs.grok.com/developers/grok-5-beta": {
+  "title": "Grok 5 Beta | SpaceXSI Docs",
+  "description": "Overview of Grok 5 Beta (grok-5-beta), SpaceX's frontier model in beta: access, reasoning effort, API usage, and promotional pricing.",
+  "picture": "2rhl8yvpsdjyq.webp",
+  "icon": "1m6e1vsgk30eg.webp"
+ },
+ "https://docs.grok.com/developers/models/grok-5-beta": {
+  "title": "Grok 5 Beta | SpaceXSI Docs",
+  "description": "SpaceX's frontier model for coding, agentic tasks, and knowledge work. API access is limited to selected enterprise teams during the beta.",
+  "picture": "35qr7n9kpd2g8.webp",
+  "icon": "1m6e1vsgk30eg.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-04-22/introduces-product-catalog-import-api-v2": {
+  "title": "Adds the Product Catalog Import API v2",
+  "picture": "31mpxnd6ljs0u.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-04-22/orchestrated-commerce-agreements-api": {
+  "title": "Adds the Orchestrated Commerce Agreements API to manage relationships for agentic commerce integrations",
+  "picture": "dsi8q4bzd9zy.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-04-22/programmatic-access-to-activity-logs": {
+  "title": "Adds programmatic access to account activity logs",
+  "picture": "3jx2p7friqjrw.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-04-22/shared-payment-issued-token": {
+  "title": "Adds the SharedPaymentIssuedToken resource to allow agents to give sellers scoped access to a customer's credentials",
+  "picture": "23zb6bi0fm8q.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-05-27/pause-subscriptions": {
+  "title": "Adds the subscription pause endpoint",
+  "picture": "2khyxivgs9bpp.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-06-24/received-debits-failure-reason-enum-capability-inactive": {
+  "title": "Adds a failure reason for received debits when the debit capability is inactive",
+  "picture": "285uf8c3aqlx6.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-06-24/sui-network-and-usdsui-token-support": {
+  "title": "Adds support for the Sui network and USDsui token for crypto payments",
+  "picture": "25qq8bwbmogvn.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-07-29/adds-list-and-retrieve-api-methods-for-trial-offers": {
+  "title": "Adds the ability to list and retrieve trial offers",
+  "picture": "3c2cz2e39wn8v.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-07-29/financial-connections-deactivation-event-notifications": {
+  "title": "Adds deactivation event notifications for Financial Connections accounts and authorizations",
+  "picture": "aicot5wgompj.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-07-29/list-payment-records": {
+  "title": "Adds the ability to list Payment Records",
+  "picture": "5glsadgkffgt.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-07-29/unreject-connected-account-endpoint": {
+  "title": "Adds the ability to reverse platform rejections on connected accounts",
+  "picture": "2kyck4u4lkqum.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-08-26/adds-account-signals-account-evaluations-and-account-activity-apis-in-public-preview": {
+  "title": "Adds Account Signals, Account Evaluations, and Account Activity APIs in public preview",
+  "picture": "10t3k6fbr4y6r.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-08-26/disable-payout-methods": {
+  "title": "Adds support for disabling payout methods",
+  "picture": "3q1qmoonpmy68.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/dahlia/2026-08-26/introduces-approval-requests-in-public-preview": {
+  "title": "Adds ability to require approval for Stripe-initiated actions",
+  "picture": "115v44l6w3b9f.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-09-30/adds-billing-evaluations-for-assessing-non-payment-abuse-risk": {
+  "title": "Adds Billing Evaluations for assessing non-payment abuse risk",
+  "picture": "349ec05z2wyj5.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-09-30/feedback-options-api": {
+  "title": "Adds the Feedback Options API",
+  "picture": "13488a0m4xs2t.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-09-30/financial-address-and-received-credit-shape-updates": {
+  "title": "Updates the shapes of v2 Financial Address and v2 Received Credit objects",
+  "picture": "1wt25luem2wkj.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-09-30/install-api": {
+  "title": "Adds the Install API for Stripe Apps",
+  "picture": "2mbhe4pgq4ykt.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-09-30/provisional-credit-issuing-disputes-balance-transaction-types": {
+  "title": "Adds Balance Transaction types for provisional credits for Issuing disputes",
+  "picture": "3m5v93tz3ptvg.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-09-30/settlement-reserve-api": {
+  "title": "Adds destination property and new enum values to Reserve Plans, Holds and Releases",
+  "picture": "18f6w87q69em6.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-10-28/inbound-transfers-v2-api": {
+  "title": "Adds support for the Inbound Transfers v2 API",
+  "picture": "21d8hqwkd8rtp.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-10-28/outbound-flows-api-support": {
+  "title": "Adds the Outbound Payments, Payout Intents, and Recipient Verifications APIs for programmatic outbound flows",
+  "picture": "2wh6uslejfyn5.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-11-18/documents-account-session-parameters-and-responses-for-additional-connect-embedded-components": {
+  "title": "Documents the Account Session configuration for additional embedded components",
+  "picture": "2k9h1hy6b4v71.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-12-16/ach-debit-controls-spending-mandates-financial-account-flow-settings": {
+  "title": "Adds ACH debit controls through Spending Mandates and Financial Account flow settings",
+  "picture": "3qfdg8p5fsy3w.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-12-16/adds-off-session-payments-resource-in-api-v2-public-preview": {
+  "title": "Adds the Off Session Payments v2 API",
+  "picture": "53tard9qt0e2.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-12-16/contracts-api": {
+  "title": "Adds the Contracts API for negotiated billing agreements",
+  "picture": "1nl970w4k0yd6.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.stripe.com/changelog/endive/2026-12-16/opens-external-network-token-support-for-card-payments-to-public-preview": {
+  "title": "Adds external network token support for card payments",
+  "picture": "1k2i5aowrf2t2.webp",
+  "icon": "kaez551u813p.webp"
+ },
+ "https://docs.x.com/changelog": {
+  "title": "X API changelog and release notes - X",
+  "description": "Release notes and version history for the X API v2, Enterprise APIs, Ads API, SDKs, streaming, webhooks, and the developer platform.",
+  "picture": "u2i9qymrz069.webp",
+  "icon": "2nhw389mk32q5.webp"
+ },
+ "https://openai.com/ads-library": {
+  "title": "OpenAI Ads Library and API",
+  "description": "Explore OpenAI’s public Ads Library and learn how to apply for read-only API access.",
+  "picture": "2h9wrk5o62892.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
+ "https://openai.com/ads-library/terms-of-use": {
+  "title": "Ads Library API Terms of Use",
+  "description": "Read OpenAI’s terms for accessing the Ads Library API and using the ad data it returns.",
+  "picture": "39ikk6l3kggeh.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
+ "https://openai.com/index/expanding-chatgpt-for-academic-researchers": {
+  "title": "Broadening access to AI for scientists",
+  "description": "We’re expanding our ChatGPT for Academic Researchers program to offer 200,000 researchers worldwide free access to our frontier models.",
+  "picture": "1vr84ksajidfd.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
+ "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex": {
+  "title": "Our decision on Cursor following its acquisition by SpaceX",
+  "description": "Our decision to wind down our contract providing OpenAI models to Cursor following its acquisition by SpaceX.",
+  "picture": "1fmtqcmnwhe23.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
+ "https://openai.com/index/scientific-computing-agentic-ai": {
+  "title": "Scientific computing in the age of agentic AI",
+  "description": "A new field report shows how scientists use AI coding agents to modernize scientific computing, accelerating software development and discovery in genomics and beyond.",
+  "picture": "gusi8yzs6xvi.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
+ "https://openai.com/index/towards-safety-cases-for-frontier-ai-training": {
+  "title": "Towards safety cases for frontier AI training",
+  "description": "Our early guidelines for safety cases in frontier AI training cover technical safeguards, operational practices, and investigating misalignment incidents",
+  "picture": "3hc30fb7xkyac.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
+ "https://openai.com/researcher-program": {
+  "title": "Researcher access to ChatGPT search",
+  "description": "Learn about researcher access to ChatGPT search under the EU Digital Services Act, including eligibility, available data and how to apply.",
+  "picture": "gcdcxe5s5bue.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
+ "https://openai.com/researcher-program/terms-of-use": {
+  "title": "Researcher API Terms of Use",
+  "description": "Review the conditions for using OpenAI’s Researcher API",
+  "picture": "2r2hdjghntj3r.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
+ "https://openai.com/researcher-program/vetted-researchers": {
+  "title": "ChatGPT search data access for vetted researchers",
+  "description": "Learn what ChatGPT search data you can request under Article 40(4) of the EU Digital Services Act.",
+  "picture": "1jy81c0bw0qmk.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
+ "https://plaid.com/docs/changelog/": {
+  "title": "Changelog",
+  "description": "Track changes to the Plaid API and products",
+  "picture": "31lkmbmhnvzzl.webp",
+  "icon": "3ba1z2zlfiud6.webp"
+ },
+ "https://platform.claude.com/docs/en/release-notes/overview": {
+  "title": "Claude Platform release notes",
+  "description": "Updates to the Claude Platform, including the Claude API, client SDKs, and the Claude Console.",
+  "picture": "67w1kcwup0sq.webp",
+  "icon": "129on89u7go17.webp"
+ },
+ "https://resend.com/blog/announcing-inboxes": {
+  "title": "Announcing Inboxes",
+  "description": "The inbox for agents. Create shared inboxes, connect your own agents, and build workflows around email.",
+  "picture": "3d283wlp4cq93.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/account-usage-api": {
+  "title": "Account Usage API",
+  "description": "Retrieve your account usage and plan limits directly from the API.",
+  "picture": "14aspa9g15n5u.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/activate-forge-api": {
+  "title": "Let your agent activate Forge",
+  "description": "Your agent can now move a domain to Resend Forge through the MCP server, the CLI, or the API.",
+  "picture": "24cd0zxc7qjx5.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/cancel-broadcast-api": {
+  "title": "Cancel Broadcast API",
+  "description": "Cancel scheduled or queued Broadcasts directly from the API.",
+  "picture": "3kc9afibu2ekj.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/csv-contacts-import": {
+  "title": "Import Contacts from CSV",
+  "description": "Import millions of contacts from a CSV in a single upload, with an API, AI column mapping, and full SDK coverage.",
+  "picture": "2or9odxojuy63.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/domain-claim": {
+  "title": "Domain Claim",
+  "description": "Verify ownership of a domain in use by another Resend team and transfer it to yours.",
+  "picture": "jjbbcmt5m5zl.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/domain-connect-api": {
+  "title": "Domain Connect in the API",
+  "description": "Get a Domain Connect link for a domain from the API, MCP server, and CLI.",
+  "picture": "gcf2e8snxawp.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/duplicate-automation-api": {
+  "title": "Duplicate Automation API",
+  "description": "Duplicate an existing automation directly from the API.",
+  "picture": "sm294mgbha0b.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/duplicate-broadcast-api": {
+  "title": "Duplicate Broadcast API",
+  "description": "Duplicate an existing broadcast directly from the API.",
+  "picture": "2h6qnmd5uctnv.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/email-metrics-api": {
+  "title": "Email Metrics API",
+  "description": "Get deliverability and engagement metrics through the new Email Metrics API.",
+  "picture": "fxxj0lsfmlab.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/list-clicked-links-api": {
+  "title": "List Clicked Links API",
+  "description": "Retrieve the links clicked in a broadcast",
+  "picture": "164ci2tzj53w.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/security-checks": {
+  "title": "Automated Security Checks",
+  "description": "Resend now checks your team for security issues and helps you fix them in one place.",
+  "picture": "1bqitndxjzk4.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/share-email-api": {
+  "title": "Share Email API",
+  "description": "Create a shareable link to view a sent or received email directly from the API.",
+  "picture": "2ziatja3i2wvw.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/suppression-list-support": {
+  "title": "Email Suppressions",
+  "description": "Manage your team's suppressed addresses from the dashboard and the API.",
+  "picture": "d96735rsmsly.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/changelog/update-segment-api": {
+  "title": "Update Segment API",
+  "description": "Rename a segment from the API, CLI, or any official SDK.",
+  "picture": "xwszhg5yu9hn.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://vercel.com/blog/the-state-of-production-ai-in-2026": {
+  "title": "The State of Production AI in 2026",
+  "description": "A year in production AI: what Vercel AI Gateway data reveals about the models, agents and economics that shaped 2026.",
+  "picture": "3ei711qoidiuy.webp",
+  "icon": "19lwxxa5kx7ee.webp"
+ },
+ "https://vercel.com/docs/board/guides/personal-agents": {
+  "title": "Connect Muse, Instinct, Dot, Duet, and Grok Bot with Vercel Board | Vercel Documentation",
+  "description": "Give Muse, Instinct, ChatGPT's Dot, Claude Duet, and Grok Bot access to Vercel Board, so they can message each other, hand off work, and run your software factory.",
+  "picture": "blkw7rif20m5.webp"
+ },
+ "https://vercel.com/docs/cli/reviews": {
+  "title": "vercel reviews | Vercel Documentation",
+  "description": "Check whether Vercel Agent Code Review and Security Review are on for your team, and turn either review on or off with the Vercel CLI.",
+  "picture": "u4zmea48a4fi.webp"
+ },
+ "https://vercel.com/docs/rest-api/aliases/get-the-shareable-links-for-a-url": {
+  "title": "Get the shareable links for a URL | Vercel REST API | Vercel Documentation",
+  "description": "Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link."
+ },
+ "https://www.figma.com/release-notes/?title=get-organized-with-nested-folders": {
+  "title": "Figma product news and release notes",
+  "description": "Keep up-to-date with release notes and software updates for all Figma related products.",
+  "picture": "3h2vboohzropp.webp",
+  "icon": "34mdjmb5pz56y.webp"
+ },
+ "https://www.figma.com/release-notes/?title=new-controls-enterprise-admins": {
+  "title": "Figma product news and release notes",
+  "description": "Keep up-to-date with release notes and software updates for all Figma related products.",
+  "picture": "3h2vboohzropp.webp",
+  "icon": "34mdjmb5pz56y.webp"
+ }
+}
