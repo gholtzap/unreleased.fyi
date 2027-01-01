@@ -6,7 +6,7 @@ import { shortDate } from "./days";
 export type Moment = { day: string; gone: boolean; finding: Finding };
 
 /** What a visitor can see of one finding on one day, as short as it can be sent. "items" has one address on each line, and empty values at the end are left out. */
-export type Entry = [name: string, items?: string, facts?: string | string[], status?: string, quote?: string, gone?: 0 | 1, unit?: string];
+export type Entry = [name: string, items?: string, facts?: string | string[], status?: string, link?: string, gone?: 0 | 1, unit?: string];
 /** The findings of one day, by the company's place in the menu. */
 export type Day = [company: number, entries: Entry[]][];
 
@@ -35,7 +35,7 @@ export function entryOf({ day, gone, finding: f }: Moment): Entry {
   const entry: Required<Entry> = [
     only ?? f.key,
     only ? "" : f.items.map((item) => shorten(item, f.key)).join("\n"),
-    facts.length ? facts : "", status, f.state === "announced" ? f.quote : "", gone ? 1 : 0,
+    facts.length ? facts : "", status, f.state === "announced" ? f.link : "", gone ? 1 : 0,
     f.kind === "endpoint" ? "" : UNIT[f.kind],
   ];
   let length = entry.length;
@@ -52,36 +52,36 @@ const breakable = (id: string) => escape(withoutTag(id)).replace(/([^/\s])\/(?=[
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 const named = (gone: 0 | 1) => (gone ? ' class="gone"' : "");
 
+const anchor = (href: string, shown: string, name = "") => `<a${name} href="${escape(href)}" target="_blank" rel="noreferrer">${shown}</a>`;
 /** Pages can be opened. Endpoints cannot. */
 function address(id: string, gone: 0 | 1 = 0): string {
   const code = `<code${named(gone)}>${breakable(id)}</code>`;
-  return /^https:\/\/[^*]+$/.test(id) ? `<a href="${escape(id)}" target="_blank" rel="noreferrer">${code}</a>` : code;
+  return /^https:\/\/[^*]+$/.test(id) ? anchor(id, code) : code;
 }
 const list = (name: string, ids: string[], gone?: 0 | 1) => `<ul class="${name}">${ids.map((id) => `<li>${address(id, gone)}</li>`).join("")}</ul>`;
+/** What became of a finding. A match leads to the changelog, so readers can judge it for themselves. */
+const fate = (status: string, link: string) => (status && `<div class="status">${link ? anchor(link, status, ' class="match"') : status}</div>`);
 const notes = (parts: string[]) => (parts.length ? `<div class="facts">${parts.join(" ")}</div>` : "");
 const plain = (facts: string | string[]) => [facts].flat().filter(Boolean).map((fact) => `<span>${escape(fact)}</span>`);
 
-/** A finding in an earlier day: one line that opens. */
-export function row([name, items = "", facts = "", status = "", quote = "", gone = 0, unit = UNIT.endpoint as string]: Entry): string {
+/** A finding in an earlier day: one line, which opens when it is a group. */
+export function row([name, items = "", facts = "", status = "", link = "", gone = 0, unit = UNIT.endpoint as string]: Entry): string {
   const group = addresses(items, name);
-  const opens = group.length > 0 || quote !== "";
-  const told = quote ? `<span class="opens">${status}</span>` : status;
-  const line = `<div class="what">${opens ? `<code${named(gone)}>${breakable(name)}</code>` : address(name, gone)}${notes([...(group.length ? [`<span class="opens">${count(group.length, unit)}</span>`] : []), ...plain(facts)])}</div>${told && `<div class="status">${told}</div>`}`;
-  if (!opens) return `<li><div class="row">${line}</div></li>`;
-  // A single page with a match is repeated under it as a link.
-  const ids = !group.length && unit === UNIT.page ? [name] : group;
-  return `<li><details><summary class="row">${line}</summary><div class="more">${quote && `<blockquote>${escape(quote)}</blockquote>`}${ids.length ? list("items", ids) : ""}</div></details></li>`;
+  const title = group.length ? `<code${named(gone)}>${breakable(name)}</code>` : address(name, gone);
+  const line = `<div class="what">${title}${notes([...(group.length ? [`<span class="opens">${count(group.length, unit)}</span>`] : []), ...plain(facts)])}</div>${fate(status, link)}`;
+  return group.length
+    ? `<li><details><summary class="row">${line}</summary><div class="more">${list("items", group)}</div></details></li>`
+    : `<li><div class="row">${line}</div></li>`;
 }
 
 /** A finding in the open day: every address in view. */
-export function full([name, items = "", facts = "", status = "", quote = "", gone = 0, unit = UNIT.endpoint as string]: Entry): string {
+export function full([name, items = "", facts = "", status = "", link = "", gone = 0, unit = UNIT.endpoint as string]: Entry): string {
   const ids = items ? addresses(items, name) : [name];
   const shown = ids.length > LISTED ? ids.slice(0, LISTED - 2) : ids;
   const rest = ids.slice(shown.length);
   const more = rest.length ? `<details><summary><span class="opens">${count(rest.length, `more ${unit}`)}</span></summary>${list("ids", rest, gone)}</details>` : "";
-  const result = quote ? `<details><summary><span class="opens">${status}</span></summary><blockquote>${escape(quote)}</blockquote></details>` : status && `<div class="status">${status}</div>`;
-  return `<li>${list("ids", shown, gone)}${more}${notes(plain(facts))}${result}</li>`;
+  return `<li>${list("ids", shown, gone)}${more}${notes(plain(facts))}${fate(status, link)}</li>`;
 }
 
 /** The same words without any layout, so searching the page also finds what is in a folded day. */
-export const words = ([name, items = "", facts = "", status = "", quote = ""]: Entry) => [name, ...addresses(items, name)].map(withoutTag).concat(facts, status, quote).join(" ");
+export const words = ([name, items = "", facts = "", status = ""]: Entry) => [name, ...addresses(items, name)].map(withoutTag).concat(facts, status).join(" ");

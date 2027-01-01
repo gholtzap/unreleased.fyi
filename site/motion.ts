@@ -57,7 +57,8 @@ function start(details: HTMLDetailsElement, closing: boolean) {
 
 /** Unrolls what a summary opens and slides the rest of the page along. A second click turns it around. */
 document.addEventListener("click", (event) => {
-  const details = event.target instanceof Element ? event.target.closest("summary")?.parentElement : null;
+  const pressed = event.target instanceof Element ? event.target.closest("summary, a") : null;
+  const details = pressed instanceof HTMLAnchorElement ? null : pressed?.parentElement;
   if (still.matches || !(details instanceof HTMLDetailsElement)) return;
   event.preventDefault();
   const fold = folds.get(details);

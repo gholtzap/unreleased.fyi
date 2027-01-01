@@ -1,6 +1,6 @@
 // Builds the real page from saved findings and reads what a visitor would get.
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { dayLabel, leadingDays, shortDate } from "../site/days";
@@ -10,7 +10,7 @@ import type { Finding } from "../src/findings";
 const findings: Finding[] = [
   { company: "acme", kind: "endpoint", key: "/v1/zebras", firstSeen: "2026-12-29", items: ["GET /v1/zebras", "POST /v1/zebras"], summary: "List zebras", notPublic: true, state: "unannounced", docs: "https://acme.test/docs/zebras" },
   { company: "acme", kind: "endpoint", key: "DELETE /v1/agents/{}", firstSeen: "2026-12-31", items: ["DELETE /v1/agents/{}"], summary: "Delete <b>an</b> agent", notPublic: true, state: "unannounced" },
-  { company: "globex", kind: "page", key: "https://globex.test/moon", firstSeen: "2026-12-29", items: ["https://globex.test/moon"], state: "announced", announcedOn: "2026-12-30", leadDays: 1, quote: "we went to the moon" },
+  { company: "globex", kind: "page", key: "https://globex.test/moon", firstSeen: "2026-12-29", items: ["https://globex.test/moon"], state: "announced", announcedOn: "2026-12-30", leadDays: 1, quote: "we went to the moon", link: "https://globex.test/log/moon?a=1&b=2#top" },
   { company: "acme", kind: "endpoint", key: "/v1/bulk", firstSeen: "2026-12-31", items: Array.from({ length: 20 }, (_, i) => `GET /v1/bulk/${i}`), state: "unannounced" },
   { company: "globex", kind: "endpoint", key: "/v1/lasers", firstSeen: "2026-12-01", items: ["GET /v1/lasers"], state: "withdrawn", withdrawnOn: "2026-12-29" },
 ];
@@ -34,6 +34,13 @@ function shown(draw: (entry: Entry) => string): Shown[] {
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "unannounced-site-"));
   writeFileSync(join(dir, "findings.json"), JSON.stringify(findings));
+  mkdirSync(join(dir, "pictures"));
+  for (const name of ["moon.webp", "old.webp"]) writeFileSync(join(dir, "pictures", name), name);
+  writeFileSync(join(dir, "previews.json"), JSON.stringify({
+    "https://globex.test/log/moon?a=1&b=2": { title: "We <went>", picture: "moon.webp" },
+    "https://globex.test/moon": null,
+    "https://globex.test/forgotten": { title: "Old", picture: "old.webp" },
+  }));
   writeFileSync(join(dir, "companies.json"), JSON.stringify([
     { id: "globex", name: "Globex", specs: [], sitemaps: [], announcements: ["https://globex.test/log"] },
     { id: "acme", name: "Acme", specs: [], sitemaps: [], announcements: ["https://acme.test/log"] },
@@ -72,9 +79,12 @@ test("a single endpoint keeps the company's own description, as plain text", () 
   expect(part("newest")).not.toContain("<");
 });
 
-test("a changelog match shows its date and exact words, and claims nothing more", () => {
+test("a changelog match shows its date and leads to the changelog, without quoting it", () => {
   expect(on("2026-12-29")).toContain("Changelog match Dec 30");
-  expect(on("2026-12-29")).toContain("we went to the moon");
+  for (const drawn of [days, leads]) {
+    expect(drawn[1]?.html).toContain('<a class="match" href="https://globex.test/log/moon?a=1&amp;b=2#top" target="_blank" rel="noreferrer">Changelog match Dec 30</a>');
+  }
+  expect(html).not.toContain("we went to the moon");
   expect(html).not.toMatch(/\d+ days? early/);
 });
 
@@ -125,7 +135,13 @@ test("the newest days are sent before the script, and the others after it", () =
 test("a folded day can be searched for anything it shows", () => {
   const searched = shown((entry) => ` ${words(entry)} `);
   expect(searched[1]?.text).toContain("/v1/zebras GET /v1/zebras POST /v1/zebras At least one marked not public");
-  expect(searched[1]?.text).toContain("globex.test/moon Changelog match Dec 30 we went to the moon");
+  expect(searched[1]?.text).toContain("globex.test/moon Changelog match Dec 30");
+});
+
+test("previews are sent apart from the page, and only for links that are on it", () => {
+  expect(JSON.parse(readFileSync(join(dir, "out/previews.json"), "utf8"))).toEqual({ "https://globex.test/log/moon?a=1&b=2": { title: "We <went>", picture: "moon.webp" } });
+  expect(readdirSync(join(dir, "out/pictures"))).toEqual(["moon.webp"]);
+  expect(html).not.toContain("moon.webp");
 });
 
 test("dates read as the browser would write them", () => {

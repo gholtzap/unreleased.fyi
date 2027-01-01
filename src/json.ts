@@ -8,6 +8,7 @@ export const parseJson = (text: string): Json => JSON.parse(text);
 export const isString: Check<string> = (value) => typeof value === "string";
 export const isNumber: Check<number> = (value) => typeof value === "number";
 export const isBoolean: Check<boolean> = (value) => typeof value === "boolean";
+export const isNull: Check<null> = (value) => value === null;
 export const isObject: Check<JsonObject> = (value): value is JsonObject => typeof value === "object" && value !== null && !Array.isArray(value);
 
 export const optional = <T extends Json>(check: Check<T>): Check<T | undefined> =>

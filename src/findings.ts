@@ -30,7 +30,7 @@ type Base = {
 };
 type Unannounced = Base & { state: "unannounced" };
 type Withdrawn = Base & { state: "withdrawn"; withdrawnOn: string };
-type Announced = Base & { state: "announced"; announcedOn: string; leadDays: number; quote: string };
+type Announced = Base & { state: "announced"; announcedOn: string; leadDays: number; quote: string; link: string };
 export type Finding = Unannounced | Withdrawn | Announced;
 
 const baseFields = {
@@ -41,9 +41,14 @@ export const isFinding = either(
   shape<Unannounced>({ ...baseFields, state: literal("unannounced") }),
   either(
     shape<Withdrawn>({ ...baseFields, state: literal("withdrawn"), withdrawnOn: isString }),
-    shape<Announced>({ ...baseFields, state: literal("announced"), announcedOn: isString, leadDays: isNumber, quote: isString }),
+    shape<Announced>({ ...baseFields, state: literal("announced"), announcedOn: isString, leadDays: isNumber, quote: isString, link: isString }),
   ),
 );
+/** The addresses on the timeline that open in a browser. A page that went away has nothing to show. */
+export function linksOf(f: Finding): string[] {
+  const pages = f.kind === "page" && f.state !== "withdrawn" ? f.items.filter((id) => /^https:\/\/[^*]+$/.test(id)) : [];
+  return f.state === "announced" ? [f.link, ...pages] : pages;
+}
 /** What stays the same when the state changes. */
 function baseOf(finding: Unannounced | Withdrawn): Base {
   if (finding.state === "withdrawn") {
@@ -212,6 +217,7 @@ export function advance(findings: Finding[], seen: Observation): { findings: Fin
       announcedOn: mention.date,
       leadDays: daysBetween(base.firstSeen, mention.date),
       quote: mention.quote,
+      link: mention.link,
     };
   };
 

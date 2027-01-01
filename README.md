@@ -31,9 +31,11 @@ Add a company in `companies.json`. The first read records what already exists an
 
 `bun run site` writes the timeline to `dist/index.html`. Vercel does the same after every push to `main`. Anyone can open it at https://unreleased.fyi. Preview builds need a Vercel sign-in.
 
-Today is open and every earlier day is one line that opens. When today has nothing, the newest day is open instead. The company menu can narrow the page to one or more companies. The chosen ones are part of the address, such as https://unreleased.fyi/#openai,stripe, so a view can be shared. Each finding is on the day it first appeared, under its own address. The page shows only what was recorded: addresses, dates, the company's own description of a single endpoint, and the changelog words that matched. A finding without a match has no label. It never says that something was announced, because a match only compares names.
+Today is open and every earlier day is one line that opens. When today has nothing, the newest day is open instead. The company menu can narrow the page to one or more companies. The chosen ones are part of the address, such as https://unreleased.fyi/#openai,stripe, so a view can be shared. Each finding is on the day it first appeared, under its own address. The page shows only what was recorded: addresses, dates, and the company's own description of a single endpoint. A changelog match is a link to the entry it was found in, or to the changelog when entries have no address of their own. A finding without a match has no label. It never says that something was announced, because a match only compares names.
 
 The page carries its findings as data and draws a day when someone opens it. The newest days come before the script and the older ones after it, so the page is ready before the whole file has arrived. Folded days hold their words as plain text, so searching the page still finds them.
+
+Pointing at a link shows a card with the title, description, picture and icon that the page publishes for this purpose, word for word. Each check reads newly linked pages once and saves small copies in `state/previews.json` and `state/pictures/`, so looking at a card tells the other site nothing. A page that refuses or has no title has no card, and touch screens just open the link.
 
 With a page served locally, `bun run check:ui` checks its layout.
 

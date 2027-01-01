@@ -1,8 +1,11 @@
 import type { Company } from "./config";
 import { getText } from "./http";
-import { isString, listOf, optional, parseJson, shape } from "./json";
+import { isNumber, isString, listOf, optional, parseJson, shape } from "./json";
 
-export type Entry = { date: string; text: string };
+/** `link` is the entry's own address when its source gives one, or else the page it is on. */
+export type Entry = { date: string; text: string; link: string };
+/** What a page or feed says, before its links are worked out. */
+type Dated = { date: string; text: string; link?: string };
 
 const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
 const MONTH = "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?";
@@ -25,31 +28,36 @@ const firstDate = (text: string) => {
   return m ? toDate(m) : null;
 };
 
-const decode = (s: string) =>
-  s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x?27;|&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
+const character = (code: number) => (code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : "");
+export const decode = (s: string) =>
+  s.replace(/&#x([0-9a-f]+);/gi, (_, code: string) => character(parseInt(code, 16))).replace(/&#(\d+);/g, (_, code: string) => character(Number(code)))
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
 const stripTags = (s: string) => s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]+>/g, " ");
 
-function feedEntries(text: string): Entry[] {
+function feedEntries(text: string): Dated[] {
   return [...text.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/g)].flatMap(([block]) => {
     const stamp = block.match(/<(pubDate|published|updated|dc:date)[^>]*>\s*(?:<!\[CDATA\[)?([^<\]]+)/)?.[2] ?? "";
     const date = stamp.match(/^\s*(20\d\d-\d\d-\d\d)/)?.[1] ?? firstDate(stamp);
     const links = [...block.matchAll(/https?:\/\/[^\s"'<>]+/g)].map((m) => m[0]).join(" ");
-    return date ? [{ date, text: stripTags(decode(stripTags(block))) + " " + links }] : [];
+    // RSS writes <link>address</link>. Atom writes <link href="address"/>, and can add links to other things.
+    const own = block.match(/<link>\s*(?:<!\[CDATA\[)?\s*(https?:[^<\]\s]+)/)?.[1]
+      ?? [...block.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag).find((tag) => !/\brel=["'](?!alternate)/.test(tag))?.match(/\bhref=["'](https?:[^"']+)/)?.[1];
+    return date ? [{ date, text: stripTags(decode(stripTags(block))) + " " + links, ...(own && { link: decode(own) }) }] : [];
   });
 }
 
 /** The list of topics that a Discourse forum gives for a category. */
-type Topic = { title: string; created_at: string; excerpt?: string };
-const isTopic = shape<Topic>({ title: isString, created_at: isString, excerpt: optional(isString) });
+type Topic = { title: string; created_at: string; excerpt?: string; id?: number; slug?: string };
+const isTopic = shape<Topic>({ title: isString, created_at: isString, excerpt: optional(isString), id: optional(isNumber), slug: optional(isString) });
 const isForum = shape({ topic_list: shape({ topics: listOf(isTopic) }) });
-function forumEntries(text: string): Entry[] {
+function forumEntries(text: string): Dated[] {
   const list = parseJson(text);
-  return isForum(list) ? list.topic_list.topics.map((t) => ({ date: t.created_at.slice(0, 10), text: `${t.title}\n${t.excerpt ?? ""}` })) : [];
+  return isForum(list) ? list.topic_list.topics.map((t) => ({ date: t.created_at.slice(0, 10), text: `${t.title}\n${t.excerpt ?? ""}`, ...(t.id && t.slug && { link: `/t/${t.slug}/${t.id}` }) })) : [];
 }
 
 /** Splits on dated headings. Dates inside sentences are ignored, because they often name other days. */
-function headingEntries(text: string): Entry[] {
-  const entries: Entry[] = [];
+function headingEntries(text: string): Dated[] {
+  const entries: Dated[] = [];
   let year = "";
   for (const line of text.split("\n")) {
     const heading = line.match(/^#{1,6}\s+(.*)/)?.[1];
@@ -67,7 +75,7 @@ function headingEntries(text: string): Entry[] {
   return entries;
 }
 
-function looseEntries(text: string): Entry[] {
+function looseEntries(text: string): Dated[] {
   const marks = [...text.matchAll(FULL_DATE)];
   return marks.map((m, i) => ({
     date: toDate(m),
@@ -76,7 +84,16 @@ function looseEntries(text: string): Entry[] {
   }));
 }
 
-export function parseAnnouncements(raw: string): Entry[] {
+/** The page a visitor would open. Documentation sites serve the same page as text with ".md" at the end, and forums as data with ".json". */
+const visitorPage = (url: string) => url.replace(/\.(md|json)(\?.*)?$/, "");
+
+export function parseAnnouncements(raw: string, url: string): Entry[] {
+  const isFeed = /<(rss|feed)[\s>]/.test(raw.slice(0, 2000));
+  const page = isFeed ? new URL(url).origin : visitorPage(url);
+  return read(raw).map(({ date, text, link }) => ({ date, text, link: link ? new URL(link, url).href : page }));
+}
+
+function read(raw: string): Dated[] {
   if (/<(rss|feed)[\s>]/.test(raw.slice(0, 2000))) return feedEntries(raw);
   if (raw.startsWith('{"')) return forumEntries(raw);
   const entries = pageEntries(raw);
@@ -85,7 +102,7 @@ export function parseAnnouncements(raw: string): Entry[] {
   return pageEntries(raw.replace(/<time\b[^>]*\bdatetime="(20\d\d-\d\d-\d\d)[^"]*"[^>]*>/gi, " $1 "));
 }
 
-function pageEntries(raw: string): Entry[] {
+function pageEntries(raw: string): Dated[] {
   let text = raw;
   if (/<html[\s>]/i.test(raw.slice(0, 2000))) {
     text = decode(
@@ -107,7 +124,7 @@ export async function readAnnouncements({ announcements, blogs = [] }: Pick<Comp
   const all = await Promise.all(
     [...announcements, ...blogs].map(async (url) => {
       const text = await getText(url);
-      const entries = parseAnnouncements(blogs.includes(url) ? text.replace(/<(content(?::encoded)?)[\s>][\s\S]*?<\/\1>/g, "") : text);
+      const entries = parseAnnouncements(blogs.includes(url) ? text.replace(/<(content(?::encoded)?)[\s>][\s\S]*?<\/\1>/g, "") : text, url);
       if (!entries.length) throw new Error(`${url}: no dated entries found`);
       return entries;
     }),
@@ -142,6 +159,18 @@ const VERBS: Record<string, string> = {
 const quoteAt = (text: string, m: RegExpExecArray) =>
   text.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60)
     .replace(/\]\([^)\s]*\)?/g, "]").replace(/[\[\]*|`#]/g, "").replace(/\s+/g, " ").trim();
+/** A changelog can give each entry a page below its own. Then the one named on the match's own line, or the only one in the entry, says more than the whole list. */
+function linkAt({ text, link }: Entry, m: RegExpExecArray): string {
+  const below = `${link.replace(/\/$/, "")}/`;
+  const links = [...text.matchAll(/(?<=^|[\s(])(?:https?:\/)?\/[^\s()<>"']+/g)]
+    .filter(([address]) => URL.canParse(address, link))
+    .map((found) => ({ at: found.index, href: visitorPage(new URL(found[0], link).href) }))
+    .filter(({ href }) => href.startsWith(below) && href.length > below.length && !href.includes("#"));
+  const end = m.index + m[0].length;
+  const beside = links.filter(({ at }) => !text.slice(Math.min(at, m.index), Math.max(at, end)).includes("\n"));
+  const only = new Set(links.map(({ href }) => href)).size === 1 ? links[0] : undefined;
+  return (beside.findLast(({ at }) => at < end) ?? beside[0] ?? only)?.href ?? link;
+}
 /** This close to the first sighting, one shared word is enough. Later, it is usually a coincidence. */
 const NEAR_DAYS = 3;
 
@@ -150,7 +179,7 @@ const NEAR_DAYS = 3;
  * a method and path, or a page address. When the evidence is weak it finds nothing, because a wrong
  * match hides a real finding while a missed one only leaves it on the list.
  */
-export function findMention(key: string, firstSeen: string, entries: Entry[]): { date: string; quote: string } | null {
+export function findMention(key: string, firstSeen: string, entries: Entry[]): { date: string; quote: string; link: string } | null {
   const [, tag] = key.match(/^([A-Z]+) /) ?? [];
   const method = tag && tag in VERBS ? tag : undefined;
   const isPage = key.startsWith("http") || tag === "PATH" || tag === "TEXT";
@@ -175,7 +204,7 @@ export function findMention(key: string, firstSeen: string, entries: Entry[]): {
     const name = new RegExp(`(?<![\\w.-])${last.split(/[-.]/).map(escape).join("[\\s.-]")}(?![\\w]|[.-]\\d)`, "i");
     for (const entry of entries) {
       const m = name.exec(entry.text);
-      if (m) return { date: entry.date, quote: quoteAt(entry.text, m) };
+      if (m) return { date: entry.date, quote: quoteAt(entry.text, m), link: linkAt(entry, m) };
     }
     return null;
   }
@@ -206,7 +235,7 @@ export function findMention(key: string, firstSeen: string, entries: Entry[]): {
     for (const pattern of isNear ? [...strong, ...weak] : strong) {
       const m = pattern.exec(entry.text);
       if (!m) continue;
-      return { date: entry.date, quote: quoteAt(entry.text, m) };
+      return { date: entry.date, quote: quoteAt(entry.text, m), link: linkAt(entry, m) };
     }
   }
   return null;
