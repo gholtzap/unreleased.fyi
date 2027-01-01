@@ -17,6 +17,12 @@
   "picture": "3qcgqzw3vpxo2.webp",
   "icon": "sr2i1182phek.webp"
  },
+ "https://blog.github.com/changelog/2026-07-23-agent-automation-controls-in-github-issues-in-public-preview/": {
+  "title": "Agent automation controls in GitHub Issues in public preview",
+  "description": "Agent automations increasingly label, type, assign, and close issues for you. GitHub Issues now shows the reason behind each change and lets you review them before they’re applied, so you decide how…",
+  "picture": "3qcgqzw3vpxo2.webp",
+  "icon": "sr2i1182phek.webp"
+ },
  "https://blog.github.com/changelog/2026-07-30-stacked-pull-requests-are-now-in-public-preview/": {
   "title": "Stacked pull requests are now in public preview",
   "description": "Stacked pull requests break large changes into small, reviewable pull requests. They’re an ordered series of pull requests that each represent focused layers of your change. With stacks, you can inde…",
@@ -47,6 +53,12 @@
   "picture": "4omiu3l7cpsv.webp",
   "icon": "sr2i1182phek.webp"
  },
+ "https://blog.github.com/changelog/2026-09-03-github-actions-early-september-2026-updates/": {
+  "title": "GitHub Actions: Early September 2026 updates",
+  "description": "GitHub Actions now includes three updates that give you clearer visibility and finer-grained control over your workflows.",
+  "picture": "1k5rk6veqd98r.webp",
+  "icon": "sr2i1182phek.webp"
+ },
  "https://blog.github.com/changelog/2026-09-04-new-api-endpoint-provides-privacy-safe-star-history-data/": {
   "title": "New API endpoint provides privacy-safe star history data",
   "description": "Track repository star growth over time with the new star history REST API endpoint without exposing stargazer identities.",
@@ -71,6 +83,12 @@
   "picture": "ehght4g1ae00.webp",
   "icon": "sr2i1182phek.webp"
  },
+ "https://blog.github.com/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/": {
+  "title": "Workflow execution protections in GitHub Actions generally available",
+  "description": "Workflow execution protections for GitHub Actions, previously in public preview, are now generally available for GitHub Enterprise, organizations, and repositories.",
+  "picture": "3qcgqzw3vpxo2.webp",
+  "icon": "sr2i1182phek.webp"
+ },
  "https://blog.github.com/changelog/2026-09-21-github-enterprise-adds-credential-inventory-exports/": {
   "title": "GitHub Enterprise adds credential inventory exports",
   "description": "Enterprise owners can now export a complete inventory of every credential that can access their enterprise (e.g., SSH keys, classic and fine-grained personal access tokens, OAuth App access tokens, a…",
@@ -81,6 +99,12 @@
   "title": "More ways to request and configure Copilot code reviews",
   "description": "GitHub Copilot code review now offers additional personal configurations to an expanded set of Copilot plans and an enterprise-level default setting. These improvements are now generally available:",
   "picture": "2fc9wjf2nj3ut.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-09-25-personal-saved-views-for-repository-issues-and-more/": {
+  "title": "Private saved views for repository issues and “Relates to” issue relationship is generally available",
+  "description": "Repository issues pages now support private saved views, making it easier to create and save personalized views of your issues.",
+  "picture": "1k5rk6veqd98r.webp",
   "icon": "sr2i1182phek.webp"
  },
  "https://blog.github.com/changelog/2026-09-29-repository-custom-runner-settings-for-dependabot/": {
@@ -119,6 +143,12 @@
   "picture": "2cofwq5l5wcho.webp",
   "icon": "sr2i1182phek.webp"
  },
+ "https://blog.github.com/changelog/2026-10-28-new-tools-triggers-and-cost-controls-for-copilot-automations/": {
+  "title": "New tools, triggers, and cost controls for Copilot Automations",
+  "description": "With Copilot Automations, you can combine prompts, triggers, and tools to design workflows around the way your team works. Triggers define when your automation runs (e.g., “every day at 9am” or “when…",
+  "picture": "3vcpdr48os0py.webp",
+  "icon": "sr2i1182phek.webp"
+ },
  "https://blog.github.com/changelog/2026-11-03-dependabot-version-updates-support-agent-package-manager/": {
   "title": "Dependabot version updates support Agent Package Manager",
   "description": "You can now keep your AI agent skills, prompts, and instructions up to date with Dependabot version updates for Agent Package Manager (APM).",
@@ -147,6 +177,12 @@
   "title": "Manage custom pattern dry runs via REST API",
   "description": "You can now start, monitor, and request cancellation of secret scanning custom pattern dry runs with the REST API.",
   "picture": "1k5rk6veqd98r.webp",
+  "icon": "sr2i1182phek.webp"
+ },
+ "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/": {
+  "title": "Image generation in GitHub Copilot is generally available",
+  "description": "You can describe the image you need in chat and get a file you can use in your project now that this feature is generally available.",
+  "picture": "3qcgqzw3vpxo2.webp",
   "icon": "sr2i1182phek.webp"
  },
  "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/": {
@@ -498,6 +534,12 @@
   "picture": "1vr84ksajidfd.webp",
   "icon": "2v3z3ua25nlu0.webp"
  },
+ "https://openai.com/index/introducing-the-agents-api": {
+  "title": "Introducing the Agents API",
+  "description": "Build and launch cloud agents with the Agents API, a managed service powered by the Codex harness for orchestration, long-running sessions, and tool use.",
+  "picture": "v1u0c7keqagf.webp",
+  "icon": "2v3z3ua25nlu0.webp"
+ },
  "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex": {
   "title": "Our decision on Cursor following its acquisition by SpaceX",
   "description": "Our decision to wind down our contract providing OpenAI models to Cursor following its acquisition by SpaceX.",
@@ -550,6 +592,12 @@
   "title": "Announcing Inboxes",
   "description": "The inbox for agents. Create shared inboxes, connect your own agents, and build workflows around email.",
   "picture": "3d283wlp4cq93.webp",
+  "icon": "3ltn6bii05hpt.webp"
+ },
+ "https://resend.com/blog/announcing-resend-forge": {
+  "title": "Announcing Resend Forge",
+  "description": "We've built our own MTA (Mail Transfer Agent) from scratch. It's reliable, fast, and provides best-in-class deliverability.",
+  "picture": "7czvqukqdzxb.webp",
   "icon": "3ltn6bii05hpt.webp"
  },
  "https://resend.com/changelog/account-usage-api": {

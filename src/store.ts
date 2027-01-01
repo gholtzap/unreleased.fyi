@@ -4,7 +4,7 @@ import { type Finding, isFinding } from "./findings";
 import { type Check, either, isNull, isNumber, type Json, listOf, parseJson, recordOf } from "./json";
 import { isPreview, type Preview } from "./previews";
 
-/** State is plain files so that Git shows exactly what changed and when. */
+/** State is plain files, so Git records what changed and when. */
 export class Store {
   constructor(private dir: string) {}
 
@@ -23,7 +23,7 @@ export class Store {
   failures = () => this.json("failures.json", recordOf(isNumber), {});
   saveFailures = (f: Record<string, number>) => this.write(join(this.dir, "failures.json"), JSON.stringify(f, null, 1) + "\n");
 
-  /** What linked pages say about themselves, by address. Null means a page has nothing to show or cannot be read. */
+  /** Previews by address. Null means a page has nothing to show or cannot be read. */
   previews = () => this.json("previews.json", recordOf(either(isPreview, isNull)), {});
   savePreviews = (previews: Record<string, Preview | null>) =>
     this.write(join(this.dir, "previews.json"), JSON.stringify(Object.fromEntries(Object.entries(previews).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + "\n");

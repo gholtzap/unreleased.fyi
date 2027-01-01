@@ -26,7 +26,7 @@ const earlier = find("earlier", HTMLElement);
 
 /** Days run from newest to oldest. Each is its date, then a company and its number of findings, and so on. */
 const index: [day: string, ...counts: number[]][] = JSON.parse(find("days", HTMLScriptElement).text);
-/** What was found on each day, as text until someone looks at it. */
+/** Each day's findings, as text until the day is opened. */
 const saved = find("newest", HTMLScriptElement).text.split("\n");
 
 /** Runs once everything has arrived. The older days come after the script. */
@@ -58,7 +58,7 @@ function hideOthers(node: HTMLElement) {
   for (const block of node.querySelectorAll<HTMLElement>(".company")) block.hidden = !isChosen(Number(block.dataset["company"]));
 }
 
-/** One dot for each finding: full rows of 25, then what is left. Each part is its last dot with the others as its shadows, because hundreds of elements are slow to lay out. */
+/** One dot per finding, in rows of 25. Dots are shadows of one element, because hundreds of elements are slow to lay out. */
 function dots(count: number): string {
   const block = (across: number, down: number) => {
     if (!across || !down) return "";
@@ -68,7 +68,6 @@ function dots(count: number): string {
   return block(25, Math.floor(count / 25)) + block(count % 25, 1);
 }
 
-/** Draws an earlier day when it is first opened. */
 function fill(line: Line) {
   if (line.filled) return;
   line.filled = true;
@@ -122,7 +121,6 @@ function draw() {
   }
   for (const { line, companies } of found) {
     line.node.hidden = !companies.length || open.includes(line.day);
-    // Most days look the same after a change.
     const shown = `${dayLabel(line.day, today)} ${companies.map(({ company }) => company).join()}`;
     if (line.node.hidden || line.shown === shown) continue;
     line.shown = shown;
@@ -134,7 +132,6 @@ function draw() {
     if (line.filled) hideOthers(line.found);
   }
 }
-/** Everything a filter can move. */
 const movable = () => [nothing, ...document.querySelectorAll<HTMLElement>(".lead h2, .lead .company"), ...days.map(({ node }) => node)];
 /** Draws the page again and shows what moved. An older day can only be drawn once it has arrived. */
 const redraw = () => loaded(() => glide(movable, draw));
@@ -144,7 +141,7 @@ document.addEventListener("click", (event) => {
   const line = summary && days.find(({ node }) => node === summary.parentElement);
   if (!line) return;
   if (document.readyState !== "loading") return fill(line);
-  // Too early: the day opens as soon as it has arrived.
+  // Not loaded yet. The day opens when it arrives.
   event.preventDefault();
   event.stopPropagation();
   loaded(() => summary.click());
@@ -216,14 +213,14 @@ menu.addEventListener("keydown", (event) => {
 menu.addEventListener("keyup", (event) => { if (event.key === " ") event.preventDefault(); });
 // Pressing the mouse must not take the focus from the line under it.
 menu.addEventListener("mousedown", (event) => { if (event.target !== menu) event.preventDefault(); });
-// One line is lit at a time, whether the mouse or the keyboard got there last.
+// The mouse and the keyboard share one highlighted line.
 menu.addEventListener("pointermove", (event) => {
   if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
   const line = event.target.closest("label, button")?.querySelector("input") ?? event.target.closest("button");
   if (line && line !== document.activeElement) line.focus({ preventScroll: true });
 });
 addEventListener("hashchange", redraw);
-// A tab left open overnight must not keep calling yesterday "Today".
+// Renames the days when a tab stays open past midnight.
 document.addEventListener("visibilitychange", () => loaded(draw));
 
 function start() {

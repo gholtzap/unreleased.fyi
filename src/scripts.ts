@@ -9,7 +9,7 @@ const VERSION = 1;
 const MAX_FILES = 5000;
 /** File hosts answer with any of these when a file does not exist. */
 const ABSENT = [400, 403, 404];
-/** Kept low on purpose. The first read of a large site takes a few minutes, and later reads only fetch new files. */
+/** Low on purpose. Only a site's first read is slow, because later reads fetch only new files. */
 const AT_ONCE = 2;
 type Script = { refs: string[]; items: Item[] };
 type Cache = { version: number; scripts: Record<string, Script> };
@@ -20,7 +20,7 @@ const isCache = shape<Cache>({
     items: listOf(shape<Item>({ id: isString, summary: optional(isString), notPublic: optional(isBoolean), copy: optional(isString) })),
   })),
 });
-/** What earlier runs read. Nothing, when the file is from another version. */
+/** Scripts remembered from earlier runs, if the version matches. */
 async function readCache(path: string): Promise<Record<string, Script>> {
   const file = Bun.file(path);
   if (!(await file.exists())) return {};

@@ -1,4 +1,4 @@
-// Turns findings into HTML. The build shortens them, and the page draws only the days someone looks at.
+// Turns findings into HTML. The build shortens them, and the page draws each day when it is opened.
 import type { Finding } from "../src/findings";
 import { shortDate } from "./days";
 
@@ -10,7 +10,7 @@ export type Entry = [name: string, items?: string, facts?: string | string[], st
 /** The findings of one day, by the company's place in the menu. */
 export type Day = [company: number, entries: Entry[]][];
 
-/** Most findings are endpoints, so those do not say it. */
+/** Most findings are endpoints, so only other kinds are labelled. */
 const UNIT = { endpoint: "endpoint", page: "page", code: "item" } as const;
 /** A group in the open day lists this many addresses before folding the rest. */
 const LISTED = 8;
@@ -44,7 +44,7 @@ export function entryOf({ day, gone, finding: f }: Moment): Entry {
 }
 
 const CODES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" };
-/** Text comes from other sites, so all of it goes through here. */
+/** All text from other sites goes through here. */
 export const escape = (text: string) => text.replace(/[&<>"']/g, (c) => CODES[c] ?? c);
 const withoutTag = (id: string) => id.replace(/^(TEXT|PATH|MODEL|FLAG) /, "").replace(/^https:\/\//, "");
 /** An address too long for its line breaks after a slash. */
@@ -53,13 +53,12 @@ const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 const named = (gone: 0 | 1) => (gone ? ' class="gone"' : "");
 
 const anchor = (href: string, shown: string, name = "") => `<a${name} href="${escape(href)}" target="_blank" rel="noreferrer">${shown}</a>`;
-/** Pages can be opened. Endpoints cannot. */
 function address(id: string, gone: 0 | 1 = 0): string {
   const code = `<code${named(gone)}>${breakable(id)}</code>`;
   return /^https:\/\/[^*]+$/.test(id) ? anchor(id, code) : code;
 }
 const list = (name: string, ids: string[], gone?: 0 | 1) => `<ul class="${name}">${ids.map((id) => `<li>${address(id, gone)}</li>`).join("")}</ul>`;
-/** What became of a finding. A match leads to the changelog, so readers can judge it for themselves. */
+/** Withdrawn, or a link to the changelog match. */
 const fate = (status: string, link: string) => (status && `<div class="status">${link ? anchor(link, status, ' class="match"') : status}</div>`);
 const notes = (parts: string[]) => (parts.length ? `<div class="facts">${parts.join(" ")}</div>` : "");
 const plain = (facts: string | string[]) => [facts].flat().filter(Boolean).map((fact) => `<span>${escape(fact)}</span>`);
@@ -83,5 +82,5 @@ export function full([name, items = "", facts = "", status = "", link = "", gone
   return `<li>${list("ids", shown, gone)}${more}${notes(plain(facts))}${fate(status, link)}</li>`;
 }
 
-/** The same words without any layout, so searching the page also finds what is in a folded day. */
+/** A folded day as plain text, so searching the page finds it. */
 export const words = ([name, items = "", facts = "", status = ""]: Entry) => [name, ...addresses(items, name)].map(withoutTag).concat(facts, status).join(" ");

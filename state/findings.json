@@ -269,7 +269,7 @@
   "state": "announced",
   "announcedOn": "2026-09-30",
   "leadDays": 127,
-  "quote": ".com/changelog/endive/2026-09-30/provisional-credit-issuing-disputes-balance-transaction-types.md) Issuing Non-breaking api Adds India-specific mandate detai",
+  "quote": "Adds Balance Transaction types for provisional credits for Issuing disputes",
   "link": "https://docs.stripe.com/changelog/endive/2026-09-30/provisional-credit-issuing-disputes-balance-transaction-types"
  },
  {
@@ -497,7 +497,7 @@
   "state": "announced",
   "announcedOn": "2026-12-16",
   "leadDays": 174,
-  "quote": "change? Category --- --- --- --- Adds the Contracts API for negotiated billing agreements",
+  "quote": "ements Billing Non-breaking api Adds contract details to invoices",
   "link": "https://docs.stripe.com/changelog/endive/2026-12-16/contracts-api"
  },
  {
@@ -547,11 +547,7 @@
   ],
   "summary": "Debit a Financial Address",
   "notPublic": true,
-  "state": "announced",
-  "announcedOn": "2026-06-24",
-  "leadDays": 0,
-  "quote": "ry Breaking api Adds a failure reason for received debits when the debit capability is inactive",
-  "link": "https://docs.stripe.com/changelog/dahlia/2026-06-24/received-debits-failure-reason-enum-capability-inactive"
+  "state": "unannounced"
  },
  {
   "company": "stripe",
@@ -579,11 +575,7 @@
    "POST /v1/accounts/{}/unreject"
   ],
   "summary": "Unreject an account",
-  "state": "announced",
-  "announcedOn": "2026-07-29",
-  "leadDays": 0,
-  "quote": "counts Connect Non-breaking a",
-  "link": "https://docs.stripe.com/changelog/dahlia/2026-07-29/unreject-connected-account-endpoint"
+  "state": "unannounced"
  },
  {
   "company": "stripe",
@@ -594,11 +586,7 @@
    "GET /v1/billing/alerts/{}/notifications"
   ],
   "summary": "List billing alert notifications",
-  "state": "announced",
-  "announcedOn": "2026-07-29",
-  "leadDays": 0,
-  "quote": "nnections Non-breaking api Adds deactivation event notifications for Financial Connections accounts and authorizations",
-  "link": "https://docs.stripe.com/changelog/dahlia/2026-07-29/financial-connections-deactivation-event-notifications"
+  "state": "unannounced"
  },
  {
   "company": "stripe",
@@ -620,11 +608,7 @@
    "POST /v1/crypto/onramp_sessions/{}/quote"
   ],
   "summary": "Retrieve a Crypto Customer",
-  "state": "announced",
-  "announcedOn": "2026-06-24",
-  "leadDays": 0,
-  "quote": "Adds support for the Sui network and USDsui token for crypto payments",
-  "link": "https://docs.stripe.com/changelog/dahlia/2026-06-24/sui-network-and-usdsui-token-support"
+  "state": "unannounced"
  },
  {
   "company": "stripe",
@@ -865,11 +849,7 @@
   ],
   "summary": "Update a Transaction",
   "notPublic": true,
-  "state": "announced",
-  "announcedOn": "2026-09-30",
-  "leadDays": 26,
-  "quote": "o-payment-evaluations.md) Radar Non-breaking api Adds Balance Transaction types for provisional credits for Issuing disputes",
-  "link": "https://docs.stripe.com/changelog/endive/2026-09-30/provisional-credit-issuing-disputes-balance-transaction-types"
+  "state": "unannounced"
  },
  {
   "company": "stripe",
@@ -1080,7 +1060,7 @@
   "state": "announced",
   "announcedOn": "2026-09-30",
   "leadDays": 5,
-  "quote": "ory --- --- --- --- Updates the shapes of v2 Financial Address and v2 Received Credit objects",
+  "quote": "bjects All products Breaking api Remo",
   "link": "https://docs.stripe.com/changelog/endive/2026-09-30/financial-address-and-received-credit-shape-updates"
  },
  {
@@ -1856,10 +1836,10 @@
   ],
   "summary": "Retrieves an execution environment's connection status and safe installed metadata. See [environment lifecycle](https://developers.openai.com/api/docs/guides/ag",
   "state": "announced",
-  "announcedOn": "2026-07-28",
+  "announcedOn": "2026-09-10",
   "leadDays": 0,
-  "quote": "A new field report shows how scientists use AI coding agents to modernize scientific computing, accelerating software de",
-  "link": "https://openai.com/index/scientific-computing-agentic-ai"
+  "quote": "Introducing the Agents API Build and launch cloud agents with the Agent",
+  "link": "https://openai.com/index/introducing-the-agents-api"
  },
  {
   "company": "openai",
@@ -1899,7 +1879,7 @@
   "state": "announced",
   "announcedOn": "2026-09-10",
   "leadDays": 0,
-  "quote": "ld agents with a managed Codex harness while OpenAI handles session orchestration, context compaction, and recovery. Use durab",
+  "quote": "Sep 10 Feature · Model: gpt-live-1 · API: v1/live/sessions GPT-Live-1",
   "link": "https://developers.openai.com/api/docs/changelog"
  },
  {
@@ -1966,7 +1946,7 @@
   "state": "announced",
   "announcedOn": "2026-09-28",
   "leadDays": 9,
-  "quote": "0:00 GMT https://openai.com/index/towards-safety-cases-for-frontier-ai-training https://openai.com/index/towards-safety-cases-for-frontier-ai-training",
+  "quote": "Towards safety cases for frontier AI training Our early guideline",
   "link": "https://openai.com/index/towards-safety-cases-for-frontier-ai-training"
  },
  {
@@ -2005,7 +1985,7 @@
   "state": "announced",
   "announcedOn": "2026-10-02",
   "leadDays": 0,
-  "quote": "Oct 2 Feature · API: v1/agents/sessions Added item history for individual root-agent turns",
+  "quote": "nai.com/api/docs/guides/agents-api/sessions/events.mdfetch-items-and-turns) in the Agents API public beta. Retrieve a turn's messages",
   "link": "https://developers.openai.com/api/docs/changelog"
  },
  {
@@ -2018,10 +1998,10 @@
   ],
   "summary": "Create a decision",
   "state": "announced",
-  "announcedOn": "2026-08-28",
+  "announcedOn": "2026-10-06",
   "leadDays": 0,
-  "quote": "Our decision on Cursor following its acquisition by SpaceX",
-  "link": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex"
+  "quote": "ture · Model: gpt-6-luna · API: v1/decisions Released the Decisions API",
+  "link": "https://developers.openai.com/api/docs/changelog"
  },
  {
   "company": "openai",
@@ -2048,7 +2028,7 @@
   "state": "announced",
   "announcedOn": "2026-10-09",
   "leadDays": 1,
-  "quote": "x before attaching it to an Agents API session. Prewarming improves latency by creating and co",
+  "quote": "sted sandbox before attaching it to an Agents API session.",
   "link": "https://developers.openai.com/api/docs/changelog"
  },
  {
@@ -2184,11 +2164,7 @@
    "POST /organization/health/alert_rules/{}"
   ],
   "summary": "Retrieve a health alert",
-  "state": "announced",
-  "announcedOn": "2026-12-03",
-  "leadDays": 2,
-  "quote": "Dec 3 Feature Released Health alerts",
-  "link": "https://developers.openai.com/api/docs/changelog"
+  "state": "unannounced"
  },
  {
   "company": "openai",
@@ -2204,11 +2180,7 @@
    "POST /organization/projects/{}/health/alert_rules/{}"
   ],
   "summary": "Retrieve a project health alert",
-  "state": "announced",
-  "announcedOn": "2026-12-03",
-  "leadDays": 2,
-  "quote": "Dec 3 Feature Released Health alerts",
-  "link": "https://developers.openai.com/api/docs/changelog"
+  "state": "unannounced"
  },
  {
   "company": "openai",
@@ -2220,11 +2192,7 @@
    "POST /organization"
   ],
   "summary": "Get organization",
-  "state": "announced",
-  "announcedOn": "2026-10-21",
-  "leadDays": 0,
-  "quote": "which service tiers projects can use in Platform settings. Organization settings can restrict service tiers for all projects. See",
-  "link": "https://developers.openai.com/api/docs/changelog"
+  "state": "unannounced"
  },
  {
   "company": "openai",
@@ -2324,7 +2292,7 @@
   "state": "announced",
   "announcedOn": "2026-12-11",
   "leadDays": 0,
-  "quote": "I: v1/organization/text_watermarking · API: v1/organization/projects/{project_id}/text_watermarking If your organization has access to text watermarking, you",
+  "quote": "Feature · API: v1/organization/text_watermarking · API: v1/organization/projects/{project_id}/text_watermarking If your organization has access to text watermarking, you",
   "link": "https://developers.openai.com/api/docs/changelog"
  },
  {
@@ -2463,11 +2431,7 @@
    "POST /v1/organizations/workspaces/{}/service_accounts",
    "POST /v1/organizations/workspaces/{}/service_accounts/{}"
   ],
-  "state": "announced",
-  "announcedOn": "2026-07-14",
-  "leadDays": 0,
-  "quote": "manage the people in your Claude Enterprise (claude.ai) organization with the Admin API (see the Admin API reference",
-  "link": "https://platform.claude.com/docs/en/release-notes/overview"
+  "state": "unannounced"
  },
  {
   "company": "anthropic",
@@ -2685,7 +2649,7 @@
   "state": "announced",
   "announcedOn": "2026-10-20",
   "leadDays": 0,
-  "quote": "beta with the webhooks-2026-10-07 beta header. Its /v1/organizations/webhooks endpoints",
+  "quote": "in beta with the webhooks-2026-10-07 beta header. Its /v1/organizations/webhooks endpoints",
   "link": "https://platform.claude.com/docs/en/release-notes/overview"
  },
  {
@@ -2699,7 +2663,7 @@
   "state": "announced",
   "announcedOn": "2026-10-29",
   "leadDays": 6,
-  "quote": "the analytics-usage-cost-2026-08-24 beta header. Its /v1/organizations/analytics/usage and /v1/organizations/analytics/cost endpoints report to",
+  "quote": "th the analytics-usage-cost-2026-08-24 beta header. Its /v1/organizations/analytics/usage and /v1/organizations/analytics/cost endpoints report to",
   "link": "https://platform.claude.com/docs/en/release-notes/overview"
  },
  {
@@ -2711,10 +2675,10 @@
    "GET /v1/organizations/analytics/cost"
   ],
   "state": "announced",
-  "announcedOn": "2026-10-22",
-  "leadDays": 0,
-  "quote": "closed context and tools can improve quality while reducing cost and latency. Here’s when and how to migrate. Claude Platfor",
-  "link": "https://claude.com/blog"
+  "announcedOn": "2026-10-29",
+  "leadDays": 6,
+  "quote": "beta header. Its /v1/organizations/analytics/usage and /v1/organizations/analytics/cost endpoints report token usage and cost for Claude Console a",
+  "link": "https://platform.claude.com/docs/en/release-notes/overview"
  },
  {
   "company": "anthropic",
@@ -2740,7 +2704,7 @@
   "state": "announced",
   "announcedOn": "2026-10-23",
   "leadDays": 0,
-  "quote": "experimental-claude-tag-2026-10-21 beta header. Its /v1/organizations/claude_tag/ endpoints read and change Claude Tag",
+  "quote": "the experimental-claude-tag-2026-10-21 beta header. Its /v1/organizations/claude_tag/ endpoints read and change Claude Tag",
   "link": "https://platform.claude.com/docs/en/release-notes/overview"
  },
  {
@@ -2859,9 +2823,9 @@
    "GET /v1/organizations/analytics/projects"
   ],
   "state": "announced",
-  "announcedOn": "2026-11-23",
-  "leadDays": 0,
-  "quote": "er days. On November 24, 2026, a fix for an undercount of project activity in the Claude Enterprise Analytics API",
+  "announcedOn": "2026-11-30",
+  "leadDays": -1,
+  "quote": "ence, in beta for Claude Enterprise organizations, at GET /v1/organizations/analytics/projects. The classic project usage endpoint reports classic projec",
   "link": "https://platform.claude.com/docs/en/release-notes/overview"
  },
  {
@@ -2936,8 +2900,8 @@
   ],
   "state": "announced",
   "announcedOn": "2026-12-03",
-  "leadDays": 0,
-  "quote": "i) can now read and replace the GitHub repositories and the plugins in an Access bundle. The endpoints are in beta for Claude Enterprise organizati",
+  "leadDays": -5,
+  "quote": "de/claude-tag-bundle-repositories) and Manage a Claude Tag Bundle’s plugins",
   "link": "https://platform.claude.com/docs/en/release-notes/overview"
  },
  {
@@ -2951,8 +2915,8 @@
   ],
   "state": "announced",
   "announcedOn": "2026-12-03",
-  "leadDays": 0,
-  "quote": "-claude/claude-tag-api) can now read and replace the GitHub repositories and the plugins in an Access bundle. The endpoints are in beta for Claude Enterprise organizati",
+  "leadDays": -5,
+  "quote": "laude-tag-2026-10-21 beta header. See Manage a Claude Tag Bundle’s repositories",
   "link": "https://platform.claude.com/docs/en/release-notes/overview"
  },
  {
@@ -3038,7 +3002,7 @@
   "state": "announced",
   "announcedOn": "2026-12-22",
   "leadDays": 1,
-  "quote": "://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials) and Manage a Claude Tag Bundle’s domains",
+  "quote": "n/manage-claude/claude-tag-api) can now manage a Claude Tag Bundle’s service credentials and allowed or blocked domains. The endpoints are in beta f",
   "link": "https://platform.claude.com/docs/en/release-notes/overview"
  },
  {
@@ -3056,7 +3020,7 @@
   "state": "announced",
   "announcedOn": "2026-12-22",
   "leadDays": 1,
-  "quote": "n/manage-claude/claude-tag-api) can now manage a Claude Tag Bundle’s service credentials and allowed or blocked domains. The endpoints are in beta for Claude Enterprise organizati",
+  "quote": "claude/claude-tag-api/credentials) and Manage a Claude Tag Bundle’s domains",
   "link": "https://platform.claude.com/docs/en/release-notes/overview"
  },
  {
@@ -3133,11 +3097,7 @@
    "POST /suppressions/batch/remove"
   ],
   "summary": "Create a suppression",
-  "state": "announced",
-  "announcedOn": "2026-07-28",
-  "leadDays": 12,
-  "quote": "Jul 28, 2026 /changelog/suppression-list-support Email Suppressions Manage your team's suppr",
-  "link": "https://resend.com/changelog/suppression-list-support"
+  "state": "unannounced"
  },
  {
   "company": "resend",
@@ -3223,7 +3183,7 @@
   "state": "announced",
   "announcedOn": "2026-08-27",
   "leadDays": 6,
-  "quote": "-api Email Metrics API Get deliverability and engagement metrics through the new Email Metrics API. /humans/diel-duarte D Diel Duarte",
+  "quote": "Aug 27, 2026 /changelog/email-metrics-api Email Metrics API Get deliverability and engagement",
   "link": "https://resend.com/changelog/email-metrics-api"
  },
  {
@@ -3388,10 +3348,10 @@
   ],
   "summary": "Enable Forge for a domain",
   "state": "announced",
-  "announcedOn": "2026-12-03",
-  "leadDays": 15,
-  "quote": "Let your agent activate Forge Your agent can now move a domain to Resend Forge through the MCP server, the CLI, or the API. /humans/lucas-",
-  "link": "https://resend.com/changelog/activate-forge-api"
+  "announcedOn": "2026-10-23",
+  "leadDays": -26,
+  "quote": "Announcing Resend Forge https://resend.com/blog/announcing-resend-for",
+  "link": "https://resend.com/blog/announcing-resend-forge"
  },
  {
   "company": "resend",
@@ -3509,7 +3469,7 @@
   "state": "announced",
   "announcedOn": "2026-05-14",
   "leadDays": 17,
-  "quote": "multiple report types. Added user_id field to /docs/none/ /cra/credit_profile/report/get response. The user_id field is already present in the r",
+  "quote": "multiple report types. Added user_id field to /docs/none/ /cra/credit_profile/report/get response. The user_id field is already present in the reque",
   "link": "https://plaid.com/docs/changelog/"
  },
  {
@@ -3548,9 +3508,9 @@
   ],
   "summary": "Retrieve a CRA Report for provided user",
   "state": "announced",
-  "announcedOn": "2026-06-18",
-  "leadDays": 0,
-  "quote": "k/token/create or /docs/api/products/check-legacy/cracheck_reportcreate /cra/check_report/create . Clients will no longer be able to gen",
+  "announcedOn": "2026-10-13",
+  "leadDays": 83,
+  "quote": "a/report/create and /docs/api/products/check/crareportget /cra/report/get , to consolidate and simplify API workflows. Older /cra/che",
   "link": "https://plaid.com/docs/changelog/"
  },
  {
@@ -3600,9 +3560,9 @@
   ],
   "summary": "List Link Identity Match attempts",
   "state": "announced",
-  "announcedOn": "2026-07-24",
-  "leadDays": 0,
-  "quote": "token in onSuccess and an object-based exit() signature) to match the Link Web SDK, and adding stable Layer and Identity Match events with a complete Layer React example. See the h",
+  "announcedOn": "2026-10-13",
+  "leadDays": 57,
+  "quote": "y: Released /docs/api/products/identity/identitymatchlist /identity/match/list endpoint, which returns a paginated list of /docs/identity/",
   "link": "https://plaid.com/docs/changelog/"
  },
  {
@@ -3652,7 +3612,7 @@
   "state": "announced",
   "announcedOn": "2026-10-08",
   "leadDays": 52,
-  "quote": "/docs/api/webhooks/webhook-events/betawebhook_eventslist /beta/webhook_events/list , a beta endpoint to help customers manage missed webh",
+  "quote": "/docs/api/webhooks/webhook-events/betawebhook_eventslist /beta/webhook_events/list , a beta endpoint to help customers manage missed webhooks.",
   "link": "https://plaid.com/docs/changelog/"
  },
  {
@@ -3691,9 +3651,9 @@
   ],
   "summary": "Create a CRA Report for provided user",
   "state": "announced",
-  "announcedOn": "2026-09-03",
-  "leadDays": 0,
-  "quote": "o Servicing. Added the /docs/api/products/check-legacy/cra_report_updated CRA_REPORT_UPDATED webhook, fired when a subscribed report is r",
+  "announcedOn": "2026-10-13",
+  "leadDays": 11,
+  "quote": "et of endpoints, /docs/api/products/check/crareportcreate /cra/report/create and /docs/api/products/check/crareportget /cra/report/get",
   "link": "https://plaid.com/docs/changelog/"
  },
  {
@@ -3735,7 +3695,7 @@
   "state": "announced",
   "announcedOn": "2026-12-01",
   "leadDays": 32,
-  "quote": "ayments, added /docs/api/users/usertransferlimitsget /user/transfer/limits/get , which returns a user's guarantee limits, and an optio",
+  "quote": "eed Payments, added /docs/api/users/usertransferlimitsget /user/transfer/limits/get , which returns a user's guarantee limits, and an optional",
   "link": "https://plaid.com/docs/changelog/"
  },
  {
@@ -3748,11 +3708,7 @@
    "POST /wallet/payee/verification/get"
   ],
   "summary": "Create a payee verification",
-  "state": "announced",
-  "announcedOn": "2026-12-15",
-  "leadDays": 0,
-  "quote": "0 values each in webhook_types and webhook_codes . Identity Verification and Monitor are now enabled by default in Sandbox. In Sandb",
-  "link": "https://plaid.com/docs/changelog/"
+  "state": "unannounced"
  },
  {
   "company": "plaid",
@@ -3837,11 +3793,7 @@
    "PATCH /guilds/{}/requests/{}"
   ],
   "summary": "List join requests for guild, optionally filtered by application status",
-  "state": "announced",
-  "announcedOn": "2026-05-05",
-  "leadDays": 0,
-  "quote": "remium scope. To receive Nitro subscription level, you must request the identify.premium scope during OAuth authorization. With",
-  "link": "https://discord.com/developers/docs/change-log"
+  "state": "unannounced"
  },
  {
   "company": "discord",
@@ -3983,9 +3935,9 @@
   ],
   "summary": "Returns the permissions a role grants in this channel, applying the channel's permission overwrites on top of the role's guild-level permissions.",
   "state": "announced",
-  "announcedOn": "2026-10-29",
-  "leadDays": 2,
-  "quote": "October 29, 2026 HTTP API Gateway channel-and-role-position-update-audit-logs Channel and Role Position Update",
+  "announcedOn": "2026-10-30",
+  "leadDays": 3,
+  "quote": "30, 2026 HTTP API new-endpoints-for-getting-member-and-role-permissions-for-guilds-and-channels New Endpoints for getting member an",
   "link": "https://discord.com/developers/docs/change-log"
  },
  {
@@ -3999,9 +3951,9 @@
   ],
   "summary": "Returns the fully cascaded guild-level permissions for a member, applying all of their roles including @everyone's",
   "state": "announced",
-  "announcedOn": "2026-09-18",
-  "leadDays": 0,
-  "quote": "our require the caller to be the inviter or have the MANAGE_GUILD permission. september-17-2026",
+  "announcedOn": "2026-10-30",
+  "leadDays": 3,
+  "quote": "2026 HTTP API new-endpoints-for-getting-member-and-role-permissions-for-guilds-and-channels New Endpoints for getting member and role perm",
   "link": "https://discord.com/developers/docs/change-log"
  },
  {
@@ -4022,11 +3974,7 @@
   "items": [
    "https://vercel.com/docs/cli/reviews"
   ],
-  "state": "announced",
-  "announcedOn": "2026-12-09",
-  "leadDays": 0,
-  "quote": "AI Gateway Production Index — 2026 Year in Review There is no single leader in AI because there is no longe",
-  "link": "https://vercel.com/blog/the-state-of-production-ai-in-2026"
+  "state": "unannounced"
  },
  {
   "company": "digitalocean",
@@ -4071,11 +4019,7 @@
    "https://openai.com/researcher-program/terms-of-use",
    "https://openai.com/researcher-program/vetted-researchers"
   ],
-  "state": "announced",
-  "announcedOn": "2026-11-16",
-  "leadDays": 0,
-  "quote": "sts We’re expanding our ChatGPT for Academic Researchers program to offer 200,000 researchers worldwide free access to our f",
-  "link": "https://openai.com/index/expanding-chatgpt-for-academic-researchers"
+  "state": "unannounced"
  },
  {
   "company": "openai",
@@ -4345,10 +4289,10 @@
   ],
   "summary": "Get top-level folders in a team",
   "state": "announced",
-  "announcedOn": "2026-08-03",
-  "leadDays": 0,
-  "quote": "orms, files inevitably get harder to find. We've introduced folders, so your team can add structure to files that flexes as project work evol",
-  "link": "https://www.figma.com/release-notes/?title=get-organized-with-nested-folders"
+  "announcedOn": "2026-08-10",
+  "leadDays": -1,
+  "quote": "lders endpoints for plans with nested folders enabled: GET /v2/teams/:team_id/folders (top-level folders in a team), GET /v2/folders/:folder_id/f",
+  "link": "https://developers.figma.com/docs/rest-api/changelog/"
  },
  {
   "company": "figma",
@@ -4362,10 +4306,10 @@
   ],
   "summary": "Get subfolders in a folder",
   "state": "announced",
-  "announcedOn": "2026-08-03",
-  "leadDays": 0,
-  "quote": "Get organized with nested folders f402636b-a94b-40a4-b4ee-423ad6c1c1d7",
-  "link": "https://www.figma.com/release-notes/?title=get-organized-with-nested-folders"
+  "announcedOn": "2026-08-10",
+  "leadDays": -1,
+  "quote": "2026-08-10 ​ New Added /docs/rest-api/folders-endpoints/ folders endpoints for plans with nested folders enabled: GET /v2/teams/:team_",
+  "link": "https://developers.figma.com/docs/rest-api/changelog/"
  },
  {
   "company": "figma",
@@ -4379,7 +4323,7 @@
   "state": "announced",
   "announcedOn": "2026-10-22",
   "leadDays": 0,
-  "quote": "t-api/file-endpoints/post-file-duplicate-endpoint POST /v1/files/:file_key/duplicate to duplicate files, along with the file_duplicate:write sco",
+  "quote": "rest-api/file-endpoints/post-file-duplicate-endpoint POST /v1/files/:file_key/duplicate to duplicate files, along with the file_duplicate:write sco",
   "link": "https://developers.figma.com/docs/rest-api/changelog/"
  },
  {
@@ -4394,8 +4338,8 @@
   "state": "announced",
   "announcedOn": "2026-10-22",
   "leadDays": 0,
-  "quote": "lans have more ways to manage paid AI credit usage, support team collaboration, and automate everyday workflows. http",
-  "link": "https://www.figma.com/release-notes/?title=new-controls-enterprise-admins"
+  "quote": "ed /docs/rest-api/teams-endpoints/post-team-endpoint POST /v1/teams to create teams, along with the new Team resource and teams",
+  "link": "https://developers.figma.com/docs/rest-api/changelog/"
  },
  {
   "company": "figma",
@@ -4409,8 +4353,8 @@
   "state": "announced",
   "announcedOn": "2026-10-22",
   "leadDays": 0,
-  "quote": "lans have more ways to manage paid AI credit usage, support team collaboration, and automate everyday workflows. http",
-  "link": "https://www.figma.com/release-notes/?title=new-controls-enterprise-admins"
+  "quote": "dded /docs/rest-api/teams-endpoints/get-team-endpoint GET /v1/teams/:team_id to retrieve team metadata, along with the teams:read scope.",
+  "link": "https://developers.figma.com/docs/rest-api/changelog/"
  },
  {
   "company": "figma",
@@ -4424,7 +4368,7 @@
   "state": "announced",
   "announcedOn": "2026-10-22",
   "leadDays": 0,
-  "quote": "st-api/teams-endpoints/post-team-invites-endpoint POST /v1/teams/:team_id/invites to invite team members, along with the team_members:write s",
+  "quote": "/rest-api/teams-endpoints/post-team-invites-endpoint POST /v1/teams/:team_id/invites to invite team members, along with the team_members:write s",
   "link": "https://developers.figma.com/docs/rest-api/changelog/"
  },
  {
@@ -4439,7 +4383,7 @@
   "state": "announced",
   "announcedOn": "2026-10-22",
   "leadDays": 0,
-  "quote": "t-api/folders-endpoints/post-team-folder-endpoint POST /v1/teams/:team_id/folders to create top-level folders, along with the folders:write s",
+  "quote": "rest-api/folders-endpoints/post-team-folder-endpoint POST /v1/teams/:team_id/folders to create top-level folders, along with the folders:write s",
   "link": "https://developers.figma.com/docs/rest-api/changelog/"
  },
  {
@@ -4575,7 +4519,7 @@
   "state": "announced",
   "announcedOn": "2026-10-23",
   "leadDays": 7,
-  "quote": "ould treat a wallet operation before you send it. POST /v2/policy-engine/simulate returns the action that the real operation would take. S",
+  "quote": "s would treat a wallet operation before you send it. POST /v2/policy-engine/simulate returns the action that the real operation would take. S",
   "link": "https://docs.cdp.coinbase.com/get-started/changelog"
  },
  {
@@ -4835,11 +4779,7 @@
    "POST /2/chat/conversations/{}/messages/delete"
   ],
   "summary": "Delete Chat messages",
-  "state": "announced",
-  "announcedOn": "2026-10-26",
-  "leadDays": 80,
-  "quote": "mproved Direct Message refusal error details Create Direct Message requests (POST /2/dm_conversations, POST /2/dm_conversations/:id/messages, and POST /2/dm_",
-  "link": "https://docs.x.com/changelog"
+  "state": "unannounced"
  },
  {
   "company": "x",
@@ -4896,11 +4836,7 @@
    "POST /2/account"
   ],
   "summary": "Get developer account",
-  "state": "announced",
-  "announcedOn": "2026-10-02",
-  "leadDays": 37,
-  "quote": "ts can now earn free X API credits two ways: a one-time \\$20 when an account saves its first eligible payment card, and a one-time match",
-  "link": "https://docs.x.com/changelog"
+  "state": "unannounced"
  },
  {
   "company": "x",
@@ -5078,11 +5014,7 @@
    "POST /2/chat/conversations/{}/members/remove"
   ],
   "summary": "Remove members from a Chat group conversation",
-  "state": "announced",
-  "announcedOn": "2026-09-29",
-  "leadDays": 0,
-  "quote": "nts for X Activity API Today, we added the broadcast.chat.remove event to the X Activity API",
-  "link": "https://docs.x.com/changelog"
+  "state": "unannounced"
  },
  {
   "company": "x",
@@ -5211,11 +5143,7 @@
    "POST /2/calls/{}/leave"
   ],
   "summary": "Get a call",
-  "state": "announced",
-  "announcedOn": "2026-11-05",
-  "leadDays": 18,
-  "quote": "es deprecated You can now take a stream source live in one call with POST /2/broadcasts",
-  "link": "https://docs.x.com/changelog"
+  "state": "unannounced"
  },
  {
   "company": "x",
@@ -5246,11 +5174,7 @@
    "POST /2/calls"
   ],
   "summary": "Create a call",
-  "state": "announced",
-  "announcedOn": "2026-11-05",
-  "leadDays": 14,
-  "quote": "es deprecated You can now take a stream source live in one call with POST /2/broadcasts",
-  "link": "https://docs.x.com/changelog"
+  "state": "unannounced"
  },
  {
   "company": "x",
@@ -5360,9 +5284,9 @@
   ],
   "summary": "Go Live on a Source",
   "state": "announced",
-  "announcedOn": "2026-09-29",
+  "announcedOn": "2026-11-05",
   "leadDays": 0,
-  "quote": "Broadcast chat removal events for X Activity API Today, we added the broadcast.chat.remove event to the X Activity API",
+  "quote": "d You can now take a stream source live in one call with POST /2/broadcasts. It",
   "link": "https://docs.x.com/changelog"
  },
  {
@@ -5374,11 +5298,7 @@
    "GET /2/broadcasts/categories"
   ],
   "summary": "List Live Categories",
-  "state": "announced",
-  "announcedOn": "2026-12-11",
-  "leadDays": 29,
-  "quote": "notified in real time when the user changes the title, live category, chat option, or replay availability of a broadcast they own that is live or has ended. The payload lists what",
-  "link": "https://docs.x.com/changelog#dec-11-2026"
+  "state": "unannounced"
  },
  {
   "company": "x",
@@ -5430,9 +5350,9 @@
   ],
   "summary": "Get Trend Locations",
   "state": "announced",
-  "announcedOn": "2026-11-17",
+  "announcedOn": "2026-11-18",
   "leadDays": 0,
-  "quote": "Nov 17, 2026 X API v2 Trends by WOEID: location in the response GET /2/trends/by/woeid/:woeid",
+  "quote": "d Locations: every location that has trends The new GET /2/trends/locations endp",
   "link": "https://docs.x.com/changelog"
  },
  {
@@ -5457,11 +5377,7 @@
    "POST /2/chat/conversations/{}/delete"
   ],
   "summary": "Delete a Chat Conversation",
-  "state": "announced",
-  "announcedOn": "2026-12-21",
-  "leadDays": 26,
-  "quote": "hat key upload is missing a connected app's copy POST /2/chat/conversations/{id}/keys now returns a dedicated problem type when a key",
-  "link": "https://docs.x.com/changelog#dec-21-2026"
+  "state": "unannounced"
  },
  {
   "company": "x",
@@ -5816,11 +5732,7 @@
    "GET /v4/avatar/users/{}"
   ],
   "summary": "Gets the currently wearing avatar definition for the authenticated user.",
-  "state": "announced",
-  "announcedOn": "2026-06-22",
-  "leadDays": 0,
-  "quote": "Test Introducing Offers: Roblox-Funded Promotions on Avatar Items Hi Creators, Today, we’re starting to test Offers, a",
-  "link": "https://devforum.roblox.com/t/test-introducing-offers-roblox-funded-promotions-on-avatar-items/4698092"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -5842,11 +5754,7 @@
    "PATCH /v2/avatar"
   ],
   "summary": "Sets the avatar to the incoming avatar using field masks.",
-  "state": "announced",
-  "announcedOn": "2026-07-07",
-  "leadDays": 0,
-  "quote": "tions and a More Consistent Marketplace: Unifying 2D and 3D Avatar Item Publishing Update July 13, 2026 Update July 7, 20",
-  "link": "https://devforum.roblox.com/t/building-stronger-protections-and-a-more-consistent-marketplace-unifying-2d-and-3d-avatar-item-publishing/4722717"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -5857,11 +5765,7 @@
    "PATCH /v4/avatar"
   ],
   "summary": "Sets the avatar to the incoming avatar using field masks.",
-  "state": "announced",
-  "announcedOn": "2026-08-17",
-  "leadDays": 0,
-  "quote": "Update to Avatar Body Validation: Ensuring Consistent Scaling for Avatars Ke",
-  "link": "https://devforum.roblox.com/t/update-to-avatar-body-validation-ensuring-consistent-scaling-for-avatars/4817186"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -5966,11 +5870,7 @@
    "POST /v1/external/{}/sso/saml/assertion-consumer-service"
   ],
   "summary": "Signs a user up for Roblox and links the account to the authenticated external provider ID.",
-  "state": "announced",
-  "announcedOn": "2026-08-24",
-  "leadDays": 0,
-  "quote": "Creators, You can now integrate Roblox directly into your external tools, custom web dashboards, and CI/CD pipelines across th",
-  "link": "https://devforum.roblox.com/t/new-opencloud-apis-for-analytics-events-experiments-and-thumbnail-personalization/4828676"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -6085,11 +5985,7 @@
    "POST /v1/social/{}/disconnect"
   ],
   "summary": "Get social network user information if the given social auth method is connected to current user.",
-  "state": "announced",
-  "announcedOn": "2026-11-02",
-  "leadDays": 60,
-  "quote": "026 Creators, We’ve seen discussions across DevForum and social media about account bans, and we want to address this direc",
-  "link": "https://devforum.roblox.com/t/update-on-account-bans-alt-detection-and-appeals/4972565"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -6590,7 +6486,7 @@
   "state": "announced",
   "announcedOn": "2026-10-23",
   "leadDays": 8,
-  "quote": "s Hi Creators, We’re launching structured stack traces for server logs, which link stack frames in your game server error logs directly to the originating script and li",
+  "quote": "ack traces for server logs, which link stack frames in your game server error logs directly to the originating script and line numb",
   "link": "https://devforum.roblox.com/t/announcing-studio-deep-links-on-stack-traces-for-server-logs/4953062"
  },
  {
@@ -6640,7 +6536,7 @@
   "state": "announced",
   "announcedOn": "2026-10-23",
   "leadDays": 8,
-  "quote": "s Hi Creators, We’re launching structured stack traces for server logs, which link stack frames in your game server error logs directly to the originating script and li",
+  "quote": "ack traces for server logs, which link stack frames in your game server error logs directly to the originating script and line numb",
   "link": "https://devforum.roblox.com/t/announcing-studio-deep-links-on-stack-traces-for-server-logs/4953062"
  },
  {
@@ -6652,11 +6548,7 @@
    "POST /v1/ads-tracking/click"
   ],
   "summary": "Records an ad click.",
-  "state": "announced",
-  "announcedOn": "2026-10-12",
-  "leadDays": 0,
-  "quote": "Starting October 12, 2026, we’re updating how impressions, clicks, and plays from Home, Search, and Charts are recorded. This",
-  "link": "https://devforum.roblox.com/t/improved-discovery-measurement-in-creator-analytics/4930122"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -6669,7 +6561,7 @@
   "state": "announced",
   "announcedOn": "2026-10-23",
   "leadDays": 8,
-  "quote": "s Hi Creators, We’re launching structured stack traces for server logs, which link stack frames in your game server error logs directly to the originating script and li",
+  "quote": "ack traces for server logs, which link stack frames in your game server error logs directly to the originating script and line numb",
   "link": "https://devforum.roblox.com/t/announcing-studio-deep-links-on-stack-traces-for-server-logs/4953062"
  },
  {
@@ -6681,11 +6573,7 @@
    "POST /v1/sponsored-games/click"
   ],
   "summary": "Records clicks for sponsored games.",
-  "state": "announced",
-  "announcedOn": "2026-10-12",
-  "leadDays": 0,
-  "quote": "Starting October 12, 2026, we’re updating how impressions, clicks, and plays from Home, Search, and Charts are recorded. This",
-  "link": "https://devforum.roblox.com/t/improved-discovery-measurement-in-creator-analytics/4930122"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -6800,11 +6688,7 @@
    "GET /v1/assets"
   ],
   "summary": "Thumbnails assets.",
-  "state": "announced",
-  "announcedOn": "2026-10-19",
-  "leadDays": 0,
-  "quote": "ace: We’re excited to announce some updates to our In-Game Asset Creation system! What’s Changing? API Method Rename: We",
-  "link": "https://devforum.roblox.com/t/in-game-editable-image-publishing/4944421"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -6901,11 +6785,7 @@
   "items": [
    "POST /v2/stream-notifications/page"
   ],
-  "state": "announced",
-  "announcedOn": "2026-11-03",
-  "leadDays": 0,
-  "quote": "al Text in Beta, a new optional field on your game settings page for brief secondary information about your game. It’s avail",
-  "link": "https://devforum.roblox.com/t/beta-promotional-text/4973915"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -6916,11 +6796,7 @@
    "POST /v3/assets/batch",
    "POST /v3/assets/prewarm"
   ],
-  "state": "announced",
-  "announcedOn": "2026-10-19",
-  "leadDays": 0,
-  "quote": "ace: We’re excited to announce some updates to our In-Game Asset Creation system! What’s Changing? API Method Rename: We",
-  "link": "https://devforum.roblox.com/t/in-game-editable-image-publishing/4944421"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -6946,11 +6822,7 @@
    "POST /v1/bundles/create-context"
   ],
   "summary": "Create a new bundle with the provided information.",
-  "state": "announced",
-  "announcedOn": "2026-12-04",
-  "leadDays": 22,
-  "quote": "Inventory API to fetch what assets, game passes, badges or bundles a user owns, you can stop reading now. Starting today, we’",
-  "link": "https://devforum.roblox.com/t/open-cloud-auth-now-available-on-inventory-api/5014767"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -7040,11 +6912,7 @@
    "GET /v1/permissions/item-types"
   ],
   "summary": "Returns whether the authenticated user (or group on their behalf) may perform the given marketplace action for a specific asset, bundle, or look type.",
-  "state": "announced",
-  "announcedOn": "2026-12-16",
-  "leadDays": 34,
-  "quote": "startup, and MCP agents can edit during playtests, request permissions, build and test plugins in one session, and open and save p",
-  "link": "https://devforum.roblox.com/t/studio-updates-better-studio-performance-and-new-mcp-capabilities/5035671"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -7193,11 +7061,7 @@
    "POST /notifications/v1/experience-notifications/unfollow",
    "POST /notifications/v1/report-notification"
   ],
-  "state": "announced",
-  "announcedOn": "2026-12-15",
-  "leadDays": 31,
-  "quote": "Game Notifications: Scheduled Sends and New Analytics Key Takeaways You can no",
-  "link": "https://devforum.roblox.com/t/game-notifications-scheduled-sends-and-new-analytics/5033731"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -7358,11 +7222,7 @@
    "GET /v3/users/{}/badges/{}/awarded-date"
   ],
   "summary": "Gets a list of badges a user has been awarded.",
-  "state": "announced",
-  "announcedOn": "2026-12-03",
-  "leadDays": 0,
-  "quote": "Find where players stop playing, check a change, or set up badges by granting your agent access through MCP permi&hellip;",
-  "link": "https://devforum.roblox.com/t/studio-mcp-server-updates-more-open-cloud-access-and-avatar-item-validation/5014640"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -7430,11 +7290,7 @@
    "GET /v2/users/{}/friends/find"
   ],
   "summary": "Get a paginated list of all friends for the specified user.",
-  "state": "announced",
-  "announcedOn": "2026-12-03",
-  "leadDays": 0,
-  "quote": "s to the Studio MCP Server. Expanding Open Cloud Access: Find where players stop playing, check a change, or set up badge",
-  "link": "https://devforum.roblox.com/t/studio-mcp-server-updates-more-open-cloud-access-and-avatar-item-validation/5014640"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -7544,11 +7400,7 @@
    "GET /studio-plugin-api/v1/plugins"
   ],
   "summary": "Gets plugin details by ids.",
-  "state": "announced",
-  "announcedOn": "2026-10-27",
-  "leadDays": 0,
-  "quote": "alien: You can now capture :camera_with_flash: individual plugin windows within Studio with Ctrl + Shift + 2 and the Screenshot Plugin action. Here’s a beautifully formatted table o&helli",
-  "link": "https://devforum.roblox.com/t/plugin-screenshot-support-in-studio/4960927"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -7563,11 +7415,7 @@
    "POST /universe-analytics-insights/v2/universes/{}/insights/snooze"
   ],
   "summary": "Returns detailed data for one insight.",
-  "state": "announced",
-  "announcedOn": "2026-12-10",
-  "leadDays": 2,
-  "quote": "elease Badges Updates: Awarded Dates, Rarity Stats, Badges Insights, and More Key Takeaways Badges now support 100-badge batch",
-  "link": "https://devforum.roblox.com/t/full-release-badges-updates-awarded-dates-rarity-stats-badges-insights-and-more/5026424"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -7704,11 +7552,7 @@
    "POST /universes/v1/user/universes/{}/places"
   ],
   "summary": "Creates a place in an experience by copying a template place.",
-  "state": "announced",
-  "announcedOn": "2026-12-09",
-  "leadDays": 0,
-  "quote": "can join their friends directly on reserved servers in the places you enroll, and those joins count to&hellip;",
-  "link": "https://devforum.roblox.com/t/beta-let-players-join-friends-in-reserved-servers/5025081"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -7746,11 +7590,7 @@
    "PUT /brand-platform/v1/brand-metadata/creator/contact-info"
   ],
   "summary": "Get creator account info.",
-  "state": "announced",
-  "announcedOn": "2026-12-08",
-  "leadDays": 0,
-  "quote": "idelity Motion: Leveling Up Roblox Character Movement Hello Creators, Today we’re releasing High-Fidelity Motion into Studio Be",
-  "link": "https://devforum.roblox.com/t/studio-beta-high-fidelity-motion-leveling-up-roblox-character-movement/5023799"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -7882,11 +7722,7 @@
    "POST /cloud/v2/notifications/{}:cancel"
   ],
   "summary": "List Scheduled Notifications",
-  "state": "announced",
-  "announcedOn": "2026-12-15",
-  "leadDays": 0,
-  "quote": "Game Notifications: Scheduled Sends and New Analytics Key Takeaways You can no",
-  "link": "https://devforum.roblox.com/t/game-notifications-scheduled-sends-and-new-analytics/5033731"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -8019,11 +7855,7 @@
    "POST /game-runtime/v1/universes/{}/places/{}/versions/{}/game-servers"
   ],
   "summary": "List active GameServers for a place, optionally scoped to a specific place version. Paginated: pass the previous response's `nextPageToken` back as `pageToken` ",
-  "state": "announced",
-  "announcedOn": "2026-12-16",
-  "leadDays": 0,
-  "quote": "Run More Than One Team Test for a Place Key Takeaways You can now test your change while a collabor",
-  "link": "https://devforum.roblox.com/t/run-more-than-one-team-test-for-a-place/5035727"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -8149,11 +7981,7 @@
    "GET /catalog-api/v1/favorites/users/{}/favorites/{}/assets"
   ],
   "summary": "Lists the marketplace assets favorited by a given user with the given assetTypeId.",
-  "state": "announced",
-  "announcedOn": "2026-12-16",
-  "leadDays": 0,
-  "quote": "Full Release Luau Asset Creation APIs for Plugins, MCP, Open-Cloud Hi Creators, Lu",
-  "link": "https://devforum.roblox.com/t/full-release-luau-asset-creation-apis-for-plugins-mcp-open-cloud/5035325"
+  "state": "unannounced"
  },
  {
   "company": "roblox",
@@ -8450,7 +8278,7 @@
   "state": "announced",
   "announcedOn": "2026-07-17",
   "leadDays": 1,
-  "quote": "or a single day: GET /enterprises/{enterprise}/copilot/metrics/reports/repos-1-day?day=YYYY-MM-DD GET /orgs/{org}/copilot/metrics/reports/",
+  "quote": "return a per-repository report for a single day: GET /enterprises/{enterprise}/copilot/metrics/reports/repos-1-day?day=YYYY-MM-DD GET /orgs/{org}/copilot/metrics/reports/",
   "link": "https://blog.github.com/changelog/2026-07-17-repository-level-github-copilot-usage-metrics-generally-available/"
  },
  {
@@ -8465,7 +8293,7 @@
   "state": "announced",
   "announcedOn": "2026-07-17",
   "leadDays": 1,
-  "quote": "or a single day: GET /enterprises/{enterprise}/copilot/metrics/reports/repos-1-day?day=YYYY-MM-DD GET /orgs/{org}/copilot/metrics/reports/",
+  "quote": "copilot/metrics/reports/repos-1-day?day=YYYY-MM-DD GET /orgs/{org}/copilot/metrics/reports/repos-1-day?day=YYYY-MM-DD Each response returns the following act",
   "link": "https://blog.github.com/changelog/2026-07-17-repository-level-github-copilot-usage-metrics-generally-available/"
  },
  {
@@ -8480,10 +8308,10 @@
   ],
   "summary": "List issue suggestions",
   "state": "announced",
-  "announcedOn": "2026-06-18",
-  "leadDays": 0,
-  "quote": ". If potential matches are found, they appear inline in the issue creation form with up to three suggestions. You can review the suggested issues or continue creating y",
-  "link": "https://blog.github.com/changelog/2026-06-18-duplicate-detection-and-issue-fields-mcp-support-for-github-issues/"
+  "announcedOn": "2026-07-23",
+  "leadDays": 1,
+  "quote": "g on each suggestion before making a decision. Use has:suggestions in issue search to find issues with changes waiting for review. Repo",
+  "link": "https://blog.github.com/changelog/2026-07-23-agent-automation-controls-in-github-issues-in-public-preview/"
  },
  {
   "company": "github",
@@ -8510,11 +8338,7 @@
    "POST /repos/{}/{}/stacks/{}/unstack"
   ],
   "summary": "List pull request stacks",
-  "state": "announced",
-  "announcedOn": "2026-07-30",
-  "leadDays": 2,
-  "quote": "sts that each represent focused layers of your change. With stacks, you can inde… The post Stacked pull requests are now in",
-  "link": "https://blog.github.com/changelog/2026-07-30-stacked-pull-requests-are-now-in-public-preview/"
+  "state": "unannounced"
  },
  {
   "company": "github",
@@ -8549,11 +8373,7 @@
    "GET /repos/{}/{}/stargazers/count"
   ],
   "summary": "Get stargazer count",
-  "state": "announced",
-  "announcedOn": "2026-08-20",
-  "leadDays": 0,
-  "quote": "change, and when it happened. Because Code Quality billing counts active committers on enabled repositories, you can now see",
-  "link": "https://blog.github.com/changelog/2026-08-20-track-github-code-quality-enablement-changes-in-the-audit-log/"
+  "state": "unannounced"
  },
  {
   "company": "github",
@@ -8564,11 +8384,7 @@
    "GET /enterprises/{}/members/{}/teams"
   ],
   "summary": "List enterprise teams for a user",
-  "state": "announced",
-  "announcedOn": "2026-08-25",
-  "leadDays": 0,
-  "quote": "very repository, which helps your governance and compliance teams report across the whole organization instead of individuall",
-  "link": "https://blog.github.com/changelog/2026-08-25-rule-insights-dashboard-generally-available/"
+  "state": "unannounced"
  },
  {
   "company": "github",
@@ -8580,10 +8396,10 @@
   ],
   "summary": "Get runner version end-of-life schedule for an organization",
   "state": "announced",
-  "announcedOn": "2026-08-31",
-  "leadDays": 0,
-  "quote": "plans. Model Deprecation date Suggested alternative Gemini 3.1 Pro 2026-09-01",
-  "link": "https://blog.github.com/changelog/2026-08-31-selected-github-copilot-models-deprecated/"
+  "announcedOn": "2026-09-03",
+  "leadDays": 1,
+  "quote": "-grained control over your workflows. New REST API for runner version deprecations A new REST API returns when registration and runtime s",
+  "link": "https://blog.github.com/changelog/2026-09-03-github-actions-early-september-2026-updates/"
  },
  {
   "company": "github",
@@ -8595,10 +8411,10 @@
   ],
   "summary": "Get runner version end-of-life schedule for a repository",
   "state": "announced",
-  "announcedOn": "2026-08-31",
-  "leadDays": 0,
-  "quote": "plans. Model Deprecation date Suggested alternative Gemini 3.1 Pro 2026-09-01",
-  "link": "https://blog.github.com/changelog/2026-08-31-selected-github-copilot-models-deprecated/"
+  "announcedOn": "2026-09-03",
+  "leadDays": 1,
+  "quote": "-grained control over your workflows. New REST API for runner version deprecations A new REST API returns when registration and runtime s",
+  "link": "https://blog.github.com/changelog/2026-09-03-github-actions-early-september-2026-updates/"
  },
  {
   "company": "github",
@@ -8609,11 +8425,7 @@
    "GET /repos/{}/{}/stargazers/history"
   ],
   "summary": "Get repository star history",
-  "state": "announced",
-  "announcedOn": "2026-09-04",
-  "leadDays": 1,
-  "quote": "Track repository star growth over time with the new star history REST API endpoint without exposing stargazer identities. The post New API endpoint provides privacy-s",
-  "link": "https://blog.github.com/changelog/2026-09-04-new-api-endpoint-provides-privacy-safe-star-history-data/"
+  "state": "unannounced"
  },
  {
   "company": "github",
@@ -8628,7 +8440,7 @@
   "state": "announced",
   "announcedOn": "2026-09-10",
   "leadDays": 0,
-  "quote": "n for selected repositories, users can use the /orgs/{org}/code-scanning/ai-scan and /repos/{owner}/{repo}/code-scanning/ai-scan endpoint",
+  "quote": "s of AI Scan for selected repositories, users can use the /orgs/{org}/code-scanning/ai-scan and /repos/{owner}/{repo}/code-scanning/ai-scan endpoint",
   "link": "https://blog.github.com/changelog/2026-09-10-ai-scan-for-pull-request-apis-in-public-preview/"
  },
  {
@@ -8644,7 +8456,7 @@
   "state": "announced",
   "announcedOn": "2026-09-10",
   "leadDays": 0,
-  "quote": "n for selected repositories, users can use the /orgs/{org}/code-scanning/ai-scan and /repos/{owner}/{repo}/code-scanning/ai-scan endpoint",
+  "quote": "users can use the /orgs/{org}/code-scanning/ai-scan and /repos/{owner}/{repo}/code-scanning/ai-scan endpoints. This public preview is available on github.co",
   "link": "https://blog.github.com/changelog/2026-09-10-ai-scan-for-pull-request-apis-in-public-preview/"
  },
  {
@@ -8661,10 +8473,10 @@
   ],
   "summary": "List organization Actions policies",
   "state": "announced",
-  "announcedOn": "2026-09-15",
-  "leadDays": 0,
-  "quote": "vel, helping security and compliance teams apply consistent policies across their enterprise. Previously, enforcement only preve",
-  "link": "https://blog.github.com/changelog/2026-09-15-enforce-github-advanced-security-configurations/"
+  "announcedOn": "2026-09-17",
+  "leadDays": 1,
+  "quote": "ter/control-workflow-execution https://docs.github.com/rest/actions/policies https://blog.github.com/changelog/2026-09-17-workflow-execu",
+  "link": "https://blog.github.com/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/"
  },
  {
   "company": "github",
@@ -8680,10 +8492,10 @@
   ],
   "summary": "List repository Actions policies",
   "state": "announced",
-  "announcedOn": "2026-09-15",
-  "leadDays": 0,
-  "quote": "vel, helping security and compliance teams apply consistent policies across their enterprise. Previously, enforcement only preve",
-  "link": "https://blog.github.com/changelog/2026-09-15-enforce-github-advanced-security-configurations/"
+  "announcedOn": "2026-09-17",
+  "leadDays": 1,
+  "quote": "ter/control-workflow-execution https://docs.github.com/rest/actions/policies https://blog.github.com/changelog/2026-09-17-workflow-execu",
+  "link": "https://blog.github.com/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/"
  },
  {
   "company": "github",
@@ -8697,10 +8509,10 @@
   ],
   "summary": "List issues related to an issue",
   "state": "announced",
-  "announcedOn": "2026-08-20",
-  "leadDays": 0,
-  "quote": "ing it easier to focus on the work that’s still open. The issue dependency REST API endpoints (blocked_by, blocking, and relates_to) now filter results based on the token’s granted scope.",
-  "link": "https://blog.github.com/changelog/2026-08-20-pin-projects-views-and-milestones-to-the-repository-sidebar/"
+  "announcedOn": "2026-09-25",
+  "leadDays": 1,
+  "quote": "Private saved views for repository issues and “Relates to” issue relationship is generally available https://blog.github.c",
+  "link": "https://blog.github.com/changelog/2026-09-25-personal-saved-views-for-repository-issues-and-more/"
  },
  {
   "company": "github",
@@ -8773,10 +8585,10 @@
   ],
   "summary": "List automations for a repository",
   "state": "announced",
-  "announcedOn": "2026-09-21",
-  "leadDays": 0,
-  "quote": "matically call the new REST API endpoints to build your own reporting and automation. This release is available now for GitHub Enterprise Clou",
-  "link": "https://blog.github.com/changelog/2026-09-21-github-enterprise-adds-credential-inventory-exports/"
+  "announcedOn": "2026-10-28",
+  "leadDays": 15,
+  "quote": "ve events from the external system and call the Trigger an automation API , passing in relevant context. 24 new GitHub triggers",
+  "link": "https://blog.github.com/changelog/2026-10-28-new-tools-triggers-and-cost-controls-for-copilot-automations/"
  },
  {
   "company": "github",
@@ -9117,11 +8929,7 @@
    "GET /agents/repos/{}/{}/automations/configuration"
   ],
   "summary": "Get repository automation configuration",
-  "state": "announced",
-  "announcedOn": "2026-12-08",
-  "leadDays": 0,
-  "quote": "t turn off alerts on repositories with an enforced security configuration that enables Dependabot alerts. It also skips repositories",
-  "link": "https://blog.github.com/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/"
+  "state": "unannounced"
  },
  {
   "company": "github",
@@ -9135,7 +8943,7 @@
   "state": "announced",
   "announcedOn": "2026-12-16",
   "leadDays": 2,
-  "quote": "et started, send a POST request to /repos/{owner}/{repo}/code-scanning/agentic-autofixes with an alert_numbers array containing the alerts you wa",
+  "quote": "he alert list. To get started, send a POST request to /repos/{owner}/{repo}/code-scanning/agentic-autofixes with an alert_numbers array containing the alerts you wa",
   "link": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
  },
  {
@@ -9154,7 +8962,7 @@
   "state": "announced",
   "announcedOn": "2026-12-15",
   "leadDays": 1,
-  "quote": "eral ways: REST API : Use PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name} to create or update an artifact. GitHub CLI :",
+  "quote": "lot automations. Explore the sample repository and the artifacts on a pull request for examples of visual comparisons, performance re",
   "link": "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/"
  },
  {
@@ -9186,13 +8994,13 @@
   ],
   "summary": "Set the Copilot in the cloud policy for an enterprise",
   "state": "announced",
-  "announcedOn": "2026-11-03",
-  "leadDays": 0,
-  "quote": "select Cloud from the environment selector. Where Copilot cloud tasks run When you run a GitHub Copilot cloud task thr",
-  "link": "https://blog.github.com/changelog/2026-11-03-github-copilot-is-now-available-in-jetbrains-air/"
+  "announcedOn": "2026-12-10",
+  "leadDays": -6,
+  "quote": "Studio Code, the GitHub Copilot app, GitHub Copilot CLI, or Copilot in the cloud on github.com and describe what you want to make. Image g",
+  "link": "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/"
  },
  {
-  "company": "cursor",
+  "company": "grok",
   "kind": "page",
   "key": "https://docs.grok.com/build/agents-window/models/grok-5-beta",
   "firstSeen": "2026-12-31",
@@ -9202,7 +9010,7 @@
   "state": "unannounced"
  },
  {
-  "company": "cursor",
+  "company": "grok",
   "kind": "page",
   "key": "https://docs.grok.com/developers/grok-5-beta",
   "firstSeen": "2026-12-31",
@@ -9212,7 +9020,7 @@
   "state": "unannounced"
  },
  {
-  "company": "cursor",
+  "company": "grok",
   "kind": "page",
   "key": "https://docs.grok.com/developers/models/grok-5-beta",
   "firstSeen": "2026-12-31",

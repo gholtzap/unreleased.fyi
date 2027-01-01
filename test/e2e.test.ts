@@ -205,6 +205,32 @@ test("a common word used for something else does not close a finding", async () 
   expect(findings().map((f) => f.state)).toEqual(Array(4).fill("announced"));
 });
 
+test("one shared word, or words far apart, do not close a finding", async () => {
+  await check("2026-06-01");
+  site["openapi.json"] = spec({
+    ...BASE_SPEC,
+    "/v1/teams": { get: op("List teams") },
+    "/v1/avatar": { get: op("Get an avatar") },
+    "/v1/runners/deprecations": { get: op("List deprecations") },
+    "/v1/policies/copilot_in_the_cloud": { get: op("Read the policy") },
+    "/v1/chats/{chat_id}/delete": { post: op("Delete a chat") },
+  });
+  await check("2026-06-02");
+  expect(findings()).toHaveLength(5);
+  site["changelog.md"] = `### June 3, 2026\n\nTeams collaborate faster. Models deprecated: see the deprecation date. We launched Avatar backgrounds. Where Copilot cloud tasks run. POST /v1/chats/{id}/keys returns a new error.\n\n${OLD_NEWS}`;
+  await check("2026-06-04");
+  expect(findings().map((f) => f.state)).toEqual(Array(5).fill("unannounced"));
+});
+
+test("an entry that names the exact address wins over an earlier one with similar words", async () => {
+  await check("2026-06-01");
+  site["openapi.json"] = spec({ ...BASE_SPEC, "/v1/runners/{runner_id}/policies": { get: op("List policies") } });
+  await check("2026-06-02");
+  site["changelog.md"] = `### June 5, 2026\n\nCall GET /v1/runners/:runner_id/policies to list them.\n\n### June 3, 2026\n\nRunner policies are easier to read.\n\n${OLD_NEWS}`;
+  await check("2026-06-06");
+  expect(firstFinding()).toMatchObject({ state: "announced", announcedOn: "2026-06-05" });
+});
+
 test("a docs page that appears later is attached to the open finding", async () => {
   await check("2026-06-01");
   site["openapi.json"] = spec({ ...BASE_SPEC, "/v1/gift_cards": { get: op("List gift cards") } });
@@ -222,7 +248,7 @@ test("a top-level resource closes on its own name", async () => {
   site["changelog.md"] = `### June 20, 2026\n\nSee usage in the dashboard.\n\n${OLD_NEWS}`;
   await check("2026-06-20");
   expect(findings().map((f) => f.state)).toEqual(["unannounced", "unannounced"]);
-  site["changelog.md"] = `### June 28, 2026\n\nManage email suppressions. Read limits with the Account Usage API.\n\n${OLD_NEWS}`;
+  site["changelog.md"] = `### June 28, 2026\n\nIntroducing Suppressions. Read limits with the Account Usage API.\n\n${OLD_NEWS}`;
   await check("2026-06-28");
   expect(findings().map((f) => f.state)).toEqual(["announced", "announced"]);
 });

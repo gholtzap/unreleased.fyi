@@ -1,7 +1,7 @@
-// Shows a card about the page behind a link while the mouse or the keyboard is on it. Touch just opens the link.
+// Shows a preview card while the mouse or keyboard is on a link. Touch opens the link.
 import type { Preview } from "../src/previews";
 
-/** Long enough that moving across the page shows nothing. */
+/** Moving across the page must not open cards. */
 const WAIT = 300;
 /** Time to move from the link to the card, or on to the next link. */
 const GRACE = 300;
@@ -27,12 +27,10 @@ async function load(): Promise<Previews> {
     const reply = await fetch("/previews.json");
     return reply.ok ? ((await reply.json()) as Previews) : {};
   } catch {
-    // Without previews, links still work.
     return {};
   }
 }
 let previews: Promise<Previews> | undefined;
-/** Read once, when someone first points at a link. */
 const read = () => previews ??= load();
 
 /** The link the card is about, or will be. */
@@ -42,7 +40,7 @@ let closing = 0;
 
 function show(image: HTMLImageElement, name: string | undefined) {
   image.hidden = !name;
-  // The last page's picture must not stay while the next one loads.
+  // Clear the last picture while the next one loads.
   image.removeAttribute("src");
   if (name) image.src = `/pictures/${name}`;
 }
@@ -108,7 +106,7 @@ function point(at: HTMLAnchorElement, x?: number) {
 function leave() {
   clearTimeout(closing);
   closing = window.setTimeout(() => {
-    // The card can have moved under a mouse that is still.
+    // The card can move under a still mouse.
     if (!card.matches(":hover")) hide();
   }, GRACE);
 }

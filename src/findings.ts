@@ -44,12 +44,11 @@ export const isFinding = either(
     shape<Announced>({ ...baseFields, state: literal("announced"), announcedOn: isString, leadDays: isNumber, quote: isString, link: isString }),
   ),
 );
-/** The addresses on the timeline that open in a browser. A page that went away has nothing to show. */
+/** The links the timeline shows. Withdrawn pages have none. */
 export function linksOf(f: Finding): string[] {
   const pages = f.kind === "page" && f.state !== "withdrawn" ? f.items.filter((id) => /^https:\/\/[^*]+$/.test(id)) : [];
   return f.state === "announced" ? [f.link, ...pages] : pages;
 }
-/** What stays the same when the state changes. */
 function baseOf(finding: Unannounced | Withdrawn): Base {
   if (finding.state === "withdrawn") {
     const { state, withdrawnOn, ...rest } = finding;
@@ -63,9 +62,9 @@ export type Change = { type: "found" | "announced" | "withdrawn"; finding: Findi
 const DAY = 86_400_000;
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY);
 const shiftDays = (day: string, n: number) => new Date(Date.parse(day) + n * DAY).toISOString().slice(0, 10);
-/** Changelogs sometimes run a little ahead of the spec. Older mentions are about something else. */
+/** Changelogs can run a little ahead of the spec. Older mentions are about something else. */
 const LOOK_BACK_DAYS = 45;
-/** Fewer new strings than this is a small wording change. They wait until there are enough. */
+/** Fewer new strings than this wait until there are enough. */
 const MIN_STRINGS = 3;
 /** More new siblings than this is one bulk change, not many features. */
 const MAX_SIBLINGS = 6;
@@ -125,7 +124,7 @@ export function groupNew(added: Item[], known: Iterable<string>, collapse = fals
   return groups;
 }
 
-/** Picks the strings that say most: plain sentences first, without placeholders, and short enough to scan. */
+/** Prefers short, plain sentences without placeholders. */
 function quoteTexts(texts: string[]): string {
   const plain = texts.filter((t) => !/[{}<>]/.test(t));
   return (plain.length ? plain : texts)
@@ -173,7 +172,7 @@ function groupCode(added: Item[], known: Set<string>): { groups: Map<string, Ite
   return { groups, waiting };
 }
 
-/** Finds a page with the feature's name as one part of its address, so readers can tell "quiet" from "secret". */
+/** Finds a page with the feature's name as one part of its address. */
 function findDocs(key: string, pages: string[]): string | undefined {
   const stem = (segment: string) => words(segment).map((w) => w.replace(/s$/, "")).join("-");
   const segments = pathOf(key).split("/").filter((s) => s && s !== "{}" && s !== "*" && !/^v\d/.test(s));
@@ -202,15 +201,14 @@ export type Observation = {
   pages: string[];
 };
 
-/** The only place a finding is created or changes state. Running it twice on the same input changes nothing. */
+/** The only place a finding is created or changes state. Repeating it on the same input changes nothing. */
 export function advance(findings: Finding[], seen: Observation): { findings: Finding[]; changes: Change[]; waiting: Set<string> } {
   const { company, kind, day } = seen;
   const visible = seen.entries.filter((e) => e.date <= day);
   const changes: Change[] = [];
   const present = new Set(seen.present.map((i) => i.id));
-  const recent = (firstSeen: string) => visible.filter((e) => e.date >= shiftDays(firstSeen, -LOOK_BACK_DAYS));
   const announce = (base: Base): Announced | null => {
-    const mention = findMention(base.key, base.firstSeen, base.key.startsWith("MODEL ") ? visible : recent(base.firstSeen));
+    const mention = findMention(base.key, base.key.startsWith("MODEL ") ? "" : shiftDays(base.firstSeen, -LOOK_BACK_DAYS), visible);
     return mention && {
       ...base,
       state: "announced",
