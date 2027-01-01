@@ -4,7 +4,7 @@ import { isNumber, isString, listOf, optional, parseJson, shape } from "./json";
 
 /** `link` is the entry's own address when its source gives one, or else the page it is on. */
 export type Entry = { date: string; text: string; link: string };
-/** What a page or feed says, before its links are worked out. */
+/** An entry before its link is resolved. */
 type Dated = { date: string; text: string; link?: string };
 
 const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
@@ -42,7 +42,7 @@ function feedEntries(text: string): Dated[] {
     // RSS writes <link>address</link>. Atom writes <link href="address"/>, and can add links to other things.
     const own = block.match(/<link>\s*(?:<!\[CDATA\[)?\s*(https?:[^<\]\s]+)/)?.[1]
       ?? [...block.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag).find((tag) => !/\brel=["'](?!alternate)/.test(tag))?.match(/\bhref=["'](https?:[^"']+)/)?.[1];
-    return date ? [{ date, text: stripTags(decode(stripTags(block))) + " " + links, ...(own && { link: decode(own) }) }] : [];
+    return date ? [{ date, text: block.split("</title>").map((part) => stripTags(decode(stripTags(part)))).join("\n") + " " + links, ...(own && { link: decode(own) }) }] : [];
   });
 }
 
@@ -144,14 +144,16 @@ export const words = (segment: string) =>
 const VAGUE = new Set(
   "list get create update delete search status config settings info data item items user users me test events event usage logs files file report reports summary run runs send batch validate enable disable cancel start stop access metadata details history messages keys key groups members features product products solutions docs guides guide api use cases overview introduction".split(" "),
 );
-/** Where something lives, not what it is. */
 const SCOPES = new Set("organization organizations project projects workspace workspaces account accounts".split(" "));
 export const isVague = (word: string) => VAGUE.has(word) || word.length < 4;
 /** Parts of a screen. Interface text ids often end with one: "taxPrep.header". */
 const UI_PARTS = new Set("header footer title subtitle body modal dialog banner card button menu panel page section row label tooltip toast form list table tab tabs sidebar nav".split(" "));
 const SKIP = new Set("the a an and or of for to in on with your how from by is new".split(" "));
 
-/** What a new method on an existing path would be called in a sentence. */
+/** Words right before the name of something new. */
+const LAUNCH = "(?:(?:[Aa]nnounc|[Ii]ntroduc|[Ll]aunch|[Rr]eleas|[Uu]nveil)(?:ed|ing)|[Mm]eet)";
+
+/** How a changelog would describe a new method on an existing path. */
 const VERBS: Record<string, string> = {
   GET: "get|retrieve|list|read|view", POST: "create|add|update|edit|change", PUT: "update|replace|set|change",
   PATCH: "update|edit|rename|change|modify", DELETE: "delete|remove|revoke",
@@ -159,7 +161,7 @@ const VERBS: Record<string, string> = {
 const quoteAt = (text: string, m: RegExpExecArray) =>
   text.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60)
     .replace(/\]\([^)\s]*\)?/g, "]").replace(/[\[\]*|`#]/g, "").replace(/\s+/g, " ").trim();
-/** A changelog can give each entry a page below its own. Then the one named on the match's own line, or the only one in the entry, says more than the whole list. */
+/** Prefers the entry's own page below the changelog: the link on the match's line, or the only one in the entry. */
 function linkAt({ text, link }: Entry, m: RegExpExecArray): string {
   const below = `${link.replace(/\/$/, "")}/`;
   const links = [...text.matchAll(/(?<=^|[\s(])(?:https?:\/)?\/[^\s()<>"']+/g)]
@@ -171,15 +173,13 @@ function linkAt({ text, link }: Entry, m: RegExpExecArray): string {
   const only = new Set(links.map(({ href }) => href)).size === 1 ? links[0] : undefined;
   return (beside.findLast(({ at }) => at < end) ?? beside[0] ?? only)?.href ?? link;
 }
-/** This close to the first sighting, one shared word is enough. Later, it is usually a coincidence. */
-const NEAR_DAYS = 3;
 
 /**
  * Finds the earliest entry that names the thing at `key`: a path like "/v1/agents/memory_stores",
- * a method and path, or a page address. When the evidence is weak it finds nothing, because a wrong
- * match hides a real finding while a missed one only leaves it on the list.
+ * a method and path, or a page address. Entries before `since` are ignored. Weak evidence finds
+ * nothing, because a wrong match hides a real finding.
  */
-export function findMention(key: string, firstSeen: string, entries: Entry[]): { date: string; quote: string; link: string } | null {
+export function findMention(key: string, since: string, entries: Entry[]): { date: string; quote: string; link: string } | null {
   const [, tag] = key.match(/^([A-Z]+) /) ?? [];
   const method = tag && tag in VERBS ? tag : undefined;
   const isPage = key.startsWith("http") || tag === "PATH" || tag === "TEXT";
@@ -187,56 +187,60 @@ export function findMention(key: string, firstSeen: string, entries: Entry[]): {
   if (tag === "TEXT") path = `/${path.replace(/\.\*?/g, "/")}`;
   if (tag === "FLAG") path = `/${path.replace(/(_ui)?_[a-z]+$/, "")}`;
   path = path.replace(/^https?:\/\/[^/]+/, "");
-  const segments = path.split("/").filter((s) => s && s !== "{}" && s !== "*" && !/^v\d/.test(s));
-  while (segments.length > 1 && /^(get|list|create|update|delete)$/.test(segments.at(-1) ?? "")) segments.pop();
+  const segments = path.split("/").filter((s) => s && s !== "{}" && s !== "*" && !/^v?\d+(\D|$)/.test(s));
+  while (segments.length > 1 && /^(get|list|create)$/.test(segments.at(-1) ?? "")) segments.pop();
   if (tag === "TEXT") while (segments.length > 1 && words(segments.at(-1) ?? "").every((w) => UI_PARTS.has(w))) segments.pop();
-  // Names in code are everyday words more often than names in an address, so they need better evidence.
+  // Names in code are often everyday words, so they need better evidence.
   const isCode = tag === "PATH" || tag === "TEXT" || tag === "FLAG";
   const last = segments.at(-1);
   if (!last) return null;
   const useful = (s: string | undefined) => words(s ?? "").filter((w) => !SKIP.has(w));
-  // Nearby, and in the same sentence.
-  const near = "(?:(?![.!?]\\s|\\n).){1,60}?";
-  const phrase = (parts: string[], gap: string) => new RegExp(`(?<![a-z0-9])${parts.join(gap)}(?![a-z0-9])`, "i");
+  // At most a few words between them, in the same sentence.
+  const near = "(?![a-z0-9])(?:(?![.!?]\\s|\\n)[^a-z0-9])+(?:[a-z0-9’'&]+(?:(?![.!?]\\s|\\n)[^a-z0-9])+){0,2}?";
+  const phrase = (parts: string[], gap: string) => new RegExp(`(?<![a-z0-9_])${parts.join(gap)}(?![a-z0-9])`, "i");
 
   if (tag === "MODEL") {
     // "gpt-9-zebra" is written "GPT-9 Zebra" in prose. A longer version number is a different model.
     const name = new RegExp(`(?<![\\w.-])${last.split(/[-.]/).map(escape).join("[\\s.-]")}(?![\\w]|[.-]\\d)`, "i");
-    for (const entry of entries) {
+    for (const entry of entries.filter((e) => e.date >= since)) {
       const m = name.exec(entry.text);
       if (m) return { date: entry.date, quote: quoteAt(entry.text, m), link: linkAt(entry, m) };
     }
     return null;
   }
+  // "/v1/files/{}/copy" can be written "/v1/files/:file_id/copy" or "v1/files/{file_id}/copy".
+  const parts = path.split("/").filter(Boolean);
+  const exact = isCode || parts.length < 2 ? [] : [new RegExp(`${method ? `(?<![A-Za-z])${method}\\W+(?:https?://[^/\\s]+)?/?` : "(?<![\\w}])"}${parts.map((p) => (p === "{}" ? "[^/\\s]+" : escape(p))).join("/")}(?![\\w-]|/[\\w{:])`, "i")];
   const strong: RegExp[] = [];
-  const weak: RegExp[] = [];
   const tail = segments.slice(segments.slice(-2).some((s) => words(s).every(isVague)) ? -3 : -2);
   const name = useful(last);
   const [firstWord = ""] = name;
-  const noun = name.map(wordPattern).join("[\\s_-]+");
+  // Only the last word can be singular or plural: "researcher program" is not "researchers program".
+  const noun = name.map((w, i) => (i < name.length - 1 ? escape(w) : wordPattern(w))).join("[\\s_-]+");
+  /** Keeps small words, so "copilot_in_the_cloud" does not match "Copilot cloud". */
+  const whole = words(last).map((w, i, all) => (i < all.length - 1 ? escape(w) : wordPattern(w)));
   if (method) {
-    if (name.length) strong.push(phrase([`(?:${VERBS[method] ?? method})(?:s|d|ed|ing)?`, noun], "\\W+(?:\\w+\\W+){0,2}?"));
+    if (name.length) strong.push(phrase([`(?:${VERBS[method] ?? method})(?:s|d|ed|ing)?`, `${noun}(?!\\.\\w)`], "\\W+(?:(?:an?|the|your|and \\w+)\\W+)*"));
   } else {
-    if (tail.length > 1) strong.push(new RegExp(`${tail.map(escape).join("(?:/[^/\\s]*)?/")}(?![\\w-])`, "i"));
+    if (tail.length > 1) strong.push(new RegExp(`${tail.map(escape).join("(?:/[^/\\s]*)?/")}(?![\\w-]|/[\\w{:])`, "i"));
     // "chatgpt.tasks": the first part is an area of the app, which nearly every entry mentions.
     const parent = (tag === "TEXT" && segments.length === 2 ? [] : useful(segments.at(-2))).filter((w) => !VAGUE.has(w) && !SCOPES.has(w)).map(wordPattern);
     const topLevel = segments.length === 1;
     const distinctive = name.filter((w) => !isVague(w)).length;
-    if (name.length > 1 && distinctive) strong.push(phrase(name.map(wordPattern), isPage && !isCode ? "\\W+(?:\\w+\\W+){0,4}?" : "[\\s_-]+"));
+    if (name.length > 1 && distinctive) strong.push(phrase(whole, isPage && !isCode ? "\\W+(?:\\w+\\W+){0,2}?" : "[\\s_-]+"));
     if (name.length && parent.length) strong.push(phrase([noun, ...parent], near), phrase([...parent, noun], near));
     if (distinctive || (topLevel && name.length)) strong.push(phrase([noun, "(?:api|endpoint)s?"], "\\s+"));
-    if (isCode) {
-      // "Daybreak" is a product. "headers" is a word.
-      if (distinctive && name.length === 1) strong.push(new RegExp(`(?<![A-Za-z0-9])${firstWord.charAt(0).toUpperCase()}${noun.slice(1)}(?![A-Za-z0-9])`));
-    } else if (distinctive && noun) ((isPage || topLevel) && firstWord.length > 5 ? strong : weak).push(phrase([noun], ""));
-  }
-  for (const entry of entries) {
-    const isNear = Math.abs(Date.parse(entry.date) - Date.parse(firstSeen)) <= NEAR_DAYS * 86_400_000;
-    for (const pattern of isNear ? [...strong, ...weak] : strong) {
-      const m = pattern.exec(entry.text);
-      if (!m) continue;
-      return { date: entry.date, quote: quoteAt(entry.text, m), link: linkAt(entry, m) };
+    if (distinctive && name.length === 1) {
+      // "Daybreak" is a product and "headers" is a word. For a site or an API, a capital is not enough: "Teams" can start any title.
+      const capital = `${firstWord.charAt(0).toUpperCase()}${noun.slice(1)}(?![A-Za-z0-9])`;
+      strong.push(new RegExp(isCode ? `(?<![A-Za-z0-9])${capital}` : `(?<![A-Za-z])${LAUNCH}\\s+(?:[\\w’']+\\s+)?${capital}(?![^\\S\\n]+(?!https?:|for |in |is |and |to |on )\\w)`));
     }
+  }
+  const recent = entries.filter((e) => e.date >= since);
+  // An exact address wins over similar words in an earlier entry.
+  for (const patterns of [exact, strong]) for (const entry of recent) for (const pattern of patterns) {
+    const m = pattern.exec(entry.text);
+    if (m) return { date: entry.date, quote: quoteAt(entry.text, m), link: linkAt(entry, m) };
   }
   return null;
 }

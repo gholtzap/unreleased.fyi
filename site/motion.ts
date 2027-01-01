@@ -1,6 +1,6 @@
-// Shows how the page got from one state to the next. Only moves, clips and fades what is already laid out, so no frame needs a new layout.
+// Page animations. They only move, clip and fade, so no frame needs a new layout.
 const EASE = "cubic-bezier(.32, .72, 0, 1)";
-/** The same curve for an animation that is played backwards. */
+/** The same curve, for animations played in reverse. */
 const EASE_BACKWARDS = "cubic-bezier(1, 0, .68, .28)";
 const TIME = 320;
 
@@ -35,7 +35,7 @@ function start(details: HTMLDetailsElement, closing: boolean) {
   const page = document.documentElement.scrollHeight;
   details.open = true;
   const height = details.offsetHeight - folded;
-  // The page is about to become too short for where the reader is, so the browser will scroll it.
+  // The page is about to become shorter than the scroll position, so the browser will scroll.
   if (!content || (closing && bottom > page)) {
     details.open = !closing;
     return;
@@ -55,7 +55,7 @@ function start(details: HTMLDetailsElement, closing: boolean) {
   parts[0]?.addEventListener("finish", () => settle(fold));
 }
 
-/** Unrolls what a summary opens and slides the rest of the page along. A second click turns it around. */
+/** Opens or closes a summary and slides the rest of the page. A second click reverses it. */
 document.addEventListener("click", (event) => {
   const pressed = event.target instanceof Element ? event.target.closest("summary, a") : null;
   const details = pressed instanceof HTMLAnchorElement ? null : pressed?.parentElement;
@@ -68,7 +68,7 @@ document.addEventListener("click", (event) => {
   for (const part of fold.parts) part.reverse();
 });
 
-/** Makes a change to the page, then slides what stayed to its new place and fades in what is new. */
+/** Applies a change, then slides what stayed and fades in what is new. */
 export function glide(select: () => HTMLElement[], change: () => void) {
   if (still.matches) return change();
   for (const fold of [...folds.values()]) settle(fold);
@@ -82,7 +82,7 @@ export function glide(select: () => HTMLElement[], change: () => void) {
     const from = before.get(node);
     if (from === to || !(seen(from) || seen(to))) return [];
     if (from === undefined) return [node.animate({ opacity: [0, 1] }, { duration: TIME - 80, delay: 80, easing: "ease-out", fill: "backwards" })];
-    // Nothing has to come from further away than just off screen.
+    // Start no further away than just off screen.
     const distance = Math.max(-innerHeight, Math.min(from - to, innerHeight));
     return [node.animate({ transform: [`translateY(${distance}px)`, "none"] }, { duration: TIME, easing: EASE })];
   });

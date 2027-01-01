@@ -14,7 +14,6 @@ type Reading = { reads: Read[]; entries: Entry[] };
 /** Specs and sitemaps can be tens of megabytes, so only a few companies are held in memory at once. */
 const COMPANIES_AT_ONCE = 6;
 
-/** Whether a page is one this company's settings ask to follow. */
 function isFollowed(company: Company, page: string): boolean {
   const has = (part: string) => `${page}/`.includes(part);
   return (company.onlyPages?.some(has) ?? true) && !company.ignorePages?.some(has);
@@ -92,7 +91,7 @@ export async function check(store: Store, companies: Company[], day: string, cac
   const failures = await store.failures();
   const changes: Change[] = [];
   const problems: { company: Company; message: string; inARow: number }[] = [];
-  // Reading waits on the network, so companies are read together and recorded in turn.
+  // Companies are read in parallel and recorded one at a time.
   const readings = await mapLimit(companies, COMPANIES_AT_ONCE, async (company) => ({ company, result: await tryReading(company, cacheDir) }));
   for (const { company, result } of readings) {
     if ("error" in result) {

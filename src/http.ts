@@ -45,7 +45,7 @@ export async function getFile(url: string): Promise<{ bytes: Uint8Array<ArrayBuf
       status = res.status;
       last = `HTTP ${res.status}`;
       await res.body?.cancel();
-      // A bot challenge is an answer: do not ask again.
+      // Never retry a bot challenge.
       if (res.headers.get("cf-mitigated") === "challenge") {
         last = `HTTP ${res.status}, the site refuses automated visitors`;
         status = undefined;
@@ -60,10 +60,9 @@ export async function getFile(url: string): Promise<{ bytes: Uint8Array<ArrayBuf
   throw new ReadError(`${url}: ${last}`, status, refused);
 }
 
-/** Runs work over a list with a limit on how much is in flight. Stops at the first error. Results keep the list's order. */
+/** Maps a list with limited concurrency. Stops at the first error and keeps the order. */
 export async function mapLimit<T, R>(items: T[], limit: number, work: (item: T) => Promise<R>): Promise<R[]> {
   const results = new Array<R>(items.length);
-  // The workers share one queue, so each item is taken once.
   const queue = items.entries();
   let failed = false;
   const worker = async () => {

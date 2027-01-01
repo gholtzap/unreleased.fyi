@@ -32,7 +32,7 @@ export function digest(changes: Change[], companies: Company[]): string {
       lines.push("", `**${title}**`, "", ...findings.slice(0, LIMIT).map(line));
       if (findings.length > LIMIT) lines.push(`- And ${findings.length - LIMIT} more in \`state/findings.json\`.`);
     };
-    // Items with no public page come first, because they are the least known.
+    // Items with no public page come first.
     section("New, and not in the changelog", of("found").sort((a, b) => Number(!!a.docs) - Number(!!b.docs)), describe);
     section("Now announced", of("announced"), (f) =>
       f.state === "announced" ? `- \`${f.key}\`, ${plural(Math.max(0, f.leadDays), "day")} after it first appeared. Changelog: "${f.quote}"` : "");

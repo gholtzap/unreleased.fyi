@@ -1,4 +1,4 @@
-/** Any value a JSON file can hold. Data from files and other sites starts here, and a check gives it a real type. */
+/** Any JSON value. The checks below narrow it to a real type. */
 export type Json = string | number | boolean | null | Json[] | JsonObject;
 export type JsonObject = { [key: string]: Json };
 export type Check<T extends Json | undefined> = (value: Json | undefined) => value is T;
@@ -22,7 +22,7 @@ export const literal = <T extends string>(...allowed: T[]): Check<T> =>
 export const either = <A extends Json, B extends Json>(a: Check<A>, b: Check<B>): Check<A | B> =>
   (value): value is A | B => a(value) || b(value);
 
-/** Checks every field of T. The compiler rejects a missing field or a check of the wrong type. Other fields are allowed. */
+/** Checks every field of T. Extra fields are allowed. */
 export const shape = <T extends JsonObject>(fields: { [K in keyof T]-?: Check<T[K]> }): Check<T> =>
   (value): value is T => {
     if (!isObject(value)) return false;
