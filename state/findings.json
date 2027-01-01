@@ -575,7 +575,8 @@
    "POST /v1/accounts/{}/unreject"
   ],
   "summary": "Unreject an account",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/account/unreject"
  },
  {
   "company": "stripe",
@@ -586,7 +587,8 @@
    "GET /v1/billing/alerts/{}/notifications"
   ],
   "summary": "List billing alert notifications",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/api/billing/alert/notifications/list"
  },
  {
   "company": "stripe",
@@ -608,7 +610,8 @@
    "POST /v1/crypto/onramp_sessions/{}/quote"
   ],
   "summary": "Retrieve a Crypto Customer",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://stripe.com/crypto"
  },
  {
   "company": "stripe",
@@ -849,7 +852,8 @@
   ],
   "summary": "Update a Transaction",
   "notPublic": true,
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://docs.stripe.com/financial-connections/transactions"
  },
  {
   "company": "stripe",
@@ -1703,7 +1707,11 @@
    "POST /v2/money_management/outbound_setup_intents/create_from_financial_connections"
   ],
   "summary": "Create an Outbound Setup Intent from a Financial Connections Account",
-  "state": "unannounced"
+  "state": "announced",
+  "announcedOn": "2026-12-16",
+  "leadDays": 2,
+  "quote": "ripe.com/changelog/endive/2026-12-16/outbound-setup-intents-create-from-financial-connections.md) Treasury, Payouts Non-breaking api Adds one-",
+  "link": "https://docs.stripe.com/changelog/endive/2026-12-16/outbound-setup-intents-create-from-financial-connections"
  },
  {
   "company": "stripe",
@@ -2164,7 +2172,8 @@
    "POST /organization/health/alert_rules/{}"
   ],
   "summary": "Retrieve a health alert",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/health"
  },
  {
   "company": "openai",
@@ -2180,7 +2189,8 @@
    "POST /organization/projects/{}/health/alert_rules/{}"
   ],
   "summary": "Retrieve a project health alert",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/health"
  },
  {
   "company": "openai",
@@ -2192,7 +2202,8 @@
    "POST /organization"
   ],
   "summary": "Get organization",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://developers.openai.com/api/reference/resources/admin/subresources/organization"
  },
  {
   "company": "openai",
@@ -2431,7 +2442,8 @@
    "POST /v1/organizations/workspaces/{}/service_accounts",
    "POST /v1/organizations/workspaces/{}/service_accounts/{}"
   ],
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://platform.claude.com/settings/organization"
  },
  {
   "company": "anthropic",
@@ -3097,7 +3109,8 @@
    "POST /suppressions/batch/remove"
   ],
   "summary": "Create a suppression",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://resend.com/docs/api-reference/suppressions/add-batch-suppressions"
  },
  {
   "company": "resend",
@@ -4836,7 +4849,8 @@
    "POST /2/account"
   ],
   "summary": "Get developer account",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://docs.x.com/x-api/account/ensure-developer-account"
  },
  {
   "company": "x",
@@ -5143,7 +5157,8 @@
    "POST /2/calls/{}/leave"
   ],
   "summary": "Get a call",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://docs.x.com/x-api/calls/cancel-a-scheduled-call"
  },
  {
   "company": "x",
@@ -5174,7 +5189,8 @@
    "POST /2/calls"
   ],
   "summary": "Create a call",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://docs.x.com/x-api/calls/cancel-a-scheduled-call"
  },
  {
   "company": "x",
@@ -5732,7 +5748,8 @@
    "GET /v4/avatar/users/{}"
   ],
   "summary": "Gets the currently wearing avatar definition for the authenticated user.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/avatar"
  },
  {
   "company": "roblox",
@@ -5754,7 +5771,8 @@
    "PATCH /v2/avatar"
   ],
   "summary": "Sets the avatar to the incoming avatar using field masks.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/avatar"
  },
  {
   "company": "roblox",
@@ -5765,7 +5783,8 @@
    "PATCH /v4/avatar"
   ],
   "summary": "Sets the avatar to the incoming avatar using field masks.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/avatar"
  },
  {
   "company": "roblox",
@@ -5985,7 +6004,8 @@
    "POST /v1/social/{}/disconnect"
   ],
   "summary": "Get social network user information if the given social auth method is connected to current user.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://www.roblox.com/spotlight/social"
  },
  {
   "company": "roblox",
@@ -6548,7 +6568,8 @@
    "POST /v1/ads-tracking/click"
   ],
   "summary": "Records an ad click.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/PluginToolbarButton/Click"
  },
  {
   "company": "roblox",
@@ -6573,7 +6594,8 @@
    "POST /v1/sponsored-games/click"
   ],
   "summary": "Records clicks for sponsored games.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/PluginToolbarButton/Click"
  },
  {
   "company": "roblox",
@@ -6688,7 +6710,8 @@
    "GET /v1/assets"
   ],
   "summary": "Thumbnails assets.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/audio/assets"
  },
  {
   "company": "roblox",
@@ -6785,7 +6808,8 @@
   "items": [
    "POST /v2/stream-notifications/page"
   ],
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/Pages"
  },
  {
   "company": "roblox",
@@ -6796,7 +6820,8 @@
    "POST /v3/assets/batch",
    "POST /v3/assets/prewarm"
   ],
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/audio/assets"
  },
  {
   "company": "roblox",
@@ -6822,7 +6847,8 @@
    "POST /v1/bundles/create-context"
   ],
   "summary": "Create a new bundle with the provided information.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/resources/feature-packages/bundles"
  },
  {
   "company": "roblox",
@@ -7061,7 +7087,8 @@
    "POST /notifications/v1/experience-notifications/unfollow",
    "POST /notifications/v1/report-notification"
   ],
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/notifications"
  },
  {
   "company": "roblox",
@@ -7222,7 +7249,8 @@
    "GET /v3/users/{}/badges/{}/awarded-date"
   ],
   "summary": "Gets a list of badges a user has been awarded.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/production/publishing/badges"
  },
  {
   "company": "roblox",
@@ -7290,7 +7318,8 @@
    "GET /v2/users/{}/friends/find"
   ],
   "summary": "Get a paginated list of all friends for the specified user.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/libraries/string/find"
  },
  {
   "company": "roblox",
@@ -7400,7 +7429,8 @@
    "GET /studio-plugin-api/v1/plugins"
   ],
   "summary": "Gets plugin details by ids.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/reference/engine/classes/Plugin"
  },
  {
   "company": "roblox",
@@ -7415,7 +7445,8 @@
    "POST /universe-analytics-insights/v2/universes/{}/insights/snooze"
   ],
   "summary": "Returns detailed data for one insight.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/production/analytics/insights"
  },
  {
   "company": "roblox",
@@ -7552,7 +7583,8 @@
    "POST /universes/v1/user/universes/{}/places"
   ],
   "summary": "Creates a place in an experience by copying a template place.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/places"
  },
  {
   "company": "roblox",
@@ -7590,7 +7622,8 @@
    "PUT /brand-platform/v1/brand-metadata/creator/contact-info"
   ],
   "summary": "Get creator account info.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/ip-licensing/creators"
  },
  {
   "company": "roblox",
@@ -7722,7 +7755,8 @@
    "POST /cloud/v2/notifications/{}:cancel"
   ],
   "summary": "List Scheduled Notifications",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/notifications"
  },
  {
   "company": "roblox",
@@ -7855,7 +7889,8 @@
    "POST /game-runtime/v1/universes/{}/places/{}/versions/{}/game-servers"
   ],
   "summary": "List active GameServers for a place, optionally scoped to a specific place version. Paginated: pass the previous response's `nextPageToken` back as `pageToken` ",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/cloud/reference/features/places"
  },
  {
   "company": "roblox",
@@ -7981,7 +8016,8 @@
    "GET /catalog-api/v1/favorites/users/{}/favorites/{}/assets"
   ],
   "summary": "Lists the marketplace assets favorited by a given user with the given assetTypeId.",
-  "state": "unannounced"
+  "state": "unannounced",
+  "docs": "https://create.roblox.com/docs/audio/assets"
  },
  {
   "company": "roblox",
@@ -8384,7 +8420,8 @@
    "GET /enterprises/{}/members/{}/teams"
   ],
   "summary": "List enterprise teams for a user",
-  "state": "unannounced"
+  "state": "withdrawn",
+  "withdrawnOn": "2027-01-01"
  },
  {
   "company": "github",

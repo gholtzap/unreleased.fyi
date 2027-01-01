@@ -510,6 +510,11 @@
   "picture": "1k2i5aowrf2t2.webp",
   "icon": "kaez551u813p.webp"
  },
+ "https://docs.stripe.com/changelog/endive/2026-12-16/outbound-setup-intents-create-from-financial-connections": {
+  "title": "Adds an endpoint for creating Outbound Setup Intents from Financial Connections Accounts",
+  "picture": "32kq5ajmxogad.webp",
+  "icon": "kaez551u813p.webp"
+ },
  "https://docs.x.com/changelog": {
   "title": "X API changelog and release notes - X",
   "description": "Release notes and version history for the X API v2, Enterprise APIs, Ads API, SDKs, streaming, webhooks, and the developer platform.",
