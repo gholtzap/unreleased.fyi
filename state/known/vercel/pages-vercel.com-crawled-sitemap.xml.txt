@@ -341,6 +341,7 @@ https://vercel.com/ai-gateway/models/labs/quiverai
 https://vercel.com/ai-gateway/models/labs/recraft
 https://vercel.com/ai-gateway/models/labs/recursive
 https://vercel.com/ai-gateway/models/labs/reflection
+https://vercel.com/ai-gateway/models/labs/river
 https://vercel.com/ai-gateway/models/labs/sakana
 https://vercel.com/ai-gateway/models/labs/scaledown
 https://vercel.com/ai-gateway/models/labs/spacexai
@@ -636,6 +637,7 @@ https://vercel.com/ai-gateway/models/providers/recraft
 https://vercel.com/ai-gateway/models/providers/recursive
 https://vercel.com/ai-gateway/models/providers/reflection
 https://vercel.com/ai-gateway/models/providers/relace
+https://vercel.com/ai-gateway/models/providers/river
 https://vercel.com/ai-gateway/models/providers/runware
 https://vercel.com/ai-gateway/models/providers/sail-research
 https://vercel.com/ai-gateway/models/providers/sakana
@@ -678,6 +680,7 @@ https://vercel.com/ai-gateway/models/recraft/recraft-v4.1-utility-pro
 https://vercel.com/ai-gateway/models/recursive/flint-v1.1
 https://vercel.com/ai-gateway/models/reflection/beam
 https://vercel.com/ai-gateway/models/reflection/beam-contributor
+https://vercel.com/ai-gateway/models/river/river-1-base
 https://vercel.com/ai-gateway/models/sakana/fugu-max
 https://vercel.com/ai-gateway/models/sakana/fugu-ultra
 https://vercel.com/ai-gateway/models/sakana/fugu-ultra-v2

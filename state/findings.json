@@ -9155,5 +9155,76 @@
    "FLAG fmx_manage_messages_simplified_logging_symmetry_enabled"
   ],
   "state": "unannounced"
+ },
+ {
+  "company": "vercel",
+  "kind": "page",
+  "key": "https://vercel.com/ai-gateway/models/labs/river",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "https://vercel.com/ai-gateway/models/labs/river"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "vercel",
+  "kind": "page",
+  "key": "https://vercel.com/ai-gateway/models/providers/river",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "https://vercel.com/ai-gateway/models/providers/river"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "vercel",
+  "kind": "page",
+  "key": "https://vercel.com/ai-gateway/models/river/river-1-base",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "https://vercel.com/ai-gateway/models/river/river-1-base"
+  ],
+  "state": "announced",
+  "announcedOn": "2027-01-01",
+  "leadDays": 0,
+  "quote": "-ai-gateway http://www.w3.org/1999/xhtml https://vercel.com/ai-gateway/models/river/river-1-base https://huggingface.co/riverai-org/River-1-Base https://ver",
+  "link": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway"
+ },
+ {
+  "company": "lovable",
+  "kind": "page",
+  "key": "https://lovable.dev/build/*",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "https://lovable.dev/build/accountant-website-builder",
+   "https://lovable.dev/build/agency-website-builder",
+   "https://lovable.dev/build/automotive-website-builder",
+   "https://lovable.dev/build/bakery-website-builder",
+   "https://lovable.dev/build/barber-website-builder",
+   "https://lovable.dev/build/booking-app-builder",
+   "https://lovable.dev/build/cafe-website-builder",
+   "https://lovable.dev/build/cleaning-business-website-builder",
+   "https://lovable.dev/build/consultant-website-builder",
+   "https://lovable.dev/build/contractor-website-builder",
+   "https://lovable.dev/build/dentist-website-builder",
+   "https://lovable.dev/build/digital-menu-builder",
+   "https://lovable.dev/build/electrician-website-builder",
+   "https://lovable.dev/build/food-truck-website-builder",
+   "https://lovable.dev/build/gym-website-builder",
+   "https://lovable.dev/build/hair-salon-website-builder",
+   "https://lovable.dev/build/hotel-website-builder",
+   "https://lovable.dev/build/internal-tool-builder",
+   "https://lovable.dev/build/landscaping-website-builder",
+   "https://lovable.dev/build/law-firm-website-builder",
+   "https://lovable.dev/build/medical-clinic-website-builder",
+   "https://lovable.dev/build/nail-salon-website-builder",
+   "https://lovable.dev/build/photography-website-builder",
+   "https://lovable.dev/build/plumber-website-builder",
+   "https://lovable.dev/build/spa-website-builder",
+   "https://lovable.dev/build/therapist-website-builder",
+   "https://lovable.dev/build/travel-agency-website-builder",
+   "https://lovable.dev/build/yoga-studio-website-builder"
+  ],
+  "state": "unannounced"
  }
 ]
