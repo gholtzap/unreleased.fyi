@@ -9065,5 +9065,95 @@
    "https://docs.grok.com/developers/models/grok-5-beta"
   ],
   "state": "unannounced"
+ },
+ {
+  "company": "whatsapp",
+  "kind": "code",
+  "key": "FLAG participant_label_enabled",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "FLAG participant_label_enabled"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "whatsapp",
+  "kind": "code",
+  "key": "FLAG mex_get_privacy_contact_list_enabled",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "FLAG mex_get_privacy_contact_list_enabled"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "whatsapp",
+  "kind": "code",
+  "key": "FLAG companion_contact_change_enabled",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "FLAG companion_contact_change_enabled"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "whatsapp",
+  "kind": "code",
+  "key": "FLAG mm_message_level_feedback_not_interested_menu_enabled",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "FLAG mm_message_level_feedback_not_interested_menu_enabled"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "whatsapp",
+  "kind": "code",
+  "key": "FLAG mm_opt_out_lid_migration_enabled",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "FLAG mm_opt_out_lid_migration_enabled"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "whatsapp",
+  "kind": "code",
+  "key": "FLAG mm_opt_out_enabled",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "FLAG mm_opt_out_enabled"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "whatsapp",
+  "kind": "code",
+  "key": "FLAG mm_user_controls_unified_stop_enabled",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "FLAG mm_user_controls_unified_stop_enabled"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "whatsapp",
+  "kind": "code",
+  "key": "FLAG mm_user_controls_unified_logging_symmetry_enabled",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "FLAG mm_user_controls_unified_logging_symmetry_enabled"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "whatsapp",
+  "kind": "code",
+  "key": "FLAG fmx_manage_messages_simplified_logging_symmetry_enabled",
+  "firstSeen": "2027-01-01",
+  "items": [
+   "FLAG fmx_manage_messages_simplified_logging_symmetry_enabled"
+  ],
+  "state": "unannounced"
  }
 ]
