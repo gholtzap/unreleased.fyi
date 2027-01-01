@@ -3,6 +3,7 @@ import { type Entry, readAnnouncements } from "./announcements";
 import { type Company, specUrl } from "./config";
 import { advance, type Change, type Finding } from "./findings";
 import { getText, mapLimit, messageOf } from "./http";
+import { readPreviews } from "./previews";
 import { type Item, type Kind, parseSpec, readSitemap } from "./sources";
 import { readScripts } from "./scripts";
 import type { Store } from "./store";
@@ -106,5 +107,6 @@ export async function check(store: Store, companies: Company[], day: string, cac
     changes.push(...saved.changes);
   }
   await store.saveFailures(failures);
+  await readPreviews(store, companies, findings);
   return { changes, problems };
 }

@@ -1,7 +1,9 @@
 // Writes the timeline as one static page. Usage: bun site/build.ts [output folder] [state folder] [company list]
-import { mkdir } from "node:fs/promises";
+import { cp, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { type Company, loadCompanies } from "../src/config";
+import { linksOf } from "../src/findings";
+import { pageOf } from "../src/previews";
 import { Store } from "../src/store";
 import { LEADING } from "./days";
 import { type Day, entryOf, escape, type Moment } from "./draw";
@@ -21,7 +23,8 @@ const choice = ({ id, name }: Company) => `<label><input type="checkbox" value="
 const data = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
 
 const companies = (await loadCompanies(list)).sort((a, b) => a.name.localeCompare(b.name));
-const findings = await new Store(state).findings();
+const store = new Store(state);
+const findings = await store.findings();
 const strangers = new Set(findings.map((f) => f.company)).difference(new Set(companies.map((c) => c.id)));
 if (strangers.size) throw new Error(`Findings for companies that are not in ${list}: ${[...strangers].join(", ")}`);
 
@@ -60,4 +63,10 @@ const parts: Record<string, string> = {
 const template = await Bun.file(join(import.meta.dir, "index.html")).text();
 await mkdir(out, { recursive: true });
 await Bun.write(join(out, "index.html"), template.replace(/%([A-Z]+)%/g, (whole: string, name: string) => parts[name] ?? whole));
+// Previews are their own file, which is read when someone first points at a link.
+const saved = await store.previews();
+const previews = Object.fromEntries([...new Set(findings.flatMap(linksOf).map(pageOf))].flatMap((page) => (saved[page] ? [[page, saved[page]]] : [])));
+await Bun.write(join(out, "previews.json"), JSON.stringify(previews));
+await mkdir(join(out, "pictures"), { recursive: true });
+for (const name of new Set(Object.values(previews).flatMap(({ picture, icon }) => [picture, icon]))) if (name) await cp(store.picturePath(name), join(out, "pictures", name));
 console.log(`${findings.length} findings on ${days.length} days written to ${join(out, "index.html")}`);

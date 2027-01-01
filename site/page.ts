@@ -2,6 +2,7 @@
 import { dayLabel, leadingDays } from "./days";
 import { type Day, type Entry, escape, full, row, words } from "./draw";
 import { glide } from "./motion";
+import "./preview";
 
 function find<T extends HTMLElement>(id: string, type: new () => T): T {
   const node = document.getElementById(id);

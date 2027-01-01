@@ -1,6 +1,6 @@
 // Runs the real command against a small company site served from this process.
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type Finding, isFinding } from "../src/findings";
@@ -8,7 +8,7 @@ import { listOf, parseJson } from "../src/json";
 
 const areFindings = listOf(isFinding);
 
-type Reply = string | number;
+type Reply = string | number | Blob;
 let site: Record<string, Reply> = {};
 let server: ReturnType<typeof Bun.serve>;
 let dir = "";
@@ -32,7 +32,7 @@ beforeAll(() => {
       requests.push(name);
       const reply = site[name];
       if (reply === "challenge") return new Response("Just a moment...", { status: 429, headers: { "cf-mitigated": "challenge" } });
-      if (typeof reply === "string") return new Response(reply);
+      if (typeof reply === "string" || reply instanceof Blob) return new Response(reply);
       return new Response("no", { status: reply ?? 404 });
     },
   });
@@ -388,11 +388,18 @@ test("scripts on another host are read only when that host is listed", async () 
 });
 
 const DATED = {
-  "a feed that wraps its dates": `<?xml version="1.0"?><feed><entry><updated><![CDATA[2026-06-02T14:59:13.771Z]]></updated><title><![CDATA[Meet Moonrise]]></title></entry></feed>`,
+  "a feed that wraps its dates": `<?xml version="1.0"?><feed><entry><link rel="self" href="https://acme.test/feed"/><link href="https://acme.test/blog/moonrise?a=1&amp;b=2"/><updated><![CDATA[2026-06-02T14:59:13.771Z]]></updated><title><![CDATA[Meet Moonrise]]></title></entry></feed>`,
   "a page that writes dates only for machines": `<html><body><article><time dateTime="2026-06-02T10:00:00Z">2 hours ago</time><h2>Meet Moonrise</h2></article></body></html>`,
-  "a page that writes dates with dots": `<html><body><h2>2026.06.02</h2><p>Meet Moonrise</p></body></html>`,
+  "a page that writes dates with dots": `<html><body><h2>2026.06.02</h2><a href="/changelog/moonrise"><p>Meet Moonrise</p></a><a href="/about">About</a></body></html>`,
   // "bumped_at" is the last reply, not the announcement.
-  "a forum's list of topics": JSON.stringify({ topic_list: { topics: [{ title: "Hello", created_at: "2026-06-03T01:00:00.000Z", bumped_at: "2026-06-08T00:00:00Z", slug: "hello" }, { title: "Meet Moonrise", excerpt: "Hello", created_at: "2026-06-02T21:45:04.119Z", bumped_at: "2026-06-09T00:00:00Z", slug: "meet-moonrise" }] } }),
+  "a forum's list of topics": JSON.stringify({ topic_list: { topics: [{ title: "Hello", created_at: "2026-06-03T01:00:00.000Z", bumped_at: "2026-06-08T00:00:00Z", slug: "hello" }, { title: "Meet Moonrise", excerpt: "Hello", created_at: "2026-06-02T21:45:04.119Z", bumped_at: "2026-06-09T00:00:00Z", slug: "meet-moonrise", id: 7 }] } }),
+};
+/** Where each of them says the entry is. The third of them names no address, so its page is used. */
+const LINKS: Record<string, string> = {
+  "a feed that wraps its dates": "https://acme.test/blog/moonrise?a=1&b=2",
+  "a page that writes dates only for machines": "/changelog",
+  "a page that writes dates with dots": "/changelog/moonrise",
+  "a forum's list of topics": "/t/meet-moonrise/7",
 };
 for (const [name, text] of Object.entries(DATED)) {
   test(`announcements are read from ${name}`, async () => {
@@ -401,9 +408,45 @@ for (const [name, text] of Object.entries(DATED)) {
     site["pages.xml"] = urls("/", "/pricing", "/features/agents", "/moonrise");
     const run = await check("2026-06-03");
     expect(run.log).not.toContain("Could not read");
-    expect(firstFinding()).toMatchObject({ state: "announced", announcedOn: "2026-06-02" });
+    expect(firstFinding()).toMatchObject({ state: "announced", announcedOn: "2026-06-02", link: new URL(LINKS[name] ?? "", server.url).href });
   });
 }
+
+const PNG = new Blob([Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64")]);
+test("a linked page is read once for its own title, description and picture", async () => {
+  const post = (head: string) => `<html><head>${head}</head><body><svg><title>Logo</title></svg></body></html>`;
+  await check("2026-06-01");
+  site["openapi.json"] = spec({ ...BASE_SPEC, "/v1/moonrise": { get: op("Get Moonrise") }, "/v1/sunset": { get: op("Get Sunset") }, "/v1/router": { get: op("Get Router") } });
+  const at = (day: string, title: string, link: string) => `<item><title>${title}</title><link>${link}</link><pubDate>${day} Jun 2026</pubDate></item>`;
+  // The last one is an address on a home network, which must never be read and then shown to everyone.
+  site["changelog.md"] = `<rss>${at("2", "Meet Moonrise", `${server.url}moonrise#top`)}${at("2", "Meet Sunset", `${server.url}sunset`)}${at("2", "Meet Router", "http://192.168.1.1/")}</rss>`;
+  site["moonrise"] = post(`<title>Moonrise | Acme</title><meta property="og:title" content="Moonrise &amp; more"><meta name="description" content="It&#39;s  here"><meta property="og:image" content="/moon.png"><link rel="icon" href="/broken.png" type="image/png">`);
+  site["moon.png"] = PNG;
+  site["broken.png"] = "not a picture";
+  const run = await check("2026-06-02");
+  expect(run.code).toBe(0);
+  const previews = () => parseJson(readFileSync(join(dir, "state/previews.json"), "utf8"));
+  const picture = readdirSync(join(dir, "state/pictures"));
+  expect(picture).toHaveLength(1);
+  // Sunset's page does not exist, so it is not asked for again.
+  expect(previews()).toEqual({ [`${server.url}moonrise`]: { title: "Moonrise & more", description: "It's here", picture: picture[0] ?? "" }, [`${server.url}sunset`]: null });
+  await check("2026-06-03");
+  expect(requests).not.toContain("moonrise");
+  expect(requests).not.toContain("sunset");
+});
+
+test("a linked page that is down is asked for again, and does not fail the run", async () => {
+  await check("2026-06-01");
+  site["openapi.json"] = spec({ ...BASE_SPEC, "/v1/moonrise": { get: op("Get Moonrise") } });
+  site["changelog.md"] = `<rss><item><title>Meet Moonrise</title><link>${server.url}moonrise</link><pubDate>2 Jun 2026</pubDate></item></rss>`;
+  site["moonrise"] = 503;
+  const run = await check("2026-06-02");
+  expect(run.code).toBe(0);
+  expect(run.log).toContain("No preview for");
+  site["moonrise"] = "<title>Moonrise</title>";
+  await check("2026-06-03");
+  expect(parseJson(readFileSync(join(dir, "state/previews.json"), "utf8"))).toEqual({ [`${server.url}moonrise`]: { title: "Moonrise" } });
+});
 
 test("a long blog post announces only what its title or summary names", async () => {
   const post = (title: string, summary: string) =>
