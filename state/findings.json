@@ -9226,5 +9226,25 @@
    "https://lovable.dev/build/yoga-studio-website-builder"
   ],
   "state": "unannounced"
+ },
+ {
+  "company": "grok",
+  "kind": "code",
+  "key": "MODEL grok-1ovk5da",
+  "firstSeen": "2027-01-02",
+  "items": [
+   "MODEL grok-1ovk5da"
+  ],
+  "state": "unannounced"
+ },
+ {
+  "company": "grok",
+  "kind": "code",
+  "key": "PATH /mcp-app-frame",
+  "firstSeen": "2027-01-02",
+  "items": [
+   "PATH /mcp-app-frame"
+  ],
+  "state": "unannounced"
  }
 ]

@@ -4914,6 +4914,7 @@ MODEL grok-1ov5mx2
 MODEL grok-1ov92gx
 MODEL grok-1ovan3t
 MODEL grok-1ovehxq
+MODEL grok-1ovk5da
 MODEL grok-1ow15kv
 MODEL grok-1ow4hk9
 MODEL grok-1ow7ffm
@@ -8742,6 +8743,7 @@ PATH /mC0fZ
 PATH /mJUct
 PATH /maand
 PATH /malam
+PATH /mcp-app-frame
 PATH /md
 PATH /members
 PATH /membre
